@@ -97,9 +97,12 @@ struct HomeView: View {
         VStack(spacing: 0) {
             HomeDateControls(
                 date: viewStore.date,
+                visibleWeekEndDate: viewStore.visibleWeekEndDate,
                 completedWritingDates: viewStore.completedWritingDates,
                 selectCalendar: { viewStore.send(.calendarTriggerTapped) },
-                selectDate: { viewStore.send(.calendarDateSelected($0)) }
+                selectDate: { viewStore.send(.calendarDateSelected($0)) },
+                showOlderWeek: { viewStore.send(.weekSwipedToOlder) },
+                showNewerWeek: { viewStore.send(.weekSwipedToNewer) }
             )
             .padding(.top, 10)
             .padding(.horizontal, 20)

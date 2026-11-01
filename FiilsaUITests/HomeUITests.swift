@@ -228,6 +228,49 @@ final class HomeUITests: XCTestCase {
     }
 
     @MainActor
+    func testHomeWeekSwipeShowsOlderDaysWithoutChangingQuote() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-home"]
+        app.launch()
+
+        let currentDay = app.buttons["16"]
+        XCTAssertTrue(currentDay.waitForExistence(timeout: 2))
+        let quote = "사랑이라는 선물은 억지로 줄 수 없고 받아들여지기를 기다릴 뿐이다."
+        XCTAssertTrue(app.staticTexts[quote].exists)
+        let initialScreenshot = XCTAttachment(screenshot: app.screenshot())
+        initialScreenshot.name = "Home date strip initial Light"
+        initialScreenshot.lifetime = .keepAlways
+        add(initialScreenshot)
+
+        currentDay.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .press(forDuration: 0.05, thenDragTo: app.buttons["10"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+
+        XCTAssertTrue(app.buttons["9"].waitForExistence(timeout: 2))
+        XCTAssertFalse(app.buttons["16"].exists)
+        XCTAssertTrue(app.staticTexts[quote].exists)
+        let olderScreenshot = XCTAttachment(screenshot: app.screenshot())
+        olderScreenshot.name = "Home date strip older week Light"
+        olderScreenshot.lifetime = .keepAlways
+        add(olderScreenshot)
+
+        app.buttons["3"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .press(forDuration: 0.05, thenDragTo: app.buttons["9"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+        XCTAssertTrue(app.buttons["16"].waitForExistence(timeout: 2))
+
+        app.terminate()
+        app.launchArguments = ["-ui-testing-home", "ui-testing-theme-dark"]
+        app.launch()
+        XCTAssertTrue(app.buttons["16"].waitForExistence(timeout: 2))
+        let darkSettled = expectation(description: "dark Home layout settled")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { darkSettled.fulfill() }
+        wait(for: [darkSettled], timeout: 1)
+        let darkScreenshot = XCTAttachment(screenshot: app.screenshot())
+        darkScreenshot.name = "Home date strip initial Dark"
+        darkScreenshot.lifetime = .keepAlways
+        add(darkScreenshot)
+    }
+
+    @MainActor
     func testAnswerRecordButtonRemainsVisibleAboveKeyboard() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home 날짜 스크롤 · AS-IS / TO-BE</title>
+  <style>
+    :root { color-scheme:light; --ink:#182331; --muted:#526174; --line:#dce2e9; --paper:#fff; --accent:#165b50; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#f3f5f7; font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1280px; margin:auto; padding:48px 24px 80px; }
+    header { margin-bottom:28px; } h1 { margin:8px 0 16px; font-size:clamp(28px,4vw,44px); line-height:1.25; }
+    h2 { margin:0 0 16px; font-size:25px; } h3 { margin-top:28px; }
+    a { color:#165caa; overflow-wrap:anywhere; } .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.1em; }
+    .meta, figcaption { color:var(--muted); font-size:14px; }
+    .notice { padding:16px 20px; border-left:4px solid #a96613; background:#fff6e4; }
+    .panel, article { margin-top:24px; padding:28px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    .comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .overview section, figure { padding:16px; border:1px solid var(--line); border-radius:10px; }
+    .overview h3, figure h3 { margin:0 0 8px; font-size:17px; } .overview p { margin:0; }
+    figure { margin:0; } img { display:block; max-width:100%; height:auto; margin:0 auto 12px; }
+    .table-wrap { overflow-x:auto; } table { border-collapse:collapse; width:100%; text-align:left; }
+    th,td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; } th { background:#f3f6f8; }
+    code { overflow-wrap:anywhere; } .status { display:inline-block; border:1px solid var(--line); border-radius:6px; padding:3px 10px; font-weight:600; }
+    @media(max-width:800px) { main { padding:24px 16px 48px; } .comparison,.overview { grid-template-columns:1fr; } .panel,article { padding:20px; } }
+    @media print { body { background:white; } main { padding:0; } .panel,article { border-radius:0; } figure,tr { break-inside:avoid; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">QA / AS-IS → TO-BE</div>
+    <h1>Home 날짜 영역 좌우 스크롤</h1>
+    <p>7일 날짜 줄을 스와이프해 이전·다음 주를 보고, 날짜를 탭할 때만 명언을 바꾸도록 구현했습니다.</p>
+    <p class="meta">2026-11-01 · 기준 <code>stage 2c99ab1</code> · iPhone 17e / iOS 26.4.1 / 390×844pt</p>
+    <div class="notice"><strong>기능 통과 · 전체 화면 Figma 수용 Blocked.</strong> 기준 프레임은 360×821pt이며 런타임은 390×844pt입니다. Figma 하단 광고 영역도 현재 iOS 화면에 없습니다. 날짜 스크롤 자체는 UI 테스트와 Home 단위 테스트를 통과했습니다.</div>
+  </header>
+  <section class="panel" aria-label="이슈 한눈에 보기">
+    <h2>이슈 한눈에 보기</h2>
+    <div class="overview">
+      <section><h3><a href="#notion-source">원본 이슈</a></h3><p>Home 날짜 영역 좌우 스크롤 요청</p><p class="meta"><a href="#notion-comments">댓글 1건·첨부 1건 확인</a></p></section>
+      <section><h3><a href="#issue-cause">이슈 원인</a></h3><p>날짜 7개가 고정 HStack이고 표시 주와 명언 날짜가 같은 상태였습니다.</p></section>
+      <section><h3><a href="#issue-solution">해결방법</a></h3><p>표시 주 상태를 분리하고 7일 드래그·완료 데이터 캐시를 연결했습니다.</p></section>
+      <section><h3><a href="#issue-comparison">AS-IS → TO-BE</a></h3><p>10~16일에서 3~9일로 이동하고 명언은 유지됩니다.</p></section>
+    </div>
+  </section>
+  <section class="panel" aria-label="승인 범위">
+    <h2>선택 이슈와 승인 범위</h2>
+    <p>사용자 답변 “v1 승인”으로 <a href="../screens/2026-11-01-home-date-scroll-407e639f-plan.html">이슈 단독 계획 v1</a>을 승인받았습니다. 스크롤은 표시 주만 옮기고 날짜 탭에서 명언을 바꾸는 동작이 승인 범위입니다. <a href="../screens/2026-11-01-home-date-scroll-407e639f-plan.md">Markdown 계획</a> · <a href="2026-11-01-home-date-scroll-407e639f-qa.md">QA 기록</a></p>
+    <div class="table-wrap"><table><thead><tr><th>이슈</th><th>구현</th><th>기능 검증</th><th>UI 검증</th><th>최종 상태</th></tr></thead><tbody><tr><td>Home 날짜 스크롤</td><td>완료</td><td>UI 2건, Home 단위 35건 통과</td><td>날짜 컴포넌트 부분 통과, 전체 프레임 차이</td><td>Blocked</td></tr></tbody></table></div>
+  </section>
+  <article id="home-date-scroll">
+    <span class="status">기능 Pass / Figma 전체 화면 Blocked</span>
+    <h2>Home 날짜 영역 좌우 스크롤</h2>
+    <p><a href="https://app.notion.com/p/Home-407e639fc7a48023a54fece5aa7bb156">Notion QA 원문</a></p>
+    <section id="notion-source"><h3>Notion 원본 이슈</h3>
+      <p class="meta">ID <code>407e639f-c7a4-8023-a54f-ece5aa7bb156</code> · 생성 2026-10-28 12:14 UTC · 마지막 수정 2026-10-29 06:25 UTC · 보고 전 재조회</p>
+      <p>제목 “Home &gt; 날짜 영역 &gt; 스크롤 필요” · 상태 Not started · 우선순위 중간 · Device iOS/Android · Category 기능. 본문 블록은 없습니다.</p>
+      <p>원본 페이지 첨부 없음. 댓글 첨부는 아래에 표시합니다.</p>
+    </section>
+    <section id="notion-comments"><h3>Notion 댓글</h3>
+      <p class="meta">2026-10-28 12:17 UTC SooJi 댓글 1건 전체 확인. 추가 댓글 없음.</p>
+      <p>“Home &gt; 날짜 영역 좌우 스크롤이 필요합니다! 더욱 자세한 내용은 피그마 내 주석으로도 내용 확인하실 수 있습니당.” <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13556">첨부된 Figma Home 프레임</a></p>
+      <figure><h3>댓글 이미지</h3><img src="assets/qa-home-date-407e639f-20261101/notion-comment-image.png" alt="Notion 댓글의 날짜 줄 제보 이미지"><figcaption>Notion 원본 댓글 첨부. 런타임 캡처가 아닙니다.</figcaption></figure>
+    </section>
+    <h3>문제와 재현 조건</h3>
+    <p>수정 전 Home 날짜 줄은 10~16일이 고정으로 보였습니다. 가로 드래그 후에도 9일이 나타나지 않았습니다. 수정 전 새 UI 테스트가 이 조건으로 실패했고, 기존 위치 검사는 통과했습니다.</p>
+    <h3 id="issue-cause">이슈 원인</h3>
+    <p><code>HomeWeekStrip</code>은 선택 날짜를 끝으로 한 7일을 <code>HStack</code>으로 그리며 드래그와 주 이동 액션이 없었습니다. <code>HomeFeature.State.date</code>가 명언 날짜와 표시 구간을 겸해 두 동작을 분리할 수 없었습니다.</p>
+    <h3 id="issue-solution">해결방법과 실제 수정</h3>
+    <p><code>HomeFeature.State.visibleWeekEndDate</code>와 주 이동 액션을 추가했습니다. TCA 상태·액션·리듀서는 Android MVI의 화면 상태·이벤트·처리부에 대응합니다. SwiftUI 날짜 줄은 Jetpack Compose 화면처럼 상태를 그리며 드래그를 액션으로 보냅니다. 완료 표시는 기존 주간 API와 캐시를 재사용하고, 늦게 온 응답은 명언을 덮어쓰지 않습니다. 날짜 선택과 명언 카드 이동 시 표시 구간을 선택 날짜에 맞춥니다.</p>
+    <p>변경 파일: <code>HomeFeature.swift</code>, <code>HomeFigmaComponents.swift</code>, <code>HomeView.swift</code>, <code>HomeFeatureTests.swift</code>, <code>HomeUITests.swift</code>. 선택 날짜 버튼의 원형 크기·색상·아이콘은 유지했습니다.</p>
+    <h3 id="issue-comparison">수정 전 · 목표 기준 · 수정 후</h3>
+    <div class="comparison">
+      <figure><h3>AS-IS · Light</h3><img src="assets/qa-home-date-407e639f-20261101/as-is-home-light.png" alt="수정 전 Home 전체 Light 화면"><figcaption>수정 전 iPhone 17e / 390×844pt / 전체 프레임. 날짜 줄은 고정입니다.</figcaption></figure>
+      <figure><h3>Figma · Light</h3><img src="assets/qa-home-date-407e639f-20261101/figma-home-light.png" alt="Figma Home 전체 Light 프레임"><figcaption>Figma 노드 2929:13556 / 360×821pt / 전체 프레임. 주간 노드 3204:2435는 7일과 좌우 스크롤을 명시합니다.</figcaption></figure>
+      <figure><h3>TO-BE · Light 이전 주</h3><img src="assets/qa-home-date-407e639f-20261101/to-be-home-older-week-light.png" alt="수정 후 이전 주 날짜를 보여주는 Home 전체 Light 화면"><figcaption>수정 후 iPhone 17e / 390×844pt / 전체 프레임. 3~9일로 이동하고 명언은 유지됩니다.</figcaption></figure>
+    </div>
+    <h3>Light/Dark 초기 상태</h3>
+    <div class="comparison">
+      <figure><h3>Figma · Dark</h3><img src="assets/qa-home-date-407e639f-20261101/figma-home-dark.png" alt="Figma Home 전체 Dark 프레임"><figcaption>Figma 노드 3039:26518 / 360×821pt.</figcaption></figure>
+      <figure><h3>TO-BE · Light</h3><img src="assets/qa-home-date-407e639f-20261101/to-be-home-light.png" alt="수정 후 초기 Home 전체 Light 화면"><figcaption>수정 후 초기 10~16일 / 390×844pt.</figcaption></figure>
+      <figure><h3>TO-BE · Dark</h3><img src="assets/qa-home-date-407e639f-20261101/to-be-home-dark.png" alt="수정 후 초기 Home 전체 Dark 화면"><figcaption>렌더링 안정 후 캡처 / 390×844pt. 월 선택 내용이 정상 표시됩니다.</figcaption></figure>
+    </div>
+    <h3>검증 결과</h3>
+    <div class="table-wrap"><table><thead><tr><th>검증 항목</th><th>절차</th><th>실제 결과</th><th>증거</th></tr></thead><tbody>
+      <tr><td>수정 전 재현</td><td>새 Home UI 테스트를 기존 코드에서 실행</td><td>9일 미표시, 16일 유지로 실패</td><td><code>/tmp/fiilsa-qa-20261101-home-date-red.xcresult</code></td></tr>
+      <tr><td>주 이동·명언 유지</td><td>날짜 줄 전체 드래그, 이전 주·복귀, Dark 실행</td><td>UI 테스트 1건 통과</td><td><code>/tmp/fiilsa-qa-20261101-home-date-final-ui.xcresult</code> 및 위 전체 화면 캡처</td></tr>
+      <tr><td>날짜 탭 회귀</td><td>캐시된 15일·14일 버튼 탭</td><td>해당 명언 표시, 로딩 오버레이 없음</td><td><code>/tmp/fiilsa-qa-20261101-home-date-tap-regression.xcresult</code></td></tr>
+      <tr><td>TCA 상태·캐시</td><td>HomeFeatureTests 실행</td><td>35건 통과, 0 실패</td><td><code>/tmp/fiilsa-qa-20261101-home-date-home-unit.xcresult</code>의 Passed 요약</td></tr>
+      <tr><td>전체 단위 테스트</td><td>FiilsaTests 실행</td><td>142 통과, Keychain -34018로 별도 3건 실패</td><td><code>/tmp/fiilsa-qa-20261101-home-date-unit-suite.xcresult</code></td></tr>
+    </tbody></table></div>
+    <h3>컴포넌트와 전체 화면 QA</h3>
+    <p>1차 검증: 날짜 원형 버튼·완료 아이콘·선택 상태와 가로 이동은 Figma 주간 날짜 노드에 대응합니다. 런타임 기기 폭이 더 커 날짜 간격은 Figma 240pt 컴포넌트보다 넓습니다. Light/Dark 전체 화면을 비교하면 Figma의 하단 광고 영역이 런타임에 없고 status/navigation 영역 크기도 다릅니다. 동일 크기 런타임과 광고 상태가 없어 최종 전체 화면을 Pass로 판정할 수 없습니다. <a href="2026-11-01-home-date-scroll-407e639f-qa.md">차수별 QA 기록</a>에 증거와 차이를 남겼습니다.</p>
+    <h3>남은 항목과 다음 행동</h3>
+    <p>360×821pt와 동일한 iOS 런타임 및 Figma와 같은 하단 광고 표시 상태에서 전체 프레임을 다시 비교해야 합니다. 그 전까지 Home 날짜 스크롤은 기능 검증 통과, 조립 화면 Figma 최종 수용은 Blocked입니다.</p>
+  </article>
+  <footer class="meta"><p><a href="../screens/2026-11-01-home-date-scroll-407e639f-plan.html">승인 계획</a> · <a href="2026-11-01-home-date-scroll-407e639f-qa.md">QA</a> · <a href="assets/qa-home-date-407e639f-20261101/figma-week-strip.png">Figma 주간 컴포넌트</a></p></footer>
+</main></body>
+</html>

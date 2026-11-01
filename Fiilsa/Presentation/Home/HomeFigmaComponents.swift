@@ -208,20 +208,29 @@ struct HomeHeader: View {
 
 struct HomeDateControls: View {
     let date: Date
+    let visibleWeekEndDate: Date?
     let completedWritingDates: Set<String>
     let selectCalendar: () -> Void
     let selectDate: (Date) -> Void
+    let showOlderWeek: () -> Void
+    let showNewerWeek: () -> Void
 
     init(
         date: Date,
+        visibleWeekEndDate: Date? = nil,
         completedWritingDates: Set<String>,
         selectCalendar: @escaping () -> Void = {},
-        selectDate: @escaping (Date) -> Void = { _ in }
+        selectDate: @escaping (Date) -> Void = { _ in },
+        showOlderWeek: @escaping () -> Void = {},
+        showNewerWeek: @escaping () -> Void = {}
     ) {
         self.date = date
+        self.visibleWeekEndDate = visibleWeekEndDate
         self.completedWritingDates = completedWritingDates
         self.selectCalendar = selectCalendar
         self.selectDate = selectDate
+        self.showOlderWeek = showOlderWeek
+        self.showNewerWeek = showNewerWeek
     }
 
     var body: some View {
@@ -229,8 +238,11 @@ struct HomeDateControls: View {
             HomeMonthSelector(date: date, select: selectCalendar)
             HomeWeekStrip(
                 selectedDate: date,
+                visibleWeekEndDate: visibleWeekEndDate ?? date,
                 completedWritingDates: completedWritingDates,
-                selectDate: selectDate
+                selectDate: selectDate,
+                showOlderWeek: showOlderWeek,
+                showNewerWeek: showNewerWeek
             )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -281,21 +293,30 @@ struct HomeMonthSelector: View {
 
 struct HomeWeekStrip: View {
     let selectedDate: Date
+    let visibleWeekEndDate: Date
     let completedWritingDates: Set<String>
     let calendar: Calendar
     let selectDate: (Date) -> Void
+    let showOlderWeek: () -> Void
+    let showNewerWeek: () -> Void
     @Environment(\.colorScheme) private var colorScheme
 
     init(
         selectedDate: Date,
+        visibleWeekEndDate: Date? = nil,
         completedWritingDates: Set<String>,
         calendar: Calendar = .current,
-        selectDate: @escaping (Date) -> Void = { _ in }
+        selectDate: @escaping (Date) -> Void = { _ in },
+        showOlderWeek: @escaping () -> Void = {},
+        showNewerWeek: @escaping () -> Void = {}
     ) {
         self.selectedDate = selectedDate
+        self.visibleWeekEndDate = visibleWeekEndDate ?? selectedDate
         self.completedWritingDates = completedWritingDates
         self.calendar = calendar
         self.selectDate = selectDate
+        self.showOlderWeek = showOlderWeek
+        self.showNewerWeek = showNewerWeek
     }
 
     var body: some View {
@@ -327,6 +348,14 @@ struct HomeWeekStrip: View {
             }
         }
         .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+        .highPriorityGesture(
+            DragGesture(minimumDistance: 20).onEnded { gesture in
+                let horizontal = gesture.translation.width
+                guard abs(horizontal) > abs(gesture.translation.height), abs(horizontal) >= 25 else { return }
+                if horizontal < 0 { showOlderWeek() } else { showNewerWeek() }
+            }
+        )
     }
 
     static func visibleDates(endingAt date: Date, calendar: Calendar = .current) -> [Date] {
@@ -334,7 +363,7 @@ struct HomeWeekStrip: View {
     }
 
     private var days: [Date] {
-        Self.visibleDates(endingAt: selectedDate, calendar: calendar)
+        Self.visibleDates(endingAt: visibleWeekEndDate, calendar: calendar)
     }
 
     private func foreground(for date: Date) -> Color {

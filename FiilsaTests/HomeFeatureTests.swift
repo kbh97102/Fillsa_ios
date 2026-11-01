@@ -714,6 +714,67 @@ struct HomeFeatureTests {
         #expect(calendar.isDate(dates.last!, inSameDayAs: selectedDate))
         #expect(calendar.component(.day, from: dates.first!) == 6)
     }
+
+    @Test @MainActor
+    func weekSwipeChangesOnlyVisibleDatesAndStopsAtServiceStart() async {
+        let calendar = FillsaCalendarDateSupport.calendar
+        let selected = calendar.date(from: DateComponents(year: 2025, month: 6, day: 23))!
+        let oldestEnd = calendar.date(from: DateComponents(year: 2025, month: 6, day: 16))!
+        var state = HomeFeature.State()
+        state.date = selected
+        state.quote = DailyQuote(dailyQuoteSeq: 23, quoteDate: "2025-06-23")
+        let store = TestStore(initialState: state) { HomeFeature() }
+
+        await store.send(.weekSwipedToOlder) { $0.visibleWeekEndDate = oldestEnd }
+        #expect(store.state.date == selected)
+        #expect(store.state.quote.dailyQuoteSeq == 23)
+        await store.send(.weekSwipedToOlder)
+        #expect(store.state.visibleWeekEndDate == oldestEnd)
+        await store.send(.weekSwipedToNewer) { $0.visibleWeekEndDate = selected }
+    }
+
+    @Test @MainActor
+    func weekSwipeLoadsCompletionDataOnceWithoutReplacingQuote() async throws {
+        let calendar = FillsaCalendarDateSupport.calendar
+        let selected = calendar.date(from: DateComponents(year: 2026, month: 8, day: 12))!
+        let olderEnd = calendar.date(from: DateComponents(year: 2026, month: 8, day: 5))!
+        let current = try JSONDecoder().decode(MemberWeeklyQuoteResponse.self, from: Data("""
+        {"startDate":"2026-08-06","endDate":"2026-08-12","days":[{"date":"2026-08-12","dayOfWeek":"WEDNESDAY","state":"today","dailyQuoteSeq":12}]}
+        """.utf8))
+        let older = try JSONDecoder().decode(MemberWeeklyQuoteResponse.self, from: Data("""
+        {"startDate":"2026-07-30","endDate":"2026-08-05","days":[{"date":"2026-08-05","dayOfWeek":"WEDNESDAY","state":"done","dailyQuoteSeq":5}]}
+        """.utf8))
+        var state = HomeFeature.State()
+        state.date = selected
+        state.quote = current.day("2026-08-12")!.asDailyQuote
+        state.isLoggedIn = true
+        state.hasLoaded = true
+        state.serverToday = current.endDate
+        state.weeklyWindows[current.endDate] = current
+        let calls = AsyncStream<String>.makeStream()
+        let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+            $0.homeUseCases.loadFeed = { endDate in
+                calls.continuation.yield(endDate ?? "omitted")
+                return .member(older)
+            }
+        }
+
+        await store.send(.weekSwipedToOlder) {
+            $0.visibleWeekEndDate = olderEnd
+            $0.pendingWeekEndDates = [older.endDate]
+        }
+        var iterator = calls.stream.makeAsyncIterator()
+        #expect(await iterator.next() == older.endDate)
+        await store.receive(.visibleWeekLoaded(older.endDate, .success(.member(older)))) {
+            $0.pendingWeekEndDates = []
+            $0.weeklyWindows[older.endDate] = older
+            $0.completedWritingDates = ["2026-08-05"]
+        }
+        #expect(store.state.quote.dailyQuoteSeq == 12)
+        await store.send(.weekSwipedToNewer) { $0.visibleWeekEndDate = selected }
+        await store.send(.weekSwipedToOlder) { $0.visibleWeekEndDate = olderEnd }
+        await store.finish()
+    }
 }
 
 private final class WeeklyRequestURLProtocol: URLProtocol {

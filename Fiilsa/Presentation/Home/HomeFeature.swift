@@ -7,6 +7,7 @@ struct HomeFeature {
     struct State: Equatable {
         var quote = DailyQuote()
         var date = Date()
+        var visibleWeekEndDate: Date?
         var isLoggedIn = false
         var hasLoaded = false
         var isLoading = false
@@ -25,6 +26,7 @@ struct HomeFeature {
         var isEditingAnswer = true
         var serverToday: String?
         var weeklyWindows: [String: MemberWeeklyQuoteResponse] = [:]
+        var pendingWeekEndDates: Set<String> = []
         var feedRequestID: Int?
         var nextFeedRequestID = 0
     }
@@ -33,6 +35,9 @@ struct HomeFeature {
         case onAppear
         case beforeTapped
         case nextTapped
+        case weekSwipedToOlder
+        case weekSwipedToNewer
+        case visibleWeekLoaded(String, Result<HomeFeedResult, ErrorResponse>)
         case dailyQuoteLoaded(Result<HomeDailyQuoteResult, ErrorResponse>)
         case datedDailyQuoteLoaded(String, Result<HomeDailyQuoteResult, ErrorResponse>)
         case feedLoaded(Int, Result<HomeFeedResult, ErrorResponse>)
@@ -89,6 +94,7 @@ struct HomeFeature {
                 let targetDate = FillsaCalendarDateSupport.calendar.date(byAdding: .day, value: -1, to: state.date) ?? state.date
                 guard targetDate >= FillsaCalendarDateSupport.startDay else { return .none }
                 state.date = targetDate
+                state.visibleWeekEndDate = nil
                 state.hasLoaded = false
                 return load(state: &state)
 
@@ -98,8 +104,29 @@ struct HomeFeature {
                     return .none
                 }
                 state.date = targetDate
+                state.visibleWeekEndDate = nil
                 state.hasLoaded = false
                 return load(state: &state)
+
+            case .weekSwipedToOlder:
+                return moveVisibleWeek(by: -7, state: &state)
+
+            case .weekSwipedToNewer:
+                return moveVisibleWeek(by: 7, state: &state)
+
+            case let .visibleWeekLoaded(endDate, .success(result)):
+                state.pendingWeekEndDates.remove(endDate)
+                if case let .member(week) = result {
+                    state.weeklyWindows[week.endDate] = week
+                    state.completedWritingDates.formUnion(
+                        week.days.filter { $0.completed == true || $0.state == "done" }.map(\.date)
+                    )
+                }
+                return .none
+
+            case let .visibleWeekLoaded(endDate, .failure):
+                state.pendingWeekEndDates.remove(endDate)
+                return .none
 
             case let .dailyQuoteLoaded(.success(result)):
                 applyDailyResult(result, state: &state)
@@ -324,6 +351,7 @@ struct HomeFeature {
                     return .none
                 }
                 state.date = selectedDay
+                state.visibleWeekEndDate = nil
                 state.calendarDisplayedMonth = FillsaCalendarDateSupport.startOfMonth(for: selectedDay)
                 state.isCalendarPresented = false
                 state.hasLoaded = false
@@ -387,6 +415,57 @@ struct HomeFeature {
                 return .none
             }
         }
+    }
+
+    private func moveVisibleWeek(by days: Int, state: inout State) -> Effect<Action> {
+        let calendar = FillsaCalendarDateSupport.calendar
+        let currentEnd = state.visibleWeekEndDate ?? state.date
+        guard let target = calendar.date(byAdding: .day, value: days, to: currentEnd) else { return .none }
+        let earliestEnd = calendar.date(byAdding: .day, value: 6, to: FillsaCalendarDateSupport.startDay) ?? FillsaCalendarDateSupport.startDay
+        let serverEnd = state.serverToday.flatMap(dateFromQuoteString)
+        let latestEnd = min(calendar.startOfDay(for: serverEnd ?? Date()), calendar.startOfDay(for: Date()))
+        let nextEnd = min(max(target, earliestEnd), latestEnd)
+        guard !calendar.isDate(nextEnd, inSameDayAs: currentEnd) else { return .none }
+        state.visibleWeekEndDate = nextEnd
+        return loadVisibleWeek(state: &state)
+    }
+
+    private func loadVisibleWeek(state: inout State) -> Effect<Action> {
+        guard state.isLoggedIn, let anchor = state.serverToday else { return .none }
+        let calendar = FillsaCalendarDateSupport.calendar
+        let end = state.visibleWeekEndDate ?? state.date
+        let neededEndDates = Set((-6...0).compactMap { offset -> String? in
+            guard let day = calendar.date(byAdding: .day, value: offset, to: end),
+                  day >= FillsaCalendarDateSupport.startDay else { return nil }
+            return QuoteDateWindow.endDate(
+                containing: FillsaCalendarDateSupport.quoteDateString(for: day), anchor: anchor
+            )
+        }).subtracting(state.weeklyWindows.keys).subtracting(state.pendingWeekEndDates)
+        guard !neededEndDates.isEmpty else { return .none }
+        state.pendingWeekEndDates.formUnion(neededEndDates)
+        return .merge(neededEndDates.sorted().map { endDate in
+            .run { send in
+                do {
+                    let result = try await homeUseCases.loadFeed(endDate)
+                    guard !Task.isCancelled else { return }
+                    await send(.visibleWeekLoaded(endDate, .success(result)))
+                } catch is CancellationError {
+                    return
+                } catch let error as ErrorResponse {
+                    guard !Task.isCancelled else { return }
+                    await send(.visibleWeekLoaded(endDate, .failure(error)))
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    await send(.visibleWeekLoaded(endDate, .failure(.defaultError)))
+                }
+            }
+        })
+    }
+
+    private func dateFromQuoteString(_ string: String) -> Date? {
+        let parts = string.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        return FillsaCalendarDateSupport.calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
     }
 
     private func load(state: inout State) -> Effect<Action> {
