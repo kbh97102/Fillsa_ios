@@ -136,6 +136,16 @@ struct FiilsaApp: App {
             return state
         }
 
+        if arguments.contains("-ui-testing-share") {
+            let quote = "위대한 사랑이 있는 곳에는 언제나 기적이 있다."
+            let author = "윌라 캐더"
+            state.memberAccess = .member
+            state.screen = .share(quote: quote, author: author)
+            state.share = ShareFeature.State(quote: quote, author: author)
+            state.selectedTheme = arguments.contains("ui-testing-theme-dark") ? .dark : .light
+            return state
+        }
+
         guard arguments.contains("-uiTestingQuoteList") else { return state }
         state.memberAccess = .member
         state.screen = .main
@@ -360,6 +370,13 @@ struct FiilsaApp: App {
                         MemberStreakResponse(currentStreak: 1, isTodayWritten: result == "streak" || result == "completed")
                     }
                 }
+            }
+        } else if ProcessInfo.processInfo.arguments.contains("-ui-testing-share") {
+            Store(initialState: launchState) {
+                AppFeature()
+            } withDependencies: {
+                $0.settingsClient.getShareDescriptionVisible = { false }
+                $0.sessionClient.isLoggedIn = { true }
             }
         } else if ProcessInfo.processInfo.arguments.contains("ui-testing-calendar") {
             Store(initialState: launchState) {

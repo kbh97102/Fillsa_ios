@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공유하기 화면 · AS-IS / TO-BE</title>
+  <style>
+    :root { color-scheme:light; --ink:#20242b; --muted:#596471; --line:#dce2e7; --accent:#255b78; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f4f6f7; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1320px; margin:auto; padding:44px 24px 80px; }
+    h1 { margin:4px 0 12px; font-size:clamp(30px,4vw,42px); line-height:1.25; }
+    h2 { margin:0 0 16px; font-size:24px; } h3 { margin:0 0 8px; font-size:18px; }
+    a { color:#165caa; overflow-wrap:anywhere; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.08em; }
+    .meta, figcaption { color:var(--muted); font-size:14px; }
+    .notice { margin-top:22px; padding:16px 20px; background:#fff4e5; border-left:4px solid #bb741d; }
+    section, article { margin-top:24px; padding:26px; background:#fff; border:1px solid var(--line); border-radius:14px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:8px; }
+    img { display:block; max-width:100%; height:auto; margin:0 auto 10px; }
+    table { border-collapse:collapse; width:100%; } th,td { padding:10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f3f6f8; } code { overflow-wrap:anywhere; }
+    @media(max-width:800px) { main { padding:24px 14px 50px; } .grid { grid-template-columns:1fr; } section,article { padding:18px; } }
+    @media print { body { background:white; } main { padding:0; } figure,tr { break-inside:avoid; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">NOTION QA / AS-IS → TO-BE</div>
+    <h1>공유하기 화면</h1>
+    <p>Dark 상단 문구와 뒤로가기, Light/Dark 저장·복사·카카오톡 아이콘, 저장·공유 이미지의 둥근 모서리를 수정했습니다.</p>
+    <p class="meta">2026-11-02 · 기준 stage <code>2c99ab1</code> · 독립 브랜치 <code>codex/qa-20261101-share</code> · iPhone 17e / iOS 26.4.1 / 390×844pt</p>
+    <div class="notice"><strong>요청 항목 구현 · 전체 화면 Figma 수용 Blocked.</strong> Figma 원본은 360×720pt이며 런타임은 390×844pt입니다. 런타임에는 Figma의 좌우 인접 카드 노출이 없고 카드 문구 데이터도 다릅니다. 따라서 조립 화면 전체를 동일하다고 판정하지 않았습니다.</div>
+  </header>
+  <section>
+    <h2>원본 이슈와 승인</h2>
+    <p><a href="https://app.notion.com/p/408e639fc7a480d2a244f2918f3e034c">Notion 공유하기 화면 이슈</a> · ID <code>408e639f-c7a4-80d2-a244-f2918f3e034c</code> · 상태 Not started · 우선순위 높음 · iOS UI. 본문 블록은 없고 댓글 2건을 2026-11-02에 다시 확인했습니다.</p>
+    <p>2026-10-29 SooJi 댓글은 Dark 상단 문구·뒤로가기 노출, 세 하단 아이콘의 <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-10851">Figma 일치</a>, 사진 저장 이미지 radius 제거를 요청합니다. 2026-11-02 다영 이 댓글은 카카오톡 공유 이미지에도 같은 radius가 있다고 추가했습니다. 첨부 원본과 PNG는 <a href="assets/qa-share-408e639f-20261101/notion-comment-1.png">화면</a>과 <a href="assets/qa-share-408e639f-20261101/notion-comment-2.png">저장 이미지</a>로 보존했습니다.</p>
+    <p>사용자가 <a href="../screens/2026-11-01-share-408e639f-plan.html">HTML 계획 v1</a>을 “v1 승인”했습니다. 추가 댓글의 공유 이미지도 승인된 공통 렌더러 수정 범위에 포함됩니다. <a href="../screens/2026-11-01-share-408e639f-plan.md">Markdown 계획</a> · <a href="2026-11-01-share-408e639f-qa.md">QA 기록</a></p>
+  </section>
+  <article>
+    <h2>원인과 수정</h2>
+    <table><thead><tr><th>항목</th><th>AS-IS 원인</th><th>TO-BE</th></tr></thead><tbody>
+      <tr><td>Dark 상단</td><td>제목·설명·뒤로가기 전경이 배경과 같은 회색</td><td>모드별 대비 색상과 Figma 뒤로가기 자산 적용</td></tr>
+      <tr><td>하단 아이콘</td><td>SF Symbols와 흰 원, 8pt 간격</td><td>Figma SVG 3개와 모드별 48pt 원, 4pt 간격</td></tr>
+      <tr><td>저장·공유 이미지</td><td>화면 미리보기의 30pt 둥근 clip을 내보내기에도 적용</td><td>미리보기 radius는 유지하고 공통 이미지 렌더에서 clip 제거</td></tr>
+    </tbody></table>
+    <p>SwiftUI View가 TCA 상태를 그립니다. Android의 Compose 화면과 MVI 상태 흐름에 가깝습니다. 이미지 내보내기는 <code>ImageRenderer</code>로 270×400pt 콘텐츠를 만들고 Photos 저장과 시스템 공유 시트에 동일한 <code>UIImage</code>를 전달합니다.</p>
+  </article>
+  <section>
+    <h2>Light 전체 프레임</h2>
+    <div class="grid">
+      <figure><h3>AS-IS · 시뮬레이터</h3><img src="assets/qa-share-408e639f-20261101/as-is-share-light.png" alt="수정 전 Light 공유 화면"><figcaption>iPhone 17e, 390×844pt. 노란 배경, 흰 원과 대체 아이콘.</figcaption></figure>
+      <figure><h3>Figma · 목표</h3><img src="assets/qa-share-408e639f-20261101/figma-share-light.png" alt="Figma Light 공유 화면"><figcaption>노드 2929:18543, 360×720pt. 전체 프레임.</figcaption></figure>
+      <figure><h3>TO-BE · 시뮬레이터</h3><img src="assets/qa-share-408e639f-20261101/to-be-share-light.png" alt="수정 후 Light 공유 화면"><figcaption>390×844pt. Figma SVG 3개, 흰 배경, 뒤로가기.</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Dark 전체 프레임</h2>
+    <div class="grid">
+      <figure><h3>AS-IS · 시뮬레이터</h3><img src="assets/qa-share-408e639f-20261101/as-is-share-dark.png" alt="수정 전 Dark 공유 화면"><figcaption>390×844pt. 상단 요소가 배경에 묻힙니다. 카드 글자는 캡처 시점에 아직 나타나지 않았습니다.</figcaption></figure>
+      <figure><h3>Figma · 목표</h3><img src="assets/qa-share-408e639f-20261101/figma-share-dark.png" alt="Figma Dark 공유 화면"><figcaption>노드 2929:10850, 360×720pt. 하단 액션 노드 2929:10851.</figcaption></figure>
+      <figure><h3>TO-BE · 시뮬레이터</h3><img src="assets/qa-share-408e639f-20261101/to-be-share-dark.png" alt="수정 후 Dark 공유 화면"><figcaption>390×844pt. 상단 문구·뒤로가기와 아이콘이 보입니다. 카드 글자가 표시된 뒤 캡처했습니다.</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>검증과 남은 차이</h2>
+    <table><thead><tr><th>검증</th><th>결과</th><th>증거</th></tr></thead><tbody>
+      <tr><td>Light/Dark 화면·복사 동작</td><td>UI 테스트 통과</td><td><code>/tmp/fiilsa-qa-20261101-share-to-be-3.xcresult</code></td></tr>
+      <tr><td>저장·공유용 이미지 270×400pt, 네 모서리 alpha 255</td><td>단위 테스트 통과</td><td><code>/tmp/fiilsa-qa-20261101-share-to-be-2.xcresult</code></td></tr>
+      <tr><td>사진첩 실제 저장</td><td>권한 허용 후 “저장 성공” UI 테스트 통과</td><td><code>/tmp/fiilsa-qa-20261101-share-save-2.xcresult</code></td></tr>
+    </tbody></table>
+    <p>컴포넌트 대조 1차에서 아이콘, 원 색상, 상단 전경을 수정했고 2차에서 뒤로가기 SVG 방향과 Dark 카드 렌더 안정 시간을 보정했습니다. 카카오톡 외부 앱의 최종 이미지 수신은 확인하지 않았습니다. 조립 화면은 크기, 인접 카드, 문구 데이터 차이로 Blocked입니다. 동일 크기와 동일 데이터 상태에서 전체 화면을 다시 비교해야 합니다.</p>
+  </section>
+</main></body>
+</html>
