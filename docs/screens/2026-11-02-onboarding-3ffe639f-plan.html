@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>온보딩 화면 안나옴 · 계획 v1</title>
+  <style>
+    :root { color-scheme:light; --bg:#f5f7f8; --paper:#fff; --ink:#17242b; --muted:#51616b; --line:#dbe2e5; --accent:#2c645b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:40px 20px 72px; }
+    header,.panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:18px; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em; }
+    h1 { font-size:clamp(27px,4vw,42px); line-height:1.25; margin:10px 0; }
+    h2 { font-size:23px; line-height:1.3; margin:32px 0 12px; }
+    h3 { font-size:19px; }
+    p,li { overflow-wrap:anywhere; } a { color:#1760a5; }
+    code { background:#eef2f4; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    .meta,figcaption { color:var(--muted); font-size:14px; }
+    .status { display:inline-block; background:#fff3d6; color:#634607; border:1px solid #f0d182; padding:5px 10px; border-radius:8px; font-weight:700; }
+    .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .proof figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fafcfc; }
+    .proof img { display:block; width:auto; max-width:100%; max-height:420px; margin:auto; object-fit:contain; }
+    .proof figcaption { margin-top:10px; }
+    .body h2 { border-top:1px solid var(--line); padding-top:25px; margin-top:38px; }
+    .body ul,.body ol { padding-left:25px; } .body li { margin:8px 0; }
+    table { border-collapse:collapse; width:100%; } th,td { padding:10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f4f7f8; }
+    @media(max-width:760px) { main { padding:16px 10px 48px; } header,.panel { padding:18px; } .proof { grid-template-columns:1fr; } .proof img { max-height:360px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header,.panel { border:0; border-radius:0; } .proof img { max-height:220px; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">선택 이슈 3 / 4 · Notion 3ffe639f-c7a4-805d-b27d-c6ee06e671be</div>
+    <h1>온보딩 화면 안나옴 · 계획 v1</h1>
+    <p>신규 설치의 가이드→로그인→Home 흐름, 세 페이지 리뉴얼 문구, 페이지별 뒤로가기를 독립적으로 수정할 계획입니다.</p>
+    <p><span class="status">v1 · 검토 대기 · 구현 승인 전 · 기준 stage 2c99ab1</span></p>
+    <p class="meta"><a href="https://app.notion.com/p/3ffe639fc7a4805db27dc6ee06e671be">Notion 원본</a> · <a href="2026-11-02-onboarding-3ffe639f-plan.md">Markdown 계획</a> · <a href="0_onboarding_guide.md">화면 문서</a> · <a href="../design-qa/2026-11-02-onboarding-3ffe639f-qa.md">QA</a></p>
+  </header>
+  <section class="panel"><h2>검토할 기준과 현재 증거</h2>
+    <div class="proof">
+      <figure><img src="../design-qa/assets/qa-onboarding-3ffe639f-20261101/as-is-onboarding-light-1.png" alt="수정 전 온보딩 Light 첫 페이지"><figcaption>AS-IS · iPhone 17e / 390×844pt. 세 페이지 모두 옛 제목만 나오고 설명이 없습니다.</figcaption></figure>
+      <figure><img src="../design-qa/assets/qa-onboarding-3ffe639f-20261101/figma-onboarding-light-1.png" alt="Figma 온보딩 Light 첫 페이지"><figcaption>Figma · Light 첫 페이지 3088:30089 / 360×720pt. 쉼표 없는 새 제목과 설명.</figcaption></figure>
+      <figure><img src="../design-qa/onboarding-guide-dark-figma/page-1-figma.png" alt="Figma 온보딩 Dark 첫 페이지"><figcaption>Figma · Dark 첫 페이지 3110:31987 / 360×720pt. 원본 제목에는 쉼표가 남아 있습니다.</figcaption></figure>
+    </div>
+    <p class="meta">Light Figma <a href="../design-qa/assets/qa-onboarding-3ffe639f-20261101/figma-onboarding-light-2.png">2페이지</a> · <a href="../design-qa/assets/qa-onboarding-3ffe639f-20261101/figma-onboarding-light-3.png">3페이지</a>, AS-IS Light <a href="../design-qa/assets/qa-onboarding-3ffe639f-20261101/as-is-onboarding-light-2.png">2페이지</a> · <a href="../design-qa/assets/qa-onboarding-3ffe639f-20261101/as-is-onboarding-light-3.png">3페이지</a>, AS-IS Dark <a href="../design-qa/assets/qa-onboarding-3ffe639f-20261101/as-is-onboarding-dark-1.png">1페이지</a> · <a href="../design-qa/assets/qa-onboarding-3ffe639f-20261101/as-is-onboarding-dark-2.png">2페이지</a> · <a href="../design-qa/assets/qa-onboarding-3ffe639f-20261101/as-is-onboarding-dark-3.png">3페이지</a>.</p>
+  </section>
+  <nav class="panel" aria-label="계획 목차"><h2>계획 목차</h2><ul><li><a href="#source">원문과 충돌</a></li><li><a href="#design">해결 설계</a></li><li><a href="#changes">변경 순서</a></li><li><a href="#verification">검증 조건과 승인할 결정</a></li></ul></nav>
+  <article class="panel body">
+    <h2 id="source">Notion 원문과 기존 정책 충돌</h2>
+    <p>Notion 본문은 “로그인 후 바로 Home 화면 이동 → 신규 설치 후 온보딩 화면”을 체크된 항목으로 남겼습니다. SooJi의 2026-10-28 댓글은 iOS 세 페이지의 새 문구, 직전 페이지로 뒤로가기, 첫 문장의 “매일” 뒤 쉼표 제거를 요청합니다. 다영 이의 2026-10-31 댓글은 새 설치 가이드 노출을 확인했고 로그인 성공 후 가이드 재노출을 오류로 정정하며, 새 설치→가이드→로그인→Home 순서를 명시했습니다.</p>
+    <p>기존 2026-10-25 사용자 확정 문서는 “첫 로그인 성공→가이드→Home”입니다. 이번 v1은 이 기록을 최신 Notion 순서로 바꾸는 제품 결정입니다. Figma Dark 첫 페이지에는 아직 쉼표가 있어 Notion 문구 요청과 다릅니다. v1 승인 시 Dark도 쉼표를 제거하는 예외로 명확히 처리합니다.</p>
+    <p><code>OnboardingGuideIndicatorSection</code>은 옛 제목을 고정 표시하고 설명이 없습니다. <code>OnboardingGuideView</code>는 뒤로가기와 건너뛰기를 같은 종료 동작에 연결합니다. <code>SplashFeature</code>는 첫 실행 여부를 읽지만 가이드 전에 false로 기록하고 로그인 여부만으로 이동합니다. <code>AppFeature</code>는 로그인 성공 뒤 미완료 사용자를 가이드로 보냅니다.</p>
+    <h2 id="design">권장 해결 설계 · TO-BE</h2>
+    <p>첫 설치이며 가이드 미완료면 Splash가 가이드를 엽니다. 건너뛰기나 마지막 “필사 시작하기”는 완료를 저장한 뒤 로그인으로 갑니다. 로그인 성공은 곧바로 Home으로 갑니다. 가이드 중 앱을 종료하면 다음 시작 때 다시 가이드를 엽니다. 이미 완료한 사용자는 로그아웃·재로그인·계정 전환 시 가이드를 반복하지 않습니다. 세션이 복원된 신규 설치라면 가이드 뒤 Home으로 갑니다.</p>
+    <p>뒤로가기는 3→2→1 페이지로 이동합니다. 1페이지에는 이전 가이드 페이지가 없고 Splash로 돌아가면 즉시 재진입하므로 로그인으로 종료하고 완료를 기록합니다. 건너뛰기도 같은 완료 기록을 남깁니다. 완료 저장 실패 시 가이드에 남겨 재시도합니다. 비회원은 Home에 접근하지 못합니다.</p>
+    <p>Light/Dark 공통 제목·설명은 ① “매일 나를 위한 문장을 만나요.” / “잠시 멈추고 오늘의 질문에 답변하는 시간을 가져요.” ② “한 글자씩 내 속도로 필사해요.” / “한글과 영어 문장을 바꿔가며 필사할 수 있어요.” ③ “꾸준히 필사하여 기록을 쌓아요.” / “달력에서 필사, 좋아요, 연속기록을 확인할 수 있어요.”입니다. Figma 360×720pt의 제목 y=115, 설명 y=149, 앱 이미지 y=195, 버튼 y=641을 기준으로 배치합니다.</p>
+    <table><thead><tr><th>컴포넌트</th><th>Figma 노드</th><th>책임</th></tr></thead><tbody>
+      <tr><td>진행바</td><td>3088:30091, 3110:33733, 3110:33738</td><td>현재 페이지 표시</td></tr>
+      <tr><td>제목·설명</td><td>3088:30713, 3088:30714, 3088:30727</td><td>페이지별 문구, 공통 상단 위치</td></tr>
+      <tr><td>뒤로가기</td><td>3088:30676, 3088:30697, 3088:30725</td><td>이전 페이지 또는 첫 페이지 종료</td></tr>
+      <tr><td>앱 이미지</td><td>3110:31993, 3110:32702, 3110:33500</td><td>기존 Light/Dark Figma 이미지 재사용</td></tr>
+      <tr><td>전체</td><td>Light 3088:30089/30215/30412, Dark 3110:31987/32359/32112</td><td>360×720pt 6개 상태</td></tr>
+    </tbody></table>
+    <p>권장안은 기존 first-open과 완료 기록을 함께 사용합니다. 로그인 뒤 가이드를 유지하는 대안은 최신 Notion 오류를 남깁니다. 완료 기록만 보는 대안은 예전 설치의 미완료 사용자에게 가이드를 다시 띄울 수 있습니다. TCA의 State/Action/Reducer는 Android MVI의 UI state/event/ViewModel 처리에 가깝고, SwiftUI View는 Compose처럼 상태를 그립니다.</p>
+    <h2 id="changes">파일별 변경 순서</h2>
+    <ol>
+      <li><code>SplashFeature.swift</code>와 테스트: 첫 설치·완료·로그인 조합의 목적지를 선택하고 가이드 완료 전 first-open 기록을 지우지 않습니다.</li>
+      <li><code>AppFeature.swift</code>·<code>AppView.swift</code>와 테스트: 가이드 종료 저장, 로그인→Home, 비회원 가드, 저장 실패 동작을 분리합니다.</li>
+      <li>새 <code>OnboardingGuideFeature</code>와 기존 가이드 View/하위 뷰: 현재 페이지·뒤로가기·다음·건너뛰기 액션을 TCA 상태로 다루고 새 제목·설명을 적용합니다.</li>
+      <li><code>OnboardingGuideUITests.swift</code>: 3페이지 Light/Dark 문구, 쉼표, 이전 페이지, 종료와 로그인 흐름을 검사하고 전체 프레임을 캡처합니다.</li>
+      <li>화면 문서·개발 진행·이슈별 QA를 실제 결과로 갱신하고 별도 AS-IS/TO-BE HTML 보고서를 작성합니다.</li>
+    </ol>
+    <h2 id="verification">검증 조건과 승인할 결정</h2>
+    <ul>
+      <li>신규 설치→온보딩 1·2·3→로그인→Home, 로그인 재진입 시 가이드 미노출을 재현·검증합니다.</li>
+      <li>뒤로가기 3→2→1, 첫 페이지 종료→로그인, 건너뛰기·완료 저장, 종료 후 재실행·저장 실패를 회귀 검증합니다.</li>
+      <li>문구·진행바·앱 이미지·버튼을 하위 컴포넌트부터 대조하고 Light/Dark 전체 프레임을 최대 5차 비교합니다. Figma 360×720pt와 런타임 390×844pt 또는 배치 차이가 남으면 전체 화면은 Blocked로 둡니다.</li>
+      <li>이번 승인으로 기존 첫 로그인 후 가이드 정책을 교체하고, 1페이지 뒤로가기를 로그인 종료로 정하며, Dark 1페이지 제목의 쉼표를 Figma 원본과 달리 제거합니다.</li>
+    </ul>
+    <p>CLI 시뮬레이터와 XCTest만 사용합니다. Computer 권한은 요청하지 않습니다. 이 브랜치의 변경은 다른 세 QA 이슈의 코드나 완료 판정에 섞지 않습니다.</p>
+  </article>
+  <footer class="meta">계획 v1 · 2026-11-02 · 승인 전에는 UI/앱 흐름 코드를 수정하지 않습니다. HTML과 Markdown은 같은 결정·범위·검증 조건을 설명합니다.</footer>
+</main></body>
+</html>

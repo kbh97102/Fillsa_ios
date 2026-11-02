@@ -1,5 +1,7 @@
 # [랜딩 페이지] `0.onboarding`
 
+2026-11-02 Notion QA에서 신규 설치 후 가이드 → 로그인 → Home 순서를 요청했다. 기존 첫 로그인 후 가이드 정책과 달라 [온보딩 이슈별 계획 v1](2026-11-02-onboarding-3ffe639f-plan.md)의 사용자 승인 전까지 아래 구현 기록은 변경하지 않는다. Figma 기준과 컴포넌트는 [가이드 화면 문서](0_onboarding_guide.md), 검증 기록은 [이슈별 QA](../design-qa/2026-11-02-onboarding-3ffe639f-qa.md)를 참조한다.
+
 ## 기능
 
 - 앱 최초 다운로드 시 시스템 알림 허용 OS 팝업 노출
