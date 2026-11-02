@@ -87,9 +87,7 @@ struct AppView: View {
 
         case .onboardingGuide:
             OnboardingGuideView(
-                finish: {
-                    viewStore.send(.onboardingGuideFinished)
-                }
+                store: store.scope(state: \.onboardingGuide, action: \.onboardingGuide)
             )
 
         case .main:

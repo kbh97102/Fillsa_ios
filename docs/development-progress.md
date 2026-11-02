@@ -1,5 +1,10 @@
 # Development Progress
 
+## 2026-11-02 · 온보딩 Notion QA
+
+- 사용자 승인 계획 v1에 따라 첫 로그인 후 가이드 정책을 신규 설치 직후 가이드 → 로그인 → Home으로 교체했다. 화면별 새 제목·설명과 이전 페이지 뒤로가기를 TCA 상태·액션으로 연결했다.
+- Light/Dark 3페이지 Figma 기준과 수정 전/후 iPhone 17e 캡처를 [이슈별 QA](design-qa/2026-11-02-onboarding-3ffe639f-qa.md)에 기록한다. 기존 2026-10-25 기록은 당시 정책의 이력이다.
+
 ## 2026-10-25 · iOS 신규 QA
 
 - 2026-10-20 등록 iOS 관련 8건의 원인 분석·해결 계획을 Notion에 기록하고 상태를 In progress로 변경했다.

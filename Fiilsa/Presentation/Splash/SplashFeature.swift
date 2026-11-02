@@ -88,17 +88,24 @@ struct SplashFeature {
 
     private func resolveDestination() -> Effect<Action> {
         .run { send in
-            let isFirstOpen = (try? await sessionClient.isFirstOpen()) ?? true
-            if isFirstOpen {
-                try? await sessionClient.setFirstOpen(false)
+            do {
+                let isFirstOpen = try await sessionClient.isFirstOpen()
+                let isOnboardingCompleted = try await sessionClient.isOnboardingCompleted()
+                let isLoggedIn = try await sessionClient.isLoggedIn()
+                if isFirstOpen && !isOnboardingCompleted {
+                    await send(.ready(.onboardingGuide(isLoggedIn: isLoggedIn)))
+                } else {
+                    await send(.ready(isLoggedIn ? .home : .login))
+                }
+            } catch {
+                await send(.ready(.login))
             }
-            let isLoggedIn = (try? await sessionClient.isLoggedIn()) ?? false
-            await send(.ready(isLoggedIn ? .home : .login))
         }
     }
 }
 
 enum SplashDestination: Equatable {
+    case onboardingGuide(isLoggedIn: Bool)
     case login
     case home
 }

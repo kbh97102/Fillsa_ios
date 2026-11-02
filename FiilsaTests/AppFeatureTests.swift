@@ -4,53 +4,106 @@ import XCTest
 
 @MainActor
 final class AppFeatureTests: XCTestCase {
-    func test_firstLoginShowsGuideAndCompletionSurvivesAnotherLogin() async {
-        let completed = LockIsolated(false)
+    func test_loginSuccessOpensHomeWithoutRepeatingOnboarding() async {
         var state = AppFeature.State()
         state.screen = .login
         state.memberAccess = .loginRequired
         let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
-            $0.sessionClient.isOnboardingCompleted = { completed.value }
+            $0.sessionClient.isOnboardingCompleted = { false }
+            $0.hiddenPopupClient.clearAllIfNeeded = {}
+            $0.commonClient.getPopupGeneral = { throw ErrorResponse.defaultError }
+            $0.commonClient.getPopupVersionUpdate = { _ in throw ErrorResponse.defaultError }
+        }
+        store.exhaustivity = .off
+
+        await store.send(.login(.delegate(.moveHome)))
+        XCTAssertEqual(store.state.screen, .main)
+    }
+
+    func test_guestGuideCompletionOpensLoginAndNextLoginOpensHome() async {
+        let completed = LockIsolated(false)
+        var state = AppFeature.State()
+        state.screen = .onboardingGuide
+        state.memberAccess = .loginRequired
+        let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
             $0.sessionClient.completeOnboarding = { completed.setValue(true) }
+            $0.sessionClient.setFirstOpen = { _ in }
             $0.hiddenPopupClient.clearAllIfNeeded = {}
             $0.commonClient.getPopupGeneral = { throw ErrorResponse.defaultError }
             $0.commonClient.getPopupVersionUpdate = { _ in throw ErrorResponse.defaultError }
 
         }
         store.exhaustivity = .off
-        await store.send(.login(.delegate(.moveHome)))
-        await store.receive(.onboardingStatusLoaded(false))
-        XCTAssertEqual(store.state.screen, .onboardingGuide)
         await store.send(.onboardingGuideFinished)
         await store.receive(.onboardingCompletionSaved)
         await store.finish()
         XCTAssertTrue(completed.value)
-        XCTAssertEqual(store.state.screen, .main)
-        await store.send(.myPage(.delegate(.loggedOut)))
+        XCTAssertEqual(store.state.screen, .login)
         await store.send(.login(.delegate(.moveHome)))
-        await store.receive(.onboardingStatusLoaded(true))
         await store.finish()
         XCTAssertEqual(store.state.screen, .main)
     }
 
-    func test_lateOnboardingResponseAfterLogoutCannotOpenHome() async {
+    func test_lateOnboardingCompletionAfterLogoutCannotOpenHome() async {
         var state = AppFeature.State()
         state.memberAccess = .loginRequired
         state.screen = .login
         let store = TestStore(initialState: state) { AppFeature() }
-        await store.send(.onboardingStatusLoaded(true))
         await store.send(.onboardingCompletionSaved)
     }
 
     func test_guestGuideCompletionCannotOpenHome() async {
         var state = AppFeature.State()
         state.screen = .onboardingGuide
-        let store = TestStore(initialState: state) { AppFeature() }
+        state.memberAccess = .loginRequired
+        let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+            $0.sessionClient.completeOnboarding = {}
+            $0.sessionClient.setFirstOpen = { _ in }
+        }
         store.exhaustivity = .off
 
         await store.send(.onboardingGuideFinished)
+        await store.receive(.onboardingCompletionSaved)
 
         XCTAssertEqual(store.state.screen, .login)
+    }
+
+    func testFirstOpenSplashRoutesGuestToGuide() async {
+        let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
+        await store.send(.splash(.delegate(.move(.onboardingGuide(isLoggedIn: false))))) {
+            $0.memberAccess = .loginRequired
+            $0.screen = .onboardingGuide
+        }
+    }
+
+    func testGuidePersistenceFailureKeepsGuideVisible() async {
+        var state = AppFeature.State()
+        state.memberAccess = .loginRequired
+        state.screen = .onboardingGuide
+        let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+            $0.sessionClient.completeOnboarding = { throw ErrorResponse.defaultError }
+            $0.sessionClient.setFirstOpen = { _ in XCTFail("Must not clear first-open on failure") }
+        }
+        await store.send(.onboardingGuideFinished)
+        await store.finish()
+        XCTAssertEqual(store.state.screen, .onboardingGuide)
+    }
+
+    func testRestoredMemberReturnsHomeAfterGuide() async {
+        var state = AppFeature.State()
+        state.memberAccess = .member
+        state.screen = .onboardingGuide
+        let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+            $0.sessionClient.completeOnboarding = {}
+            $0.sessionClient.setFirstOpen = { _ in }
+            $0.hiddenPopupClient.clearAllIfNeeded = {}
+            $0.commonClient.getPopupGeneral = { throw ErrorResponse.defaultError }
+            $0.commonClient.getPopupVersionUpdate = { _ in throw ErrorResponse.defaultError }
+        }
+        store.exhaustivity = .off
+        await store.send(.onboardingGuideFinished)
+        await store.receive(.onboardingCompletionSaved)
+        XCTAssertEqual(store.state.screen, .main)
     }
 
     func test_lateSplashHomeResultCannotReopenMemberScreen() async {
