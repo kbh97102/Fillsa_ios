@@ -1,5 +1,11 @@
 # Development Progress
 
+## 2026-11-02 · 로그인 안내 문구 Notion QA
+
+- 최신 Notion 댓글의 기기별 중앙 정렬 제보를 독립 브랜치 `codex/qa-20261102-login-caption`에서 계획 v1 승인 후 수정했다. `LoginView`의 안내 문구 외부 프레임을 가운데 정렬로 바꿨다.
+- iPhone SE 3세대, 17e, 17 Pro Max에서 Light/Dark 로그인 UI 테스트가 각각 2건씩 통과했다. 375pt 기기의 2줄, 390/440pt 기기의 1줄 문구 중심을 확인했다. [이슈별 QA](design-qa/2026-11-02-login-caption-3ffe639f-qa.md) · [AS-IS/TO-BE HTML 보고서](design-qa/2026-11-02-login-caption-3ffe639f-report.html).
+- 안내 문구 컴포넌트는 부분 통과. Figma 360×720pt와 실행 기기 크기, 기존 비회원 버튼 정책 차이로 전체 조립 화면의 Figma 수용은 Blocked다. Notion 상태는 변경하지 않았다.
+
 ## 2026-10-25 · iOS 신규 QA
 
 - 2026-10-20 등록 iOS 관련 8건의 원인 분석·해결 계획을 Notion에 기록하고 상태를 In progress로 변경했다.

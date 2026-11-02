@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>로그인 안내 문구 중앙 정렬 · AS-IS / TO-BE</title>
+<style>
+:root{color-scheme:light;--ink:#20242b;--muted:#596471;--line:#dce2e7;--accent:#255b78}*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}main{max-width:1320px;margin:auto;padding:44px 24px 80px}header,section,article{margin-top:24px;padding:26px;background:#fff;border:1px solid var(--line);border-radius:14px}header{margin-top:0}h1{margin:4px 0 12px;font-size:clamp(30px,4vw,42px);line-height:1.25}h2{margin:0 0 16px;font-size:24px}h3{margin:12px 0 8px;font-size:18px}a{color:#165caa;overflow-wrap:anywhere}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em}.meta,figcaption{color:var(--muted);font-size:14px}.notice{margin-top:22px;padding:16px 20px;background:#fff4e5;border-left:4px solid #bb741d}.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.overview a{display:block;padding:14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}.overview strong{display:block}.overview span{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.source-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure{margin:0;padding:12px;border:1px solid var(--line);border-radius:8px}img{display:block;max-width:100%;max-height:580px;height:auto;margin:0 auto 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:8px;background:#f6f8f9;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}ol.source{padding-left:24px}ol.source>li{padding:10px 0;border-bottom:1px solid var(--line)}table{border-collapse:collapse;width:100%}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f3f6f8}code{overflow-wrap:anywhere}@media(max-width:800px){main{padding:24px 14px 50px}.grid,.overview,.source-columns{grid-template-columns:1fr}header,section,article{padding:18px}}@media print{body{background:white}main{padding:0}figure,tr{break-inside:avoid}}
+</style></head><body><main>
+<header><div class="eyebrow">NOTION QA / AS-IS → TO-BE</div><h1>로그인 안내 문구 중앙 정렬</h1>
+<p>일부 기기에서 “로그인 후, 나만의 필사를 안전하게 저장할 수 있습니다.”가 왼쪽으로 치우친 제보를 처리했습니다. SwiftUI 문구의 확장 프레임 정렬을 Figma처럼 가운데로 바꿨습니다.</p>
+<p class="meta">2026-11-02 · 기준 stage <code>2c99ab1</code> · 독립 브랜치 <code>codex/qa-20261102-login-caption</code> · 승인 계획 v1 · iPhone SE 3세대 / 17e / 17 Pro Max, iOS 26.4.1</p>
+<div class="notice"><strong>문구 중앙 정렬 수정 및 Light/Dark UI 테스트 통과 · 전체 Figma 화면 Blocked.</strong> 375pt의 두 줄 문구와 390/440pt의 한 줄 문구는 중심을 확인했습니다. 기준 프레임 360×720pt와 실행 화면 크기, 기존 회원 전용 비회원 버튼 차이가 남습니다.</div></header>
+<section aria-label="이슈 한눈에 보기"><h2>이슈 한눈에 보기</h2><div class="overview">
+<a href="#notion-source"><strong>Notion 원본</strong><span>다른 기기에서 로그인 안내 문구 중심 이탈 제보</span></a>
+<a href="#issue-cause"><strong>확인된 원인</strong><span>문구 내부 가운데 정렬 뒤 외부 프레임은 leading 배치</span></a>
+<a href="#issue-solution"><strong>해결방법</strong><span>로그인 문구 외부 프레임 정렬을 center로 변경</span></a>
+<a href="#issue-comparison"><strong>AS-IS → TO-BE</strong><span>Light/Dark 실행·Figma 전체 프레임 대조</span></a>
+</div></section>
+<article id="notion-source"><h2>Notion 원본 이슈</h2>
+<p><a href="https://app.notion.com/p/3ffe639fc7a480b0b19cf56f597ddba9">로그인 &gt; 구글 계정으로 시작하기 누락</a> · page ID <code>3ffe639f-c7a4-80b0-b19c-f56f597ddba9</code> · 생성 2026-10-20 03:55 UTC · 마지막 수정 2026-10-31 07:00 UTC · 2026-11-02 13:46 UTC 재조회. 상태 In progress, 우선순위 높음, Device iOS, Category 기능.</p>
+<p>본문 최상위 블록 24개, 하위 할 일 2개, 비교 열 안의 블록 5개와 댓글 2건을 모두 조회했습니다. 아래는 원문 블록의 순서와 의미를 보존한 기록입니다. 2026-10-25 Google·로고·링크 처리 기록은 이 이슈의 과거 내용이고, 이번 수정은 최신 댓글의 문구 정렬만 대상으로 합니다.</p>
+<details><summary>Notion 본문 전체 24블록 펼치기</summary><ol class="source"><li><strong>☑ 할 일</strong><pre>‘구글 계정으로 시작하기’ 누락됨</pre></li>
+<li><strong>☑ 할 일</strong><pre>Fillsa 로고 이미지 ‘TO-BE’ 이미지로 변경필요!</pre></li>
+<li><strong>☑ 할 일</strong><pre>이용약관, 개인정보 처리방침 → 링크 기능 미적용</pre><ul><li>이용약관 → https://www.fillsa.com/terms</li><li>개인정보 처리방침 → https://www.fillsa.com/privacy</li></ul></li>
+<li><strong>원본 열 비교</strong><div class="source-columns"><figure><img src="assets/qa-login-caption-3ffe639f-20261102/notion-original-as-is.png" alt="Notion 원문 AS-IS 첨부"><figcaption>원본 왼쪽 열 [AS-IS] · 1206×2622px</figcaption></figure><figure><img src="assets/qa-login-caption-3ffe639f-20261102/notion-original-to-be.png" alt="Notion 원문 TO-BE 첨부"><figcaption>원본 오른쪽 열 [TO-BE] · 426×852px · “비회원으로 시작하기 없는게 맞음!” 메모</figcaption></figure></div></li>
+<li><strong>제목 2</strong><pre>iOS 원인 분석 및 해결 계획 · 2026-10-25</pre></li>
+<li><strong>paragraph</strong><pre>분석일: 2026-10-25 (KST) | 대상: iOS | 코드 기준: Fiilsa 현재 checkout, HEAD 790e92a.
+이번 기록은 원인 분석·해결 계획이다. 앱 코드는 수정하지 않았고 시뮬레이터/실기기·실서버 테스트도 실행하지 않았다. 코드로 확인된 사실과 런타임 확인이 필요한 추론을 구분했다. TCA의 State/Action/Reducer는 Android MVI의 화면 상태/이벤트/ViewModel 처리에 대응하며, View는 Jetpack Compose처럼 상태를 받아 화면을 그리는 부분이다.</pre></li>
+<li><strong>제목 3</strong><pre>원인과 근거</pre></li>
+<li><strong>paragraph</strong><pre>확인: docs/screens/1_login.md의 iOS 전환 결정은 Apple/Kakao만 제공하고 Google을 제외한다. LoginView.swift:62·76, LoginFeature.Action, Core/Dependencies/SocialAuthClient.swift:15–17도 이 정책대로 두 공급자만 구현되어 있다. 사용자가 제공한 Figma 페이지(2438:3437, v. 3.0)의 iOS 프레임 2438:4854/2438:6471에는 Apple·Kakao·Google 버튼이 모두 있다. 따라서 Google 누락은 기존 iOS 전환 결정이 현재 QA/Figma 요구와 달라 발생한 구현 범위 누락이다.
+약관 링크 콜백 자체는 존재한다. LoginView.swift:90–96은 QA에 적힌 fillsa.com URL이 아닌 과거 home.fillsa.store 주소를 사용한다. LoginAgreementText.swift:29–42는 실제 링크 텍스트 대신 문장 전체를 둘로 나눈 투명 버튼을 덮어 씌운다. URL 불일치는 확정, 탭 영역 불일치가 실제 미동작에 미친 영향과 구 URL 응답 상태는 런타임 확인이 필요하다.
+로고는 LoginView.swift:47에서 icn_top_logo/icn_top_logo_dark를 154×70으로 표시한다. 제공된 Figma의 로고 영역은 2438:4899(Light)/2438:6516(Dark), 180×150이며 '나만의 필사로 채우다,' 문구를 포함한다. Light 전체 프레임을 직접 캡처해 QA TO-BE 이미지와 같은 구성을 확인했다.</pre></li>
+<li><strong>제목 3</strong><pre>해결 방안</pre></li>
+<li><strong>paragraph</strong><pre>1. 제공된 iOS Figma와 새 QA를 반영해 Google 제외로 적힌 기존 화면 기획을 갱신한다. Apple/Kakao 인증 흐름을 보존하면서 Google 인증 → SocialAuthUser → 기존 authUseCases.login 경로로 연결한다. SDK·클라이언트 설정·URL 처리·서버 provider 계약을 함께 확인한다. 버튼만 추가하지 않는다.
+2. 약관/개인정보 URL을 QA 명시 주소 https://www.fillsa.com/terms/ 와 https://www.fillsa.com/privacy/ 로 맞추고, 각 텍스트에 실제 링크 동작과 접근성 이름을 연결한다. 최신 Figma의 문구·줄바꿈은 보존한다.
+3. 최신 Figma에서 로그인 로고 원본을 추출해 Bundle 자산에 반영한다. 비회원 시작 버튼은 QA 메모와 회원 전용 정책에 따라 추가하지 않는다.</pre></li>
+<li><strong>제목 3</strong><pre>영향 범위와 검증 계획</pre></li>
+<li><strong>paragraph</strong><pre>LoginView, LoginAgreementText, LoginButton, LoginFeature, SocialAuthClient, 앱 URL 처리/인증 설정, 로고 Assets 및 1_login.md. Google 추가 시 관련 의존성·fixture 초기화와 인증 mock 호출부까지 확인한다. LoginFeatureTests, LoginDarkModeUITests와 인증 취소·실패·중복 탭·서버 로그인·로그아웃 후 재로그인 검증이 필요하다. 약관은 실제 단어 탭 및 목적 URL 도달을 각각 검증한다.</pre></li>
+<li><strong>제목 3</strong><pre>Figma 기준 및 확인 사항</pre></li>
+<li><strong>paragraph</strong><pre>사용자 제공 페이지: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-3437 (페이지 이름 v. 3.0). 직접 탐색해 찾은 iOS 전체 프레임: Light https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-4854 (1.login-apple), Dark https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-6471 (1.login_dark-apple), 모두 360×720.
+로고 Light 2438:4899 / Dark 2438:6516; Google 버튼 Light 2438:4865 / Dark 2812:1508; 약관 Light 2438:4898 / Dark 2438:6515. 두 전체 프레임 screenshot 추출 성공, Light를 QA TO-BE 이미지와 직접 확인했다. 임시 다운로드 URL이 아닌 위 node 링크를 재현 가능한 기준으로 사용한다.
+Figma에는 비회원 버튼이 남아 있지만 사용자 지시로 제거한 정책 및 QA의 '비회원으로 시작하기 없는게 맞음'을 우선한다. 나머지 버튼 순서/문구/로고는 이 프레임을 기준으로 계획한다. 이 제공 페이지를 근거로 다른 화면의 기존 2929/3088 계열 참조를 일괄 교체하지 않는다.</pre></li>
+<li><strong>제목 3</strong><pre>미검증 사항과 주의점</pre></li>
+<li><strong>paragraph</strong><pre>인증 공급자 확대는 서버 식별자·설정과 함께 검증해야 한다. 기존 Apple/Kakao 로그인 및 회원 전용 접근을 회귀시키지 않는다. 현재 분석은 코드·기획 대조이며 실제 OAuth/링크 동작은 미검증이다.</pre></li>
+<li><strong>paragraph</strong><pre>구현 시작 전 화면별 기획에 Figma URL·프레임·컴포넌트·상태·QA 기록 링크를 확정한다. Figma 원본 전체 프레임을 확보하고 컴포넌트부터 수정한 뒤 조립 화면을 대조한다. docs/ui-redesign-workflow.md의 최대 5회 검증을 따르며 실제 캡처 대조 전에는 완료/Pass로 바꾸지 않는다.</pre></li>
+<li><strong>제목 2</strong><pre>iOS 구현 진행 및 검증 · 2026-10-25</pre></li>
+<li><strong>paragraph</strong><pre>Apple→Kakao→Google 순서·Figma 문구, 로고/Google 원본 SVG, Google #EEEEEF 배경을 반영했다. 약관·개인정보는 해당 텍스트에만 실제 URL 링크를 설정했다. GoogleSignIn 10.1.0 인증/취소, URL callback, 기존 서버 로그인 흐름을 연결했다.</pre></li>
+<li><strong>paragraph</strong><pre>LoginFeature Google 성공/취소 단위 테스트, Light/Dark 3개 provider·링크 UI 테스트 통과. 약관 두 URL HTTP 200 확인. 실제 Google 계정 OAuth·서버 로그인과 실기기 복귀는 미검증.</pre></li>
+<li><strong>paragraph</strong><pre>공통 검증: iPhone 17e iOS 26.4.1에서 자동 테스트 140건 통과. QA 기록: docs/design-qa/2026-10-25-ios-qa.md. Figma 360pt와 런타임 390pt 및 기존 폰트/레이아웃 차이로 전체 화면 최종 수용은 Blocked이며, 티켓 상태는 In progress를 유지한다. 저장 팝업은 별도로 정책 확인 대기.</pre></li>
+<li><strong>제목 2</strong><pre>iOS 구현 결과 정리 · 2026-10-25</pre></li>
+<li><strong>paragraph</strong><pre>Apple→Kakao→Google 순서·Figma 문구, 로고/Google 원본 SVG, Google #EEEEEF 배경을 반영했다. 약관·개인정보는 해당 텍스트에만 실제 URL 링크를 설정했다. GoogleSignIn 10.1.0 인증/취소, URL callback, 기존 서버 로그인 흐름을 연결했다.
+검증: LoginFeature Google 성공/취소 단위 테스트, Light/Dark 3개 provider·링크 UI 테스트 통과. 약관 두 URL HTTP 200 확인. 실제 Google 계정 OAuth·서버 로그인과 실기기 복귀는 미검증.</pre></li>
+<li><strong>paragraph</strong><pre>전체 단위·저장 팝업 UI 회귀: 142건 통과, 실패·skip 0 (Fiilsa-popup-final.xcresult). QA 원문·첨부·원인·수정·검증 결과를 docs/design-qa/2026-10-25-ios-qa-report.html에 정리한다. 시각 검증은 360/390pt 프레임·미등록 폰트·기존 배경 레이아웃 차이로 Blocked. 실계정 OAuth·실서버 v2·이미지 업로드/삭제는 미검증. 상태는 In progress 유지하며 UI 최종 완료를 의미하지 않는다.</pre></li></ol></details>
+<h2>Notion 댓글 원문</h2><section class="comment"><h3>2026-10-31 07:00:00 UTC · 다영 이 · 댓글 40ae639f-c7a4-8083-972f-001d162b50bf</h3><pre>[디자인-iOS]
+’로그인 후, 나만의 필사를 안전하게 저장할 수 있습니다.’ → 해당 부분 중앙정렬 다른 기기에서도 확인 요청드려요!
+제 폰에서는 현재 중앙정렬이 깨지네유 cc. @SooJi </pre><p>제보 당시 댓글 첨부 1개: <a href="assets/qa-login-caption-3ffe639f-20261102/notion-comment-1.png">기기 화면 PNG 보존본</a> (1206×2622px).</p></section>
+<section class="comment"><h3>2026-11-02 06:25:00 UTC · SooJi · 댓글 40ce639f-c7a4-8013-ac0c-001d20f7d99e</h3><pre>@SooJi 확인해보았는데, 저도 다영님이 남겨주신 QA 캡쳐본 처럼 나타나고 있습니다!</pre><p>첨부 없음.</p></section>
+<h2>승인 범위와 수정 전 재현</h2>
+<p>사용자가 <a href="../screens/2026-11-02-login-caption-3ffe639f-plan.html">HTML 계획 v1</a>에 “v1 승인”했습니다. <a href="../screens/2026-11-02-login-caption-3ffe639f-plan.md">Markdown 계획</a>과 <a href="2026-11-02-login-caption-3ffe639f-qa.md">차수별 QA</a> 참조. 승인 범위는 안내 문구 수평 중앙 정렬과 Light/Dark·기기 폭 검증입니다.</p>
+<p>수정 전 iPhone 17e의 Light/Dark UI 테스트 2건은 기존 버튼·링크 기능에 대해 통과했고, 전체 화면 캡처를 확보했습니다. 그 기기에서 문구 중심 이탈은 작았습니다. Notion 실기기 제보와 코드의 leading 설정이 원인 판단 근거이며, 제보 실기기 자체를 재현한 것은 아닙니다.</p>
+<h2 id="issue-cause">확인된 원인</h2><p><code>LoginView.swift</code> 문구에 <code>.multilineTextAlignment(.center)</code>가 있지만 바깥쪽 <code>.frame(maxWidth: .infinity, alignment: .leading)</code>이 짧은 한 줄 내용 뷰를 왼쪽에 배치합니다. Figma 문구 노드 Light <code>2438:4857</code> / Dark <code>2438:6474</code>는 320pt 영역에서 가운데 정렬입니다. 기기 폭에 따라 줄바꿈이 달라지면 치우침 정도도 달라집니다.</p>
+<h2 id="issue-solution">해결방법과 실제 수정</h2><p>바깥 프레임 정렬을 <code>.center</code>로 한 줄 변경했습니다. 좌우 20pt 여백, 문구, Pretendard 16pt, 색상, 세로 간격과 Apple/Kakao/Google·약관 동작은 유지됩니다. SwiftUI의 <code>Text</code>와 <code>.frame</code>은 Android Compose의 Text와 부모 배치 규칙에 가깝습니다. 고정 320pt 너비 대안은 다른 기기 줄바꿈에 불리해 사용하지 않았습니다. TCA State/Action/Reducer, domain/data, OAuth/API 계약은 수정하지 않았습니다.</p></article>
+<section id="issue-comparison"><h2>Light · AS-IS / Figma / TO-BE 전체 프레임</h2><p>원본 비율을 유지하며 자르지 않았습니다. Figma는 360×720pt, 실행은 iPhone 17e 390×844pt입니다.</p><div class="grid">
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/as-is-login-light.png" alt="수정 전 로그인 Light 전체 화면"><figcaption>AS-IS · iPhone 17e / iOS 26.4.1 · 390×844pt · stage 2c99ab1.</figcaption></figure>
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/figma-login-light.png" alt="Figma 로그인 Light 전체 프레임"><figcaption>Figma · 노드 2438:4854 · 360×720pt · 안내 문구 2438:4857.</figcaption></figure>
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/to-be-login-light-17e.png" alt="수정 후 로그인 Light 전체 화면"><figcaption>TO-BE · 같은 시뮬레이터 · 한 줄 안내 문구 중앙 정렬.</figcaption></figure>
+</div></section>
+<section><h2>Dark · AS-IS / Figma / TO-BE 전체 프레임</h2><div class="grid">
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/as-is-login-dark.png" alt="수정 전 로그인 Dark 전체 화면"><figcaption>AS-IS · iPhone 17e / iOS 26.4.1 · 390×844pt.</figcaption></figure>
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/figma-login-dark.png" alt="Figma 로그인 Dark 전체 프레임"><figcaption>Figma · 노드 2438:6471 · 360×720pt · 안내 문구 2438:6474.</figcaption></figure>
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/to-be-login-dark-17e.png" alt="수정 후 로그인 Dark 전체 화면"><figcaption>TO-BE · 같은 시뮬레이터 · 한 줄 안내 문구 중앙 정렬.</figcaption></figure>
+</div></section>
+<section><h2>작은 기기 · 두 줄 문구 보조 확인</h2><div class="source-columns">
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/to-be-login-light-compact.png" alt="수정 후 iPhone SE 3세대 로그인 Light 전체 화면"><figcaption>TO-BE · iPhone SE 3세대 / iOS 26.4.1 · 375×667pt Light. 두 줄 문구가 가운데 정렬입니다.</figcaption></figure>
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/to-be-login-dark-compact.png" alt="수정 후 iPhone SE 3세대 로그인 Dark 전체 화면"><figcaption>TO-BE · 같은 기기 Dark. 두 줄 문구 중앙 정렬. 캡처 순간 일부 버튼 글자가 늦게 표시되어 전체 화면 최종 판정에는 쓰지 않았습니다.</figcaption></figure>
+</div></section>
+<section><h2>넓은 기기 · 한 줄 문구 보조 확인</h2><div class="source-columns">
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/to-be-login-light-promax.png" alt="수정 후 iPhone 17 Pro Max 로그인 Light 전체 화면"><figcaption>TO-BE · iPhone 17 Pro Max / iOS 26.4.1 · 440×956pt Light. 한 줄 문구 중앙 정렬. 캡처 순간 버튼 글자가 일부 늦게 표시되어 전체 화면 최종 판정에는 쓰지 않았습니다.</figcaption></figure>
+<figure><img src="assets/qa-login-caption-3ffe639f-20261102/to-be-login-dark-promax.png" alt="수정 후 iPhone 17 Pro Max 로그인 Dark 전체 화면"><figcaption>TO-BE · 같은 기기 Dark. 문구 중심 보조 증거이며 버튼 글자 렌더 안정화 전 캡처입니다.</figcaption></figure>
+</div></section>
+<section><h2>검증과 남은 차이</h2><table><thead><tr><th>항목</th><th>실행·결과</th><th>증거</th></tr></thead><tbody>
+<tr><td>AS-IS 로그인 Light/Dark</td><td>2026-11-02 iPhone 17e UI 테스트 2건 통과, 전체 캡처 확보</td><td><code>/tmp/fiilsa-qa-login-caption-as-is.xcresult</code></td></tr>
+<tr><td>TO-BE 로그인 Light/Dark</td><td>2026-11-02 iPhone 17e UI 테스트 2건 통과, 문구 중앙 정렬 확인</td><td><code>/tmp/fiilsa-qa-login-caption-to-be-17e.xcresult</code></td></tr>
+<tr><td>넓은 기기 회귀</td><td>2026-11-02 iPhone 17 Pro Max UI 테스트 2건 통과, 문구 중심 확인</td><td><code>/tmp/fiilsa-qa-login-caption-to-be-promax.xcresult</code></td></tr>
+<tr><td>작은 기기 두 줄</td><td>2026-11-02 iPhone SE 3세대 UI 테스트 2건 통과, 두 줄 문구 중심 확인</td><td><code>/tmp/fiilsa-qa-login-caption-to-be-compact.xcresult</code></td></tr>
+<tr><td>실기기·실계정 인증</td><td>미실행 · 이번 문구 변경의 기능 검증 범위 밖</td><td>없음</td></tr>
+</tbody></table>
+<p>1차 컴포넌트 대조에서 17e Light/Dark 한 줄 문구가 가운데로 이동했고 Pro Max에서도 중심을 확인했습니다. SE 3세대에서는 Figma처럼 두 줄이 된 문구의 중심을 확인했습니다. 문구·글꼴 크기·색·로고·버튼/약관 순서를 확인했습니다. 전체 화면은 Figma 360×720pt와 실행 375×667pt/390×844pt/440×956pt, Figma에 있는 비회원 버튼과 기존 회원 전용 정책 차이, status bar·하단 공간 차이로 Blocked입니다. 동일 크기·상태에서 재검증해야 합니다.</p>
+<p>브라우저 도구가 이 세션에서 사용 불가하여 이 HTML의 넓은/좁은 화면 시각 점검은 하지 않았고 상대 링크·이미지 존재를 정적으로 검사했습니다. Notion 상태는 변경하지 않았습니다.</p></section>
+<footer class="meta"><a href="../screens/2026-11-02-login-caption-3ffe639f-plan.html">승인 계획</a> · <a href="2026-11-02-login-caption-3ffe639f-qa.md">QA 기록</a> · Figma 전체 화면 수용 Blocked</footer>
+</main></body></html>

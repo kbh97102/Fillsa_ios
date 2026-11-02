@@ -21,7 +21,7 @@
     <div class="eyebrow">NOTION QA · 로그인 · 3ffe639f-c7a4-80b0-b19c-f56f597ddba9</div>
     <h1>로그인 안내 문구 중앙 정렬</h1>
     <p>최신 Notion 댓글은 일부 기기에서 안내 문구가 화면 가운데에서 벗어난다고 제보했습니다. Figma Light/Dark 문구 노드의 가운데 정렬을 기준으로 작은 표시 수정과 복수 폭 검증을 계획합니다.</p>
-    <p><span class="status">계획 v1 · 검토 대기 · 구현 전</span></p>
+    <p><span class="status">계획 v1 · 사용자 “v1 승인” · 기능 검증 통과 / Figma 전체 화면 Blocked</span></p>
     <p class="meta"><a href="https://app.notion.com/p/3ffe639fc7a480b0b19cf56f597ddba9">Notion 원본</a> · <a href="2026-11-02-login-caption-3ffe639f-plan.md">Markdown 계획</a> · 기준 stage 2c99ab1 · 독립 브랜치 codex/qa-20261102-login-caption</p>
   </header>
   <section class="panel"><h2>검토할 기준과 현재 증거</h2><div class="proof">
@@ -45,7 +45,7 @@
     <ol><li>수정 전 전체 화면과 코드 근거를 기록합니다.</li><li><code>LoginView.swift</code>의 안내 문구 외부 프레임 정렬을 가운데로 바꿉니다.</li><li>Light/Dark 로그인 fixture를 재실행하고 복수 폭에서 한 줄·두 줄 문구 위치를 검증합니다.</li><li>화면 계획·QA·독립 AS-IS/TO-BE HTML 보고서를 실제 결과로 갱신합니다.</li></ol>
     <h2 id="validation">검증·완료 조건과 위험</h2>
     <p>문구 컴포넌트를 Figma 노드 `2438:4857` / `2438:6474`와 먼저 비교하고 Light/Dark 전체 프레임을 이어서 비교합니다. 최대 5차 검증입니다. Figma 360×720pt와 기본 시뮬레이터 390×844pt 및 기존 회원 전용 버튼 차이를 같다고 판정할 수 없으면 전체 화면은 Blocked로 남깁니다. 문구 변화가 줄바꿈과 버튼의 세로 시작점에 영향을 주는지 확인합니다. 한 줄 수정은 독립 브랜치 커밋으로 되돌릴 수 있습니다.</p>
-    <p>승인 요청 범위는 안내 문구의 수평 중앙 정렬과 검증·보고입니다. 제품 판단 질문은 없습니다. 최신 Notion 요구와 Figma 방향이 일치합니다.</p>
+    <p>사용자 “v1 승인”의 범위는 안내 문구의 수평 중앙 정렬과 검증·보고입니다. 제품 판단 질문은 없습니다. 최신 Notion 요구와 Figma 방향이 일치합니다.</p>
   </article>
   <footer class="meta">브라우저 시각 점검이 불가능하면 HTML 상대 링크·이미지 존재를 정적으로 확인하고 QA에 기록합니다.</footer>
 </main></body></html>
