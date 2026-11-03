@@ -96,6 +96,12 @@
       <tr><td>사진첩 실제 저장</td><td>권한 허용 후 “저장 성공” UI 테스트 통과</td><td><code>/tmp/fiilsa-qa-20261101-share-save-2.xcresult</code></td></tr>
     </tbody></table>
     <p>컴포넌트 대조 1차에서 아이콘, 원 색상, 상단 전경을 수정했고 2차에서 뒤로가기 SVG 방향과 Dark 카드 렌더 안정 시간을 보정했습니다. 카카오톡 외부 앱의 최종 이미지 수신은 확인하지 않았습니다. 조립 화면은 크기, 인접 카드, 문구 데이터 차이로 Blocked입니다. 동일 크기와 동일 데이터 상태에서 전체 화면을 다시 비교해야 합니다. 브라우저 도구가 이 세션에서 사용 불가하여 이 HTML의 넓은/좁은 화면 시각 점검은 하지 않았고 상대 링크·이미지 존재를 정적으로 검사했습니다. Notion 상태는 변경하지 않았습니다.</p>
+    <h3>2026-11-03 시뮬레이터 재검증</h3>
+    <p>Computer Use의 Simulator 접근이 거부되어 CLI/XCTest로 Share를 새로 실행했습니다. Light/Dark 화면·복사·사진 저장 UI 테스트 2건이 통과했습니다(<code>/tmp/fiilsa-qa-20261103-share.xcresult</code>). 내보낸 이미지의 네 모서리 alpha 255 단위 테스트도 1건 통과했습니다(<code>/tmp/fiilsa-qa-20261103-share-image.xcresult</code>). 자동 Dark 캡처에서 카드 글자가 빠져 보였으나, 같은 빌드를 직접 설치·실행하고 약 3초 뒤 캡처하자 정상 표시됐습니다. 지속되는 글자 결함으로 판정하지 않았습니다. Figma 전체 화면은 계속 Blocked입니다.</p>
+    <div class="grid">
+      <figure><h3>재검증 · Light</h3><img src="assets/qa-share-408e639f-20261101/recheck-20261103-share-light.png" alt="2026-11-03 Share Light 전체 화면"><figcaption>iPhone 17e / 390×844pt / XCTest 캡처.</figcaption></figure>
+      <figure><h3>재검증 · Dark 안정 후</h3><img src="assets/qa-share-408e639f-20261101/recheck-20261103-share-dark-stable.png" alt="2026-11-03 Share Dark 카드 글자 표시 전체 화면"><figcaption>같은 빌드 / xcrun simctl 직접 실행 / 약 3초 후 캡처.</figcaption></figure>
+    </div>
   </section>
 </main></body>
 </html>
