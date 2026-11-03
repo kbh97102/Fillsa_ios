@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>미완료 iOS QA 9건 · 독립 검토 보고서</title>
+  <style>
+    :root { color-scheme: light; --ink:#20212b; --muted:#5f6372; --line:#dfe2ec; --paper:#fff; --canvas:#f5f6fb; --blue:#4053bd; --light:#eef1ff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--canvas); color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+    a { color:var(--blue); text-underline-offset:3px; }
+    .wrap { max-width:1120px; margin:auto; padding:36px 24px 80px; }
+    header { padding:36px 40px; background:#20284c; color:white; border-radius:22px; }
+    header a { color:#d9e1ff; }
+    .eyebrow { margin:0 0 8px; color:#b9c7ff; font-size:13px; font-weight:700; letter-spacing:.08em; }
+    h1 { margin:0; font-size:clamp(26px,4vw,42px); line-height:1.25; }
+    header p { margin:16px 0 0; max-width:900px; color:#e7ebff; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+    .meta span,.pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+    .meta span { background:#39436b; color:#f4f6ff; }
+    .summary { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:20px 0; }
+    .summary div { padding:18px; border:1px solid var(--line); background:var(--paper); border-radius:16px; }
+    .summary strong { display:block; font-size:26px; line-height:1.15; }
+    .summary span { color:var(--muted); font-size:13px; }
+    .notice,.contents,.issue { background:var(--paper); border:1px solid var(--line); border-radius:18px; }
+    .notice { padding:16px 20px; border-left:5px solid #e1ad44; }
+    .notice p { margin:0; }
+    .contents { margin:20px 0 28px; padding:22px 26px; }
+    .contents h2 { margin:0 0 12px; font-size:20px; }
+    .contents ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 30px; margin:0; padding-left:24px; }
+    .contents li { padding-left:3px; }
+    .contents small { color:var(--muted); }
+    .issue { margin:18px 0; padding:28px 32px; scroll-margin-top:20px; }
+    .issue-head { display:flex; align-items:flex-start; gap:14px; }
+    .number { display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:12px; background:var(--light); color:var(--blue); font-weight:800; }
+    .issue h2 { margin:0; font-size:22px; line-height:1.35; }
+    .labels { display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; }
+    .pill { background:#eef1ff; color:#354696; }
+    .pill.fresh { background:#e6f5ec; color:#246b43; }
+    .pill.follow { background:#fff1da; color:#855813; }
+    .pill.check { background:#e9edf1; color:#4c5967; }
+    .facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 22px; margin:20px 0; padding:16px 20px; background:#f8f9fc; border-radius:12px; list-style:none; }
+    .facts li { min-width:0; overflow-wrap:anywhere; }
+    .facts b { display:inline-block; min-width:82px; color:#474e60; }
+    .body { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .body section { min-width:0; }
+    .body h3 { margin:0 0 6px; font-size:15px; color:#3446a5; }
+    .body p { margin:0; color:#333847; }
+    .source { margin:20px 0 0; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    code { padding:1px 4px; border-radius:4px; background:#eef0f5; font-size:.94em; }
+    footer { margin-top:30px; color:var(--muted); font-size:13px; }
+    @media(max-width:760px) { .wrap{padding:16px 12px 48px} header{padding:25px 22px} .summary{grid-template-columns:repeat(2,1fr)} .contents ol,.facts,.body{grid-template-columns:1fr} .issue{padding:22px 18px} .issue h2{font-size:19px} }
+    @media print { body{background:white} .wrap{max-width:none;padding:0} header{border-radius:0} .issue{break-inside:avoid} a{color:inherit} }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">NOTION QA CHECKLIST · 2026-11-03</p>
+    <h1>미완료 iOS QA 9건<br>독립 검토 보고서</h1>
+    <p>각 항목은 원문 제보, 현재 <code>stage</code> 근거, 다음 확인을 자체적으로 담습니다. 이 문서는 조사 범위를 정리한 것이며 새 UI 구현이나 완료 판정은 아닙니다.</p>
+    <div class="meta"><span>Notion 재조회 2026-11-03</span><span>코드 기준 stage c6cb01d</span><span>Notion 상태 변경 없음</span></div>
+  </header>
+
+  <div class="summary" aria-label="요약 수치">
+    <div><strong>9</strong><span>요청 범위의 iOS 미완료 이슈</span></div>
+    <div><strong>5</strong><span>새로 재현·설계할 항목</span></div>
+    <div><strong>3</strong><span>기존 작업의 후속 확인</span></div>
+    <div><strong>1</strong><span>iOS 정상 제보 후 상태 확인</span></div>
+  </div>
+
+  <aside class="notice">
+    <p><strong>조회 중 새 이슈 1건이 추가됐습니다.</strong> 현재 노션 전체는 107건, 미완료 16건, iOS 표시 미완료 13건입니다. <a href="https://app.notion.com/p/40de639fc7a4803ca620ed225eba2a24">Home 날짜 영역의 연속필사 미표시</a>가 2026-11-03 10:15 UTC에 새로 등록됐습니다. 요청하신 기존 9건의 독립 항목에는 포함하지 않았습니다. 이전에 병합한 날짜 스크롤·공유·온보딩 3건도 제외했습니다.</p>
+  </aside>
+
+  <nav class="contents" aria-label="이슈 목차">
+    <h2>이슈별 바로가기</h2>
+    <ol>
+      <li><a href="#qa-01">탈퇴 팝업 배경 회색 처리</a> <small>새 이슈</small></li>
+      <li><a href="#qa-02">탈퇴 계정의 로그인 화면 이동</a> <small>새 이슈</small></li>
+      <li><a href="#qa-03">마이페이지 메뉴 아이콘·로고</a> <small>새 이슈</small></li>
+      <li><a href="#qa-04">Home 한영 전환 터치 영역</a> <small>새 이슈</small></li>
+      <li><a href="#qa-05">캘린더 텍스트박스 위 캐릭터</a> <small>새 이슈</small></li>
+      <li><a href="#qa-06">필사 작성 안내·복사 버튼</a> <small>후속 확인</small></li>
+      <li><a href="#qa-07">필사 저장 결과 팝업</a> <small>후속 확인</small></li>
+      <li><a href="#qa-08">Google 로그인·안내 문구</a> <small>후속 확인</small></li>
+      <li><a href="#qa-09">캘린더 액션</a> <small>iOS 정상 제보</small></li>
+    </ol>
+  </nav>
+
+  <article class="issue" id="qa-01">
+    <div class="issue-head"><span class="number">01</span><div><h2>마이페이지 · 탈퇴 팝업 배경 회색 처리</h2><div class="labels"><span class="pill fresh">새 이슈</span><span class="pill">Not started</span><span class="pill">UI · 낮음</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/40ce639fc7a480d98604e6eb63559b74">원문·AS-IS/TO-BE 이미지</a></li><li><b>마지막 수정</b>2026-11-02 08:13 UTC</li><li><b>대상</b>My Page 회원탈퇴 · Light/Dark</li><li><b>디자인</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20033">Light 2936:20033</a> / <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20153">Dark 2936:20153</a></li></ul>
+    <div class="body"><section><h3>제보</h3><p>탈퇴 확인창이 열렸을 때 하단 내비게이션까지 회색으로 덮여야 합니다. Dark 화면도 같은 범위의 딤 처리를 요청했습니다.</p></section><section><h3>stage 근거</h3><p><code>MyPageResignDialog</code>에는 딤 배경이 있지만 <code>MyPageView</code> 내부에 배치됩니다. 하단 내비게이션은 루트 화면에 있어 실제 덮임 범위는 실행 화면으로 확인해야 합니다. 이 이슈 전용 검증 기록은 없습니다.</p></section><section><h3>독립 다음 확인</h3><p>팝업 표시 전후의 Light/Dark 전체 화면을 캡처하고 Figma 프레임의 상태바·내비게이션·홈 인디케이터까지 대조합니다. 차이가 재현되면 팝업 레이어의 위치만 해당 범위에서 수정합니다.</p></section></div>
+    <p class="source">근거: Notion 본문 및 <a href="../screens/5_mypage.md">My Page 화면 문서</a>. 현재 판정은 코드 구조에 따른 조사 가설이며 런타임 시각 판정이 아닙니다.</p>
+  </article>
+
+  <article class="issue" id="qa-02">
+    <div class="issue-head"><span class="number">02</span><div><h2>탈퇴된 계정 · iOS 로그인 화면 이동</h2><div class="labels"><span class="pill fresh">새 이슈</span><span class="pill">Not started</span><span class="pill">기능 · 중간</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/40ce639fc7a4808295c5e5d7a2fffaf2">원문 제보</a></li><li><b>마지막 수정</b>2026-11-02 08:09 UTC</li><li><b>대상</b>탈퇴된 계정으로 iOS 앱을 사용하는 경우</li><li><b>화면</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-4854">로그인 Light 2438:4854</a> / <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-6471">Dark 2438:6471</a></li></ul>
+    <div class="body"><section><h3>제보</h3><p>다른 기기에서 계정 탈퇴 후 iOS 앱에 남은 세션이 로그인 화면으로 이동하지 않는다고 합니다. iOS의 탈퇴 후 세션 상태가 핵심입니다.</p></section><section><h3>stage 근거</h3><p>iOS 앱 안에서 탈퇴 성공을 받으면 <code>MyPageFeature</code>가 완료 이벤트를 보내고 <code>AppFeature</code>가 로그인 화면으로 이동합니다. 다른 기기에서 탈퇴되어 기존 iOS 토큰이 무효화되는 경로는 이 코드 경로와 다르며 실계정 검증 기록이 없습니다.</p></section><section><h3>독립 다음 확인</h3><p>두 기기에서 같은 테스트 계정으로 로그인한 뒤 한쪽에서 탈퇴하고, iOS의 다음 보호 API 요청·재실행·토큰 갱신 시 로그인 이동을 확인합니다. 서버 응답별 처리와 로컬 토큰 정리를 함께 기록합니다.</p></section></div>
+    <p class="source">근거: Notion 본문, <code>Fiilsa/Presentation/MyPage/MyPageFeature.swift</code>, <code>Fiilsa/App/AppFeature.swift</code>, <a href="../screens/5_mypage.md">My Page 화면 문서</a>. 현재 빌드에서 제보 시나리오를 재현했다고 판단하지 않습니다.</p>
+  </article>
+
+  <article class="issue" id="qa-03">
+    <div class="issue-head"><span class="number">03</span><div><h2>마이페이지 · 메뉴 아이콘 크기와 Light 로고</h2><div class="labels"><span class="pill fresh">새 이슈</span><span class="pill">Not started</span><span class="pill">UI · 중간</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/40ce639fc7a4804a9d3cd4597ff8c6f2">원문·AS-IS/TO-BE 이미지</a></li><li><b>마지막 수정</b>2026-11-02 08:13 UTC</li><li><b>대상</b>My Page 메뉴와 상단 Fillsa 로고</li><li><b>디자인</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-11031">My Page 기준 2929:11031</a> · 세부 노드 확인 필요</li></ul>
+    <div class="body"><section><h3>제보</h3><p>테마 메뉴 아이콘이 다른 메뉴보다 커 보이며, Light 모드 상단 Fillsa 로고가 깨져 보입니다. Dark 로고는 정상이라고 기록됐습니다.</p></section><section><h3>stage 근거</h3><p><code>MyPageItem</code>은 메뉴 아이콘의 프레임을 공통 20×20pt로 지정합니다. 프레임 안 자산의 실제 그림 크기와 Light 로고 품질은 별도로 확인해야 합니다. 이 제보의 런타임 증거는 아직 없습니다.</p></section><section><h3>독립 다음 확인</h3><p>Notion 첨부와 Figma의 메뉴·로고 개별 노드를 특정한 뒤 Light/Dark 전체 화면과 자산 원본을 비교합니다. 메뉴 아이콘의 가시 면적과 로고 해상도를 각각 판정합니다.</p></section></div>
+    <p class="source">근거: Notion 본문 및 <code>Fiilsa/Presentation/MyPage/MyPageItem.swift</code>. 메뉴·로고의 정확한 Figma 노드 ID를 화면 문서에 기록한 뒤 UI 수정에 착수해야 합니다.</p>
+  </article>
+
+  <article class="issue" id="qa-04">
+    <div class="issue-head"><span class="number">04</span><div><h2>Home · 한영 전환 버튼 터치 영역</h2><div class="labels"><span class="pill fresh">새 이슈</span><span class="pill">Not started</span><span class="pill">UI · 낮음</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/Home-40ce639fc7a4804981e2f4b81e2c775d">원문·첨부 이미지</a></li><li><b>마지막 수정</b>2026-11-02 07:56 UTC</li><li><b>대상</b>Home 한/A 스위치와 인접 필사 카드</li><li><b>디자인</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13642">Home 카드 기준 2929:13642</a> · 스위치 노드 확인 필요</li></ul>
+    <div class="body"><section><h3>제보</h3><p>한영 전환 버튼을 누르려다 필사 입력 화면으로 이동하는 경우가 있다고 합니다. 전환 버튼의 실제 터치 범위를 넓힐 수 있는지 확인 요청입니다.</p></section><section><h3>stage 근거</h3><p><code>HomeLocaleSwitch</code>는 보이는 캡슐을 버튼 라벨로 사용하고, 그 아래 <code>HomeQuoteCard</code>에는 입력 화면 이동 동작이 있습니다. 두 영역의 실제 탭 경계는 현재 테스트로 확인되지 않았습니다.</p></section><section><h3>독립 다음 확인</h3><p>스위치 가장자리와 카드 경계에 좌표별 탭 테스트를 실행해 전환·이동 결과를 기록합니다. Figma의 스위치 위치와 클릭 대상 노드를 확인하고, 보이는 디자인을 유지한 채 필요한 터치 범위만 조정합니다.</p></section></div>
+    <p class="source">근거: Notion 본문, <code>Fiilsa/Presentation/Home/HomeLocaleSwitch.swift</code>, <code>Fiilsa/Presentation/Home/HomeView.swift</code>. 다른 플랫폼 화면을 iOS UI 판단 기준으로 사용하지 않습니다.</p>
+  </article>
+
+  <article class="issue" id="qa-05">
+    <div class="issue-head"><span class="number">05</span><div><h2>캘린더 · 텍스트박스 위 캐릭터 위치</h2><div class="labels"><span class="pill fresh">새 이슈</span><span class="pill">Not started</span><span class="pill">UI · 중간</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/textbox-408e639fc7a4804dbcacd70a077de99f">댓글·첨부 2개</a></li><li><b>마지막 수정</b>2026-10-29 08:56 UTC</li><li><b>대상</b>Calendar의 필사 텍스트박스 상태</li><li><b>디자인</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2987-22796">Calendar 완료 Light 2987:22796</a> · 제보 상태 노드 확인 필요</li></ul>
+    <div class="body"><section><h3>제보</h3><p>댓글은 캐릭터가 필사 내용이 있는 텍스트박스 위에 와야 한다고 설명합니다. 페이지 본문은 비어 있고 위치 제보는 댓글 첨부 2개에 있습니다.</p></section><section><h3>stage 근거</h3><p>이 제보의 날짜·필사 유무·색상 모드에 맞춘 별도 런타임 캡처와 QA 판정은 아직 없습니다. 현재 코드만으로 어떤 캐릭터 상태를 가리키는지 확정하지 않습니다.</p></section><section><h3>독립 다음 확인</h3><p>첨부 화면의 날짜·필사 상태를 재현하고 해당 Figma 프레임/캐릭터 노드를 확인합니다. 캐릭터와 텍스트박스의 상대 위치를 컴포넌트와 전체 Calendar 화면에서 각각 비교합니다.</p></section></div>
+    <p class="source">근거: 2026-10-29 Notion 댓글 및 첨부. 정확한 대상 프레임·노드 ID를 확인하기 전에는 UI 구현을 시작하지 않습니다.</p>
+  </article>
+
+  <article class="issue" id="qa-06">
+    <div class="issue-head"><span class="number">06</span><div><h2>필사 작성 · 안내 굵기와 복사 버튼</h2><div class="labels"><span class="pill follow">후속 확인</span><span class="pill">In progress</span><span class="pill">UI · 낮음</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/3ffe639fc7a480269f40daf8cf01f20c">원문·2026-10-29 댓글</a></li><li><b>마지막 수정</b>2026-10-29 06:32 UTC</li><li><b>대상</b>필사 작성 Light/Dark, 안내·복사</li><li><b>디자인</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-17920">Light 2929:17920</a> / <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3087-28815">Dark 3087:28815</a></li></ul>
+    <div class="body"><section><h3>제보</h3><p>원래 누락됐던 캐릭터는 보인다고 후속 댓글이 확인했습니다. 남은 제보는 “오늘의 문장을 따라 써주세요.”의 굵기, 복사 버튼 동작, 아이콘의 노란 부분입니다.</p></section><section><h3>stage 근거</h3><p>기존 독립 QA에서는 현재 작업본의 Bold 글꼴, 복사 후 시뮬레이터 클립보드 내용, 단색 Figma 복사 자산을 확인했습니다. 댓글 증상은 재현되지 않았고 앱 UI 추가 수정도 하지 않았습니다.</p></section><section><h3>독립 다음 확인</h3><p>제보에 쓰인 앱의 빌드·커밋을 확인한 뒤 같은 문장·테마로 현재 <code>stage</code>와 재비교합니다. 재현되면 안내와 복사 버튼만 해당 원인에 맞춰 수정합니다.</p></section></div>
+    <p class="source">근거: Notion 댓글 및 <a href="2026-10-28-typing-prompt-9f40daf8-qa.md">필사 안내 독립 QA 기록</a>. 현재 분류는 “미재현·빌드 확인 필요”이며 완료 처리하지 않았습니다.</p>
+  </article>
+
+  <article class="issue" id="qa-07">
+    <div class="issue-head"><span class="number">07</span><div><h2>필사 저장 · 결과 팝업의 글자·캐릭터</h2><div class="labels"><span class="pill follow">후속 확인</span><span class="pill">In progress</span><span class="pill">UI · 중간</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/3ffe639fc7a48056b876d1ab3e28f520">원문·후속 댓글 3건</a></li><li><b>마지막 수정</b>2026-10-31 07:09 UTC · 댓글 11-02까지</li><li><b>대상</b>완료·연속 완료·미완료 팝업</li><li><b>디자인</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-17193">추가된 “필사 완료” 디자인 이력 2929:17193</a></li></ul>
+    <div class="body"><section><h3>제보</h3><p>2026-10-29 댓글은 세 팝업이 이제 표시된다고 확인했습니다. 후속 요청은 글자 Bold, “연속 필사 완료” 캐릭터 깨짐입니다. 11-02에는 “필사 완료” 팝업 디자인이 추가됐다고 알렸습니다.</p></section><section><h3>stage 근거</h3><p>기존 QA는 세 결과 분기와 팝업 표시 테스트를 통과했으나 폰트·전체 Figma 비교는 Blocked로 남겼습니다. 새 디자인이 추가된 뒤의 컴포넌트 대조와 캐릭터 깨짐 재현은 이 보고서에서 수행하지 않았습니다.</p></section><section><h3>독립 다음 확인</h3><p>추가된 Figma 목표 프레임을 확정하고 세 팝업의 Light/Dark 글자·캐릭터를 다시 캡처합니다. 오늘 완료와 이전 날짜 완료의 분기, 실제 저장 직후 조회도 함께 검증합니다.</p></section></div>
+    <p class="source">근거: Notion 댓글 및 <a href="2026-10-25-ios-qa.md">iOS QA 기록</a>. 새 “필사 완료” 프레임의 최종 노드와 상태를 확인한 뒤 시각 수정에 착수합니다.</p>
+  </article>
+
+  <article class="issue" id="qa-08">
+    <div class="issue-head"><span class="number">08</span><div><h2>로그인 · Google 인증과 안내 문구</h2><div class="labels"><span class="pill follow">후속 확인</span><span class="pill">In progress</span><span class="pill">기능 · 높음</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/3ffe639fc7a480b0b19cf56f597ddba9">원문·안내 문구 댓글</a></li><li><b>마지막 수정</b>2026-10-31 07:00 UTC · 댓글 11-02까지</li><li><b>대상</b>Google 버튼·로고·약관·문구</li><li><b>디자인</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-4854">Light 2438:4854</a> / <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-6471">Dark 2438:6471</a></li></ul>
+    <div class="body"><section><h3>제보</h3><p>원래는 Google 버튼·로고·약관 링크 누락이었고 본문 체크박스는 완료 표시입니다. 최신 댓글은 여러 기기에서 안내 문구의 가로 중심이 어긋난다고 했습니다.</p></section><section><h3>stage 근거</h3><p>버튼·로고·약관은 기존 QA에서 기능과 시뮬레이터 표시를 확인했습니다. 안내 문구는 독립 수정 브랜치가 <code>stage</code>에 병합됐고 SE·17e·Pro Max의 Light/Dark에서 중앙 정렬을 확인했습니다. 실계정 Google OAuth와 서버 로그인은 미검증입니다.</p></section><section><h3>독립 다음 확인</h3><p>제보 실기기 또는 같은 너비에서 문구를 다시 확인하고, Google 실계정의 성공·취소·실패·재실행을 검증합니다. 화면 전체의 Figma 수용은 별도 크기·상태 비교가 필요합니다.</p></section></div>
+    <p class="source">근거: Notion 본문·댓글, <a href="2026-10-25-ios-qa.md">기존 로그인 QA</a>, <a href="2026-11-02-login-caption-3ffe639f-qa.md">안내 문구 독립 QA</a>. 시뮬레이터 통과를 실계정 인증 완료로 해석하지 않습니다.</p>
+  </article>
+
+  <article class="issue" id="qa-09">
+    <div class="issue-head"><span class="number">09</span><div><h2>캘린더 · 복사·공유·이미지 등록</h2><div class="labels"><span class="pill check">상태 확인</span><span class="pill">In progress</span><span class="pill">기능 · 높음</span></div></div></div>
+    <ul class="facts"><li><b>Notion</b><a href="https://app.notion.com/p/3f4e639fc7a480de8625cff94440d08d">원문·2026-10-28 댓글</a></li><li><b>마지막 수정</b>2026-10-31 07:21 UTC</li><li><b>대상</b>필사 완료 날짜의 Calendar 액션</li><li><b>디자인</b><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2987-22796">Light 2987:22796</a> / <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3051-899">Dark 3051:899</a></li></ul>
+    <div class="body"><section><h3>제보</h3><p>노션 본문은 비어 있습니다. 2026-10-28 댓글은 Calendar의 좋아요·이미지 등록·이미지 보기에서 다른 화면으로 이동하는 현상을 설명하면서 “iOS는 정상작동 중”이라고 명시합니다.</p></section><section><h3>stage 근거</h3><p><code>CalendarSelectedQuoteSection</code>에는 완료 카드의 복사·공유·좋아요·이미지 버튼 연결이 있습니다. 기존 QA에서 복사·하트·이미지 UI 테스트를 통과했으나 현재 실데이터 회귀와 전체 Figma 수용은 별개입니다.</p></section><section><h3>독립 다음 확인</h3><p>iOS에서 완료 날짜의 각 버튼을 한 번씩 재검증해 현재 댓글의 “정상” 판단을 확인합니다. 재현되지 않으면 iOS 수정 대상을 만들지 않고 노션의 기기별 상태 정리를 요청할 수 있습니다.</p></section></div>
+    <p class="source">근거: Notion 댓글, <a href="2026-10-25-ios-qa.md">Calendar 액션 QA</a>, <a href="../screens/3_calendar.md">Calendar 화면 문서</a>. 노션의 In progress는 전체 티켓 상태이며 iOS 결함의 현재 재현을 뜻하지 않습니다.</p>
+  </article>
+
+  <footer>
+    <p>작성 기준: Notion QA Checklist의 9개 페이지 본문·댓글 재조회와 <code>stage c6cb01d</code>의 기존 코드·QA 기록. 신규 시뮬레이터 재현, 실계정 API, Figma 전체 프레임 수용은 이 조사 보고서에서 수행하지 않았습니다. 각 UI 수정은 해당 Figma 파일·프레임/노드 확인과 화면별 계획·QA 기록을 먼저 갖춘 뒤 독립적으로 진행합니다.</p>
+  </footer>
+</main>
+</body>
+</html>
