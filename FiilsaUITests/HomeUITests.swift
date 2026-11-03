@@ -2,6 +2,42 @@ import XCTest
 
 final class HomeUITests: XCTestCase {
     @MainActor
+    func testLocaleSwitchEdgeHitAreaDoesNotOpenTyping() throws {
+        for isDark in [false, true] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-ui-testing-home"] + (isDark ? ["ui-testing-theme-dark"] : [])
+            app.launch()
+
+            let toggle = app.buttons["home.localeSwitch"]
+            XCTAssertTrue(toggle.waitForExistence(timeout: 3))
+            XCTAssertEqual(toggle.value as? String, "kor")
+            let card = app.buttons["home.quoteCard"]
+            XCTAssertTrue(card.exists)
+
+            // Visible Figma switch is 60×28pt, right-aligned with the card and 4pt above it.
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            let leftEdge = origin.withOffset(CGVector(dx: card.frame.maxX - 66, dy: card.frame.minY - 18))
+            leftEdge.tap()
+            XCTAssertEqual(toggle.value as? String, "eng")
+            XCTAssertTrue(app.buttons["home.quoteCard"].exists)
+
+            let lowerEdge = origin.withOffset(CGVector(dx: card.frame.maxX - 30, dy: card.frame.minY - 2))
+            lowerEdge.tap()
+            XCTAssertEqual(toggle.value as? String, "kor")
+            XCTAssertTrue(app.buttons["home.quoteCard"].exists)
+
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = "Home locale expanded hit area \(isDark ? "Dark" : "Light") full screen"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+
+            app.buttons["home.quoteCard"].tap()
+            XCTAssertTrue(app.staticTexts["오늘의 문장을 따라 써주세요."].waitForExistence(timeout: 2))
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testYearMenuDoesNotGroupDigits() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-home", "-ui-testing-home-calendar-open"]

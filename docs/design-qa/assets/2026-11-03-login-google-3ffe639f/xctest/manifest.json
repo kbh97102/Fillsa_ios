@@ -1,0 +1,32 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "51F2C50B-7BDB-4CB9-AB5B-C89BBC579546.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "login-dark-full-frame_0_ABDA29CD-4717-4DC2-8DCD-79C6DF73D790.png",
+        "timestamp" : 1793708274.242
+      }
+    ],
+    "testIdentifier" : "LoginDarkModeUITests/testDarkLoginShowsMemberButtonsWithoutGuestButton()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/LoginDarkModeUITests/testDarkLoginShowsMemberButtonsWithoutGuestButton"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "5F689AC1-90FD-4D1E-8C06-1CAB3CE7B4DE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "login-light-full-frame_0_310487F5-CB88-4937-A8D3-2FC826BEEEE5.png",
+        "timestamp" : 1793708286.352
+      }
+    ],
+    "testIdentifier" : "LoginDarkModeUITests/testLightLoginShowsThreeProvidersAndLinkedTerms()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/LoginDarkModeUITests/testLightLoginShowsThreeProvidersAndLinkedTerms"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "6C263489-FBEE-4DC7-9904-55D99393D4EC",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B80F25FA-0A61-4116-A651-D987973656DB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Resign dialog Dark full screen_0_970CA9C5-AD7E-40C2-A536-47944F9A7223.png",
+        "timestamp" : 1793704233.077
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "6C263489-FBEE-4DC7-9904-55D99393D4EC",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "1748AD40-BE6D-4887-87BB-18EE8D438443.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Resign dialog Light full screen_0_9B012E91-CB3B-4590-87BC-7A093358EBF4.png",
+        "timestamp" : 1793704225.588
+      }
+    ],
+    "testIdentifier" : "MyPageUITests/test_memberAccountDeletionDimsBottomNavigationInBothAppearances()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/MyPageUITests/test_memberAccountDeletionDimsBottomNavigationInBothAppearances"
+  }
+]

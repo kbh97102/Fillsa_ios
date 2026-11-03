@@ -1,5 +1,18 @@
 # [온보딩/로그인 페이지] `1.login`
 
+## 2026-11-03 · Google·로고·약관·안내 후속 QA · 8번
+
+- Figma 파일 https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X, Light 전체 `2438:4854`/Dark `2438:6471` (각 360×720). 하위 로고 `2438:4899`/`2438:6516`, Google 버튼 `2438:4865`/`2812:1508`, 약관 `2438:4898`/`2438:6515`, 안내 문구 `2438:4857`/`2438:6474` (Pretendard Regular 16pt/24pt, 좌우 20pt 안 320pt 중앙). [8번 계획](2026-11-03-login-google-3ffe639f-plan.md)·[독립 QA](../design-qa/2026-11-03-login-google-3ffe639f-qa.md).
+- 대상 상태: 회원 전용 첫 로그인/재로그인, Light/Dark, Google 성공·취소, 약관 링크. 기존 정렬 수정은 2026-11-02에 병합된 기준선으로 취급한다. 원문 AS-IS/TO-BE·댓글 첨부와 이번 stage 전체 실행 캡처를 분리해 확인한다. 비회원 버튼은 기존 사용자 정책상 제외한다.
+- [8번 결과](../design-qa/2026-11-03-login-google-3ffe639f-qa.md): iPhone 17e 현 stage UI 3건·Google 성공/취소 모의 단위 2건 통과, Light/Dark 전체 캡처에서 세 버튼·로고·안내문 수평 중심 확인. 약관 링크는 접근성 요소와 코드 URL을 확인했고 실제 Safari 목적지 탭은 이번 실행에서 미검증. 실계정 Google OAuth·서버 로그인, Figma 전체 프레임은 Blocked. production 변경 없음.
+
+## 2026-11-03 · 탈퇴된 계정의 로그인 화면 이동 QA · 2번
+
+- [Notion 원문](https://app.notion.com/p/40ce639fc7a4808295c5e5d7a2fffaf2): 타 기기 탈퇴 뒤 iOS 회원 세션이 로그인 화면으로 이동하지 않는 기능 제보.
+- 화면 이동 목적지 Figma 기준: [Light 2438:4854](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-4854), [Dark 2438:6471](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-6471), 각 360×720. [전체 기준 Light](../design-qa/assets/qa-login-caption-3ffe639f-20261102/figma-login-light.png)·[Dark](../design-qa/assets/qa-login-caption-3ffe639f-20261102/figma-login-dark.png). UI 요소·상태 추가 없음.
+- 컴포넌트: 기존 로그인 화면 진입 경로만 대상. 인증 API 응답 → 앱 루트 세션 이벤트 → 로그인 화면. 표시 데이터는 기존 로그인 화면 그대로이며, 일반 404·네트워크 오류와 새 로그인 세션을 보호한다.
+- 계획 [Markdown](2026-11-03-login-withdrawn-40ce639f-plan.md) · [HTML](2026-11-03-login-withdrawn-40ce639f-plan.html), [독립 QA 기록](../design-qa/2026-11-03-login-withdrawn-40ce639f-qa.md). 모의 404/1002 응답은 수정 전 이벤트 없음 → 수정 후 이벤트·로그인 이동으로 검증했다. 실계정 2기기 원본 제보 검증은 Blocked.
+
 ## 2026-11-02 로그인 안내 문구 정렬 QA · 계획 v1
 
 - Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-4854

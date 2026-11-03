@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1번 · 마이페이지 탈퇴 팝업 배경 회색 처리 · 계획 v1</title>
+  <style>
+    :root { color-scheme:light; --bg:#f5f7f8; --paper:#fff; --ink:#17242b; --muted:#51616b; --line:#dbe2e5; --accent:#2c645b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:40px 20px 72px; }
+    header,.panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:18px; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em; }
+    h1 { font-size:clamp(27px,4vw,42px); line-height:1.25; margin:10px 0; }
+    h2 { font-size:23px; line-height:1.3; margin:32px 0 12px; }
+    h3 { font-size:19px; }
+    p,li { overflow-wrap:anywhere; }
+    a { color:#1760a5; }
+    code { background:#eef2f4; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    .meta,figcaption { color:var(--muted); font-size:14px; }
+    .status { display:inline-block; background:#fff3d6; color:#634607; border:1px solid #f0d182; padding:5px 10px; border-radius:8px; font-weight:700; }
+    .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .proof figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fafcfc; }
+    .proof img { display:block; width:auto; max-width:100%; max-height:420px; margin:auto; object-fit:contain; }
+    .proof figcaption { margin-top:10px; }
+    .body h2 { border-top:1px solid var(--line); padding-top:25px; margin-top:38px; }
+    .body ul,.body ol { padding-left:25px; }
+    .body li { margin:8px 0; }
+    table { border-collapse:collapse; width:100%; } th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    @media(max-width:760px) { main { padding:16px 10px 48px; } header,.panel { padding:18px; } .proof { grid-template-columns:1fr; } .proof img { max-height:360px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header,.panel { border:0; border-radius:0; } .proof img { max-height:220px; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">NOTION QA 01 · 40ce639f-c7a4-80d9-8604-e6eb63559b74</div>
+    <h1>마이페이지 탈퇴 팝업 배경 회색 처리</h1>
+    <p>현재 회원 전용·3탭 화면을 유지하고, Figma Light/Dark 탈퇴 팝업과 화면 전체 딤만 적용하는 계획입니다.</p>
+    <p><span class="status">계획 v1 · 사용자 진행 요청 · Light/Dark 수정 전 재현 완료</span></p>
+    <p class="meta"><a href="https://app.notion.com/p/40ce639fc7a480d98604e6eb63559b74">Notion 원본</a> · <a href="2026-11-03-mypage-resign-40ce639f-plan.md">Markdown 원본</a> · <a href="../design-qa/2026-11-03-mypage-resign-40ce639f-qa.md">독립 QA 기록</a></p>
+  </header>
+  <section class="panel">
+    <h2>검토할 기준과 현재 증거</h2>
+    <div class="proof">
+      <figure><img src="../design-qa/assets/2026-11-03-mypage-resign-40ce639f/runtime-asis-light-popup-17e-full.png" alt="iPhone 17e Light 수정 전, 하단 3탭이 밝게 남은 탈퇴 팝업"><figcaption>이번 stage 빌드 AS-IS · iPhone 17e Light 390×844pt. <a href="../design-qa/assets/2026-11-03-mypage-resign-40ce639f/runtime-asis-dark-popup-17e-full.png">Dark AS-IS</a> · <a href="../design-qa/assets/2026-11-03-mypage-resign-40ce639f/notion-as-is.png">제보 당시 첨부</a> · <a href="../design-qa/assets/2026-11-03-mypage-resign-40ce639f/notion-to-be.png">제보 TO-BE 첨부</a></figcaption></figure>
+      <figure><img src="../design-qa/assets/2026-11-03-mypage-resign-40ce639f/figma-light-2936-20033.png" alt="Figma Light 360×720 전체 프레임"><figcaption><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20033">Figma Light 2936:20033</a> · 360×720 전체 프레임</figcaption></figure>
+      <figure><img src="../design-qa/assets/2026-11-03-mypage-resign-40ce639f/figma-dark-2936-20153.png" alt="Figma Dark 360×720 전체 프레임"><figcaption><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20153">Figma Dark 2936:20153</a> · 360×720 전체 프레임</figcaption></figure>
+    </div>
+  </section>
+  <nav class="panel" aria-label="계획 목차"><h2>계획 목차</h2><ul>
+    <li><a href="#scope">선택·승인 범위</a></li><li><a href="#basis">원문·Figma 기준</a></li><li><a href="#asis">AS-IS·원인</a></li><li><a href="#design">해결 설계</a></li><li><a href="#steps">변경 순서</a></li><li><a href="#verify">검증·위험</a></li>
+  </ul></nav>
+  <article class="panel body">
+    <h2 id="scope">선택·승인 범위</h2>
+    <p>Notion 페이지는 2026-11-02 08:09 UTC 생성, 08:13 UTC 마지막 수정됐고 2026-11-03 재조회했습니다. 댓글은 0건입니다. 사용자는 “회원 전용·3탭 유지, 팝업·딤만 적용”을 선택했습니다. v1 HTML·Markdown을 받은 뒤 “나머지도 순차적으로 바로 진행해줘 한번에 보고서 받아볼게”라고 요청했습니다. 이 요청에 따라 1번 수정·검증을 진행합니다.</p>
+
+    <h2 id="basis">원문·Figma 기준</h2>
+    <p>Notion 원문: “[AS-IS] 네비게이션 영역도 회색처리 필요”, “다크모드도 동일하게 네이게이션 영역 처리 필요”. 원본 AS-IS 첨부에서는 본문만 어둡고 하단 3탭이 밝습니다. TO-BE 첨부에서는 하단까지 어둡습니다. Figma Light <code>2936:20033</code>, Dark <code>2936:20153</code>는 각각 360×720 전체 프레임이며 루트 배경, status bar, 하단 영역을 포함합니다. 딤 노드 <code>2936:20117</code>/<code>2936:20249</code>는 <code>#212121</code> 80%, 카드 노드 <code>2936:20119</code>/<code>2936:20251</code>는 320×189입니다.</p>
+    <p>두 Figma 프레임은 비회원 카드·4탭을 표시합니다. 승인된 현재 앱의 회원 전용·3탭과 다른 부분은 범위 밖으로 기록합니다. 팝업 문구, 버튼, 딤 범위와 색만 이 프레임에서 확인합니다.</p>
+
+    <h2 id="asis">AS-IS·원인</h2>
+    <p>수정 전 기준은 <code>stage be3d680ac00d7446c22d5ab348f5ffb3a7dbbf66</code>이며 시작 시 작업 트리는 깨끗했습니다. <code>MyPageView</code>는 자신의 <code>ZStack</code> 안에 탈퇴 팝업을 그립니다. <code>AppView.mainTabContent</code>는 그 아래에 하단 탭바를 형제로 배치합니다. 현재 딤은 <code>Color.black.opacity(0.32)</code>로 Figma 색과도 다릅니다. 탭바가 팝업보다 높은 계층인 점은 코드상 원인 가설입니다.</p>
+    <p>기존 탈퇴 팝업 XCTest는 iPhone 17 Pro / iOS 26.4.1에서 통과했으나 카드 320×189, 버튼 142×49, 문구와 간격만 검사합니다. 이후 Simulator 접근이 복구되어 iPhone 17e / iOS 26.4의 Light/Dark 회원 fixture를 직접 조작하고 390×844pt 전체 화면을 캡처했습니다. <strong>두 테마 모두 본문은 어두워지지만 하단 3탭은 딤 밖에 남는 결함을 현 커밋에서 재현했습니다.</strong></p>
+
+    <h2 id="design">해결 설계</h2>
+    <ol>
+      <li><code>MyPageFeature.State.isResignDialogPresented</code>를 단일 표시 상태로 유지하고, 기존 <code>resignTapped</code>, <code>resignDialogDismissed</code>, <code>resignConfirmed</code> 액션과 탈퇴 효과를 재사용합니다. Android MVI ViewModel의 상태·이벤트와 같은 역할입니다.</li>
+      <li><code>MyPageResignDialog</code>를 <code>MyPageView</code> 안에서 <code>AppView</code> 최상위 <code>ZStack</code>으로 옮깁니다. 팝업이 하단 탭바까지 포함한 화면 위에 놓이고 전역 로딩은 그 위에 남습니다. 새 domain/data 계층은 필요하지 않습니다.</li>
+      <li>딤을 Figma의 <code>#212121</code> 80%로 맞추고 safe area를 포함한 화면 전체를 덮습니다. 카드 크기·문구·버튼·기존 닫기 동작은 유지하며, 전후 비교로 확인된 이슈 범위의 카드 차이만 보정합니다.</li>
+      <li>팝업 중 하단 탭은 눌리지 않고 취소·바깥 탭으로 닫은 뒤에는 다시 눌립니다. 실제 탈퇴 확정/API·로그인 이동은 2번 기능 이슈와 분리합니다.</li>
+    </ol>
+    <p>탭바에 딤을 별도로 추가하는 대안은 계층이 둘로 나뉘어 safe area·기기 크기에서 경계가 어긋날 수 있습니다. 루트 팝업 한 개를 권장합니다.</p>
+
+    <h2 id="steps">변경 순서</h2>
+    <ol>
+      <li>수정 전 Light/Dark 전체 화면은 확보했습니다. <code>FiilsaUITests/MyPageUITests.swift</code>에 하단 탭 딤을 검사하고 전체 화면 <code>XCTAttachment</code>를 남기는 표적 회귀 테스트를 추가합니다.</li>
+      <li><code>Fiilsa/Presentation/MyPage/MyPageView.swift</code>에서 내부 팝업 조립을 제거합니다. 본문·토스트는 유지합니다.</li>
+      <li><code>Fiilsa/App/AppView.swift</code>에 루트 팝업을 조립하고 기존 TCA 액션에 연결합니다.</li>
+      <li><code>Fiilsa/Presentation/MyPage/MyPageResignDialog.swift</code>에서 딤 색·불투명도를 맞춥니다. 카드 차이는 실제 비교 후 해당 범위만 고칩니다.</li>
+      <li>My Page 화면 문서, 독립 QA 기록, 진행 문서와 이 이슈의 AS-IS/TO-BE HTML 보고서를 실제 결과로 갱신합니다. 2~9번 수정은 이 승인에 포함되지 않습니다.</li>
+    </ol>
+
+    <h2 id="verify">검증·완료 조건과 위험</h2>
+    <p>iPhone 17e / iOS 26.4에서 같은 회원 fixture의 수정 전후 Light/Dark 전체 화면을 보존하고, 딤·카드 컴포넌트부터 조립 화면까지 Figma와 비교합니다. 첫 구현 후 비교를 1차로 세고 최대 5차까지만 수행합니다. 각 차수의 캡처·차이·수정·결과를 QA 기록에 남깁니다. 팝업 문구·크기·취소와 테마 팝업 회귀 XCTest를 실행합니다.</p>
+    <p>Figma는 360×720 비회원·4탭, 실행 화면은 iPhone 17e 390×844 회원·3탭입니다. 승인 범위 밖 구성과 크기 차이를 기록합니다. 동일한 전체 프레임 비교를 증명하지 못하면 화면 전체 결과는 <strong>Blocked</strong>로 두고 팝업·딤만 부분 통과로 기록합니다. 수정 후 실행 캡처 없이 완료 선언을 하지 않습니다.</p>
+    <p>루트 이동 시 토스트·전역 로딩·테마 팝업 순서와 취소 뒤 탭 재활성화가 회귀 위험입니다. 변경 전 커밋과 이 이슈 diff를 보존해 이 이슈 변경만 복구합니다. 제품 범위 결정과 v1 계획 전달 후 진행 요청을 받았습니다. Notion 상태·본문·댓글은 변경하지 않습니다.</p>
+  </article>
+  <footer class="meta">HTML과 Markdown은 동일한 v1 승인 범위입니다. 이 문서는 계획이며 AS-IS/TO-BE 구현 보고서가 아닙니다.</footer>
+</main></body></html>

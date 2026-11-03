@@ -1,0 +1,32 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "B29E9241-8B6E-4437-B16D-4EBBB5801710.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "calendar-image-dark-dialog_0_0031A110-71D8-460B-8CD3-D687C4A9313A.png",
+        "timestamp" : 1793708693.845
+      }
+    ],
+    "testIdentifier" : "CalendarUITests/testCompletedCalendarImageActionOpensTheExistingDialog()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/CalendarUITests/testCompletedCalendarImageActionOpensTheExistingDialog"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "35268B5A-1B14-48AF-BFF9-36F2F1515FBE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "calendar-copy-full-frame_0_F74FA9CB-9990-4826-ABC8-DD23FE77BBDF.png",
+        "timestamp" : 1793708713.438
+      }
+    ],
+    "testIdentifier" : "CalendarUITests/testCopyShowsConfirmationAndLikedRecordShowsSelection()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/CalendarUITests/testCopyShowsConfirmationAndLikedRecordShowsSelection"
+  }
+]

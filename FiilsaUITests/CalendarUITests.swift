@@ -3,6 +3,37 @@ import XCTest
 
 final class CalendarUITests: XCTestCase {
     @MainActor
+    func testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances() throws {
+        for theme in ["light", "dark"] {
+            let app = launchCalendar(theme: theme, state: "no-writing")
+            let character = app.images["calendar.emptyCharacter"]
+            let card = app.descendants(matching: .any)["calendarSelectedQuote"]
+            XCTAssertTrue(character.waitForExistence(timeout: 3))
+            XCTAssertTrue(card.exists)
+
+            let overlap = CGRect(
+                x: character.frame.minX,
+                y: card.frame.minY + 2,
+                width: character.frame.width,
+                height: 8
+            )
+            let screenshot = app.screenshot()
+            let attachment = XCTAttachment(screenshot: screenshot)
+            attachment.name = "Calendar no-writing \(theme) full screen"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            XCTAssertGreaterThan(
+                pixelCount(in: overlap, image: screenshot.image, appFrame: app.frame, near: (151, 145, 255)),
+                3,
+                "The character's feet should cover the card border in \(theme)"
+            )
+            card.tap()
+            XCTAssertTrue(app.buttons["home.quoteCard"].waitForExistence(timeout: 3))
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testCopyShowsConfirmationAndLikedRecordShowsSelection() throws {
         let app = launchCalendar(theme: "light", state: "completed")
         let like = app.buttons["calendar.like"]
@@ -76,7 +107,44 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(image.waitForExistence(timeout: 3))
         image.tap()
         XCTAssertTrue(app.otherElements["home.imageDialog"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Calendar"].exists)
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "calendar-image-dark-dialog"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
 
+    @MainActor
+    func testCompletedCalendarLikeActionStaysOnCalendar() throws {
+        let app = launchCalendar(theme: "light", state: "completed")
+        let like = app.buttons["calendar.like"]
+        XCTAssertTrue(like.waitForExistence(timeout: 3))
+        XCTAssertEqual(like.value as? String, "선택됨")
+        like.tap()
+        XCTAssertTrue(app.buttons["Calendar"].waitForExistence(timeout: 3))
+        XCTAssertTrue(like.exists)
+    }
+
+    @MainActor
+    func testSavedCalendarImageOpensViewAndChangeDialogOnCalendar() throws {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "ui-testing-calendar", "ui-testing-theme-light", "ui-testing-calendar-completed",
+            "ui-testing-calendar-image-saved"
+        ]
+        app.launch()
+        let image = app.buttons["calendar.image"]
+        XCTAssertTrue(image.waitForExistence(timeout: 3))
+        XCTAssertTrue(image.staticTexts["이미지 보기"].exists)
+        image.tap()
+        XCTAssertTrue(app.otherElements["home.imageDialog"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["이미지 변경"].exists)
+        XCTAssertTrue(app.buttons["삭제하기"].exists)
+        XCTAssertTrue(app.buttons["Calendar"].exists)
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "calendar-saved-image-light-dialog"
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     @MainActor

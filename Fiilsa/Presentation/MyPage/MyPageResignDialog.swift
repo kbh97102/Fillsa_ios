@@ -5,9 +5,11 @@ struct MyPageResignDialog: View {
     let dismiss: () -> Void
     let isProcessing: Bool
 
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
         ZStack {
-            Color.black.opacity(0.32)
+            FillsaColor.gray700.opacity(0.8)
                 .ignoresSafeArea()
                 .onTapGesture(perform: dismiss)
 
@@ -72,6 +74,10 @@ struct MyPageResignDialog: View {
                         FillsaColor.dynamic(light: .clear, dark: FillsaColor.gray500),
                         lineWidth: 1
                     )
+            )
+            .shadow(
+                color: colorScheme == .dark ? .clear : FillsaColor.gray300.opacity(0.25),
+                radius: 12.2
             )
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier(MyPageAccessibilityIdentifier.resignDialog)

@@ -1,5 +1,25 @@
 # [Calendar] `3.calendar`
 
+## 2026-11-03 · 완료 날짜 액션 후속 QA · 9번
+
+- Figma 파일 https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X, 완료 Light 전체 `2987:22796`/Dark `3051:899` (각 360×1101 긴 프레임). 완료 카드의 42pt 액션은 Light 복사 `2987:22957`·공유 `2987:22962`·좋아요 `2987:22967`·이미지 등록 `2987:22972`, Dark `3051:1056`/`3051:1061`/`3051:1066`/`3051:1071`. [9번 계획](2026-11-03-calendar-actions-3f4e639f-plan.md)·[독립 QA](../design-qa/2026-11-03-calendar-actions-3f4e639f-qa.md).
+- 대상은 회원 완료 날짜의 Light/Dark 복사·공유·좋아요·이미지 등록/보기이며, 선택 날짜의 명언·상태·질문을 표시한다. 미필사 날짜의 카드 Home 이동과 5번 캐릭터 겹침은 다른 상태로 구분한다. 실데이터/이미지 등록 상태가 없는 경우 UI fixture의 동작과 서버 결과를 구분한다.
+
+## 2026-11-03 미필사 캐릭터·텍스트박스 겹침 QA · 5번 진행 중
+
+- Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X
+- 대상 전체 프레임: 미필사 Light [`2985:21952`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2985-21952) / Dark [`3039:24906`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3039-24906), 각 360×816. [Light](../design-qa/assets/2026-11-03-calendar-character-408e639f/figma-light-2985-21952.png)·[Dark](../design-qa/assets/2026-11-03-calendar-character-408e639f/figma-dark-3039-24906.png) 전체 기준 이미지는 루트·status bar·하단 3탭/광고를 포함한다.
+- 컴포넌트: Light 캐릭터/안내 `2985:22183`와 100pt 그림 `3039:28637`, 카드 `2985:22146`; Dark 캐릭터/안내 `3039:25079`와 그림 `3039:25080`, 카드 `3039:25074`. 안내 y517, 카드 y601의 16pt 겹침에서 캐릭터 발이 카드 상단선 위에 표시된다.
+- 표시 상태·데이터: 선택 날짜에 필사 기록 없음, Light/Dark, 선택 날짜의 명언·요일, 카드 탭 시 Home 이동. 제보의 2026년 10월/26일과 Figma의 2025년 3월 예시, Simulator fixture의 2025년 3월/17일은 서로 다른 데이터로 기록한다. 완료 화면은 5번 수정 대상이 아니다.
+- 수정 전 iPhone 17e 390×844pt [Light 전체](../design-qa/assets/2026-11-03-calendar-character-408e639f/runtime-asis-light-full.png) · [Dark 전체](../design-qa/assets/2026-11-03-calendar-character-408e639f/runtime-asis-dark-full.png): 카드가 캐릭터 발을 가리는 겹침을 확인했다.
+- 계획 [Markdown](2026-11-03-calendar-character-408e639f-plan.md) · [HTML](2026-11-03-calendar-character-408e639f-plan.html), [독립 QA](../design-qa/2026-11-03-calendar-character-408e639f-qa.md).
+
+| 컴포넌트 | Figma 노드 | 책임·상태 | 조립 위치 | 검증 상태 |
+|---|---|---|---|---|
+| 미필사 안내/캐릭터 | Light `2985:22183`, 그림 `3039:28637`; Dark `3039:25079`/`3039:25080` | 100pt 그림·안내, 카드 위 시각 순서 | `CalendarSelectedDaySection` | Light/Dark 겹침 부분 통과 |
+| 미필사 명언 카드 | Light `2985:22146`, Dark `3039:25074` | 80pt 카드와 Home 이동 | 안내 아래 -16pt | 중앙 이동 통과, 상단 5pt hit 미해결 |
+| 전체 Calendar | `2985:21952`/`3039:24906` | 루트·시스템·하단 조립 | `AppView` | 기기·데이터 차이로 Blocked |
+
 ## 재진입 시 월간 데이터 갱신 (2026-10-12)
 
 - Figma 기준: [미필사 Light `2985:21952`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2985-21952), [미필사 Dark `3039:24906`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3039-24906), [필사 완료 Light `2987:22796`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2987-22796), [필사 완료 Dark `3051:899`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3051-899). 전체 프레임 기준 이미지는 아래 iOS QA·Figma UI 기준 섹션의 경로를 사용한다.

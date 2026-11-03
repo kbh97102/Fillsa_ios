@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1번 · 마이페이지 탈퇴 팝업 배경 회색 처리 · AS-IS/TO-BE</title>
+  <style>
+    :root { color-scheme:light; --ink:#182331; --muted:#526174; --line:#dce2e9; --paper:#fff; --accent:#165b50; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#f3f5f7; font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1280px; margin:auto; padding:48px 24px 80px; }
+    header { margin-bottom:28px; } h1 { margin:8px 0 16px; font-size:clamp(28px,4vw,44px); line-height:1.25; }
+    h2 { margin:0 0 16px; font-size:25px; } h3 { margin-top:28px; }
+    a { color:#165caa; overflow-wrap:anywhere; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.1em; }
+    .meta, figcaption { color:var(--muted); font-size:14px; }
+    .notice { padding:16px 20px; border-left:4px solid #a96613; background:#fff6e4; }
+    .panel, article { margin-top:24px; padding:28px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    .comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .overview section { padding:16px; border:1px solid var(--line); border-radius:10px; }
+    .overview h3 { margin:0 0 8px; font-size:17px; } .overview p { margin:0; }
+    .source-body, .comments { overflow-wrap:anywhere; }
+    figure { margin:0; padding:16px; border:1px solid var(--line); border-radius:10px; }
+    figure h3 { font-size:16px; margin:0 0 12px; }
+    img { display:block; max-width:100%; height:auto; margin:0 auto 12px; }
+    .table-wrap { overflow-x:auto; } table { border-collapse:collapse; width:100%; text-align:left; }
+    th,td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; } th { background:#f3f6f8; }
+    code { overflow-wrap:anywhere; } .status { display:inline-block; border:1px solid var(--line); border-radius:6px; padding:3px 10px; font-weight:600; }
+    @media(max-width:800px) { main { padding:24px 16px 48px; } .comparison,.overview { grid-template-columns:1fr; } .panel,article { padding:20px; } }
+    @media print { body { background:white; } main { padding:0; } .panel,article { border-radius:0; } figure,tr { break-inside:avoid; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">QA 01 / AS-IS → TO-BE</div>
+    <h1>마이페이지 탈퇴 팝업 배경 회색 처리</h1>
+    <p>Light/Dark 회원 화면에서 탈퇴 팝업 뒤 하단 3탭까지 딤을 적용했다. Figma 전체 화면 수용은 차이가 남아 Blocked다.</p>
+    <p class="meta">2026-11-03 · stage 시작 리비전 be3d680ac00d7446c22d5ab348f5ffb3a7dbbf66 · iPhone 17e / iOS 26.4 / 390×844pt · Notion 상태 변경 없음</p>
+    <div class="notice"><strong>결과: 팝업·하단 3탭 딤 부분 통과, 전체 조립 화면 Figma 수용 Blocked.</strong> status bar 아이콘은 시스템 레이어에서 딤되지 않았다. Figma는 비회원·4탭/360×720이고 사용자 승인 실행 대상은 회원·3탭/390×844이다. 아래 전후 캡처는 같은 기기·fixture의 실제 화면이다.</div>
+  </header>
+  <section class="panel" aria-label="이슈 한눈에 보기">
+    <h2>이슈 한눈에 보기</h2>
+    <div class="overview">
+      <section><h3><a href="#notion-source">원본 이슈</a></h3><p>팝업 시 하단 내비게이션도 회색 처리하고 Dark에도 적용.</p><p class="meta"><a href="#notion-comments">댓글 없음 확인</a></p></section>
+      <section><h3><a href="#issue-cause">이슈 원인</a></h3><p>탈퇴 팝업이 탭바 아래 화면 계층에 있었고 딤도 Figma보다 연했다.</p></section>
+      <section><h3><a href="#issue-solution">해결방법</a></h3><p>팝업을 앱 루트로 옮기고 <code>#212121</code> 80% 딤·Light 카드 그림자를 적용.</p></section>
+      <section><h3><a href="#issue-comparison">AS-IS → TO-BE</a></h3><p>수정 전 밝은 3탭이 수정 후 본문과 함께 어두워졌다. Light/Dark XCTest 통과.</p></section>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>선택 이슈와 승인 범위</h2>
+    <p><a href="../screens/2026-11-03-mypage-resign-40ce639f-plan.html">계획 v1 HTML</a> · <a href="../screens/2026-11-03-mypage-resign-40ce639f-plan.md">Markdown</a> · <a href="2026-11-03-mypage-resign-40ce639f-qa.md">독립 QA 기록</a>. 사용자는 Figma 비회원·4탭 대신 현재 회원 전용·3탭을 유지하고 팝업·딤만 적용하도록 확인했다. 계획 v1 전달 뒤 “나머지도 순차적으로 바로 진행해줘 한번에 보고서 받아볼게”라고 진행을 요청했다.</p>
+    <div class="table-wrap"><table><thead><tr><th>이슈</th><th>구현</th><th>기능 검증</th><th>UI 검증</th><th>최종 상태</th></tr></thead><tbody><tr><td>40ce639f-c7a4-80d9-8604-e6eb63559b74</td><td>적용</td><td>탈퇴 팝업 XCTest 2건 통과</td><td>하단 딤 부분 통과 / 전체 화면 Blocked</td><td>부분 해결, 전체 UI 완료 아님</td></tr></tbody></table></div>
+  </section>
+  <article id="qa-01">
+    <span class="status">부분 해결 · 전체 Figma 검증 Blocked</span>
+    <h2>1번 · 마이페이지 &gt; 탈퇴팝업 &gt; 배경회색 처리</h2>
+    <p><a href="https://app.notion.com/p/40ce639fc7a480d98604e6eb63559b74">Notion QA 원문</a></p>
+    <section id="notion-source">
+      <h3>Notion 원본 이슈</h3>
+      <p class="meta">ID 40ce639f-c7a4-80d9-8604-e6eb63559b74 · 생성 2026-11-02 08:09 UTC · 마지막 수정 08:13 UTC · 최종 재조회 2026-11-03 11:10 UTC</p>
+      <p>속성: Status <strong>Not started</strong>, Priority <strong>낮음</strong>, Category <strong>UI</strong>, Device <strong>iOS</strong>, 화면 <strong>My page &gt; 회원탈퇴</strong>.</p>
+      <div class="source-body"><p>원문은 두 열이다. 왼쪽 열 제목 <strong>[AS-IS]</strong> 아래에 다음 두 항목이 있다.</p><ul><li>네비게이션 영역도 회색처리 필요</li><li>다크모드도 동일하게 네이게이션 영역 처리 필요</li></ul><p>오른쪽 열 제목은 <strong>[TO-BE]</strong>이며 텍스트 항목 없이 이미지 1장이 있다. 빈 문단 1개도 확인했다.</p></div>
+      <figure><h3>제보 당시 첨부</h3><div class="comparison"><div><img src="assets/2026-11-03-mypage-resign-40ce639f/notion-as-is.png" alt="Notion 제보 AS-IS"><p class="meta">AS-IS 이미지 1장, 원본 1206×2622px</p></div><div><img src="assets/2026-11-03-mypage-resign-40ce639f/notion-to-be.png" alt="Notion 제보 TO-BE"><p class="meta">TO-BE 이미지 1장, 원본 638×1264px</p></div></div><figcaption>Notion의 만료되는 첨부 URL 대신 2026-11-03 조회 시 로컬에 보존한 원본이다. 이번 빌드의 실행 캡처와 구분한다.</figcaption></figure>
+    </section>
+    <section id="notion-comments"><h3>Notion 댓글</h3><p class="meta">2026-11-03 11:10 UTC 페이지 댓글 끝까지 조회, 0건, has_more=false.</p><div class="comments">댓글 없음.</div></section>
+    <h3>문제와 재현 조건</h3>
+    <p>현재 stage 앱을 iPhone 17e에서 회원 fixture로 실행하고 Light/Dark 각각 My page &gt; 회원탈퇴를 누른다. 수정 전 [Light](assets/2026-11-03-mypage-resign-40ce639f/runtime-asis-light-popup-17e-full.png)와 [Dark](assets/2026-11-03-mypage-resign-40ce639f/runtime-asis-dark-popup-17e-full.png)에서 본문은 어두워졌지만 하단 3탭은 팝업 전과 같은 밝기로 남았다. 기대는 Figma처럼 팝업 뒤 하단까지 같은 딤이다.</p>
+    <h3 id="issue-cause">이슈 원인</h3>
+    <p><code>MyPageView</code> 내부 팝업이 <code>AppView.mainTabContent</code>의 하단 탭바보다 아래 계층에 있었다. SwiftUI의 <code>.ignoresSafeArea()</code>는 이 형제 탭바 위로 팝업을 올리지 못한다. 기존 딤 <code>Color.black.opacity(0.32)</code>도 Figma의 <code>#212121</code> 80%와 다르다. 수정 전 XCTest는 카드 치수·문구만 검사해 이 차이를 놓쳤다.</p>
+    <h3 id="issue-solution">해결방법과 실제 수정</h3>
+    <ul><li><code>Fiilsa/Presentation/MyPage/MyPageView.swift</code>: 내부 탈퇴 팝업 조립 제거.</li><li><code>Fiilsa/App/AppView.swift</code>: TCA의 기존 <code>isResignDialogPresented</code> 상태와 액션을 사용해 탭바 위 앱 루트에 팝업 조립. 전역 로딩은 최상단 유지.</li><li><code>Fiilsa/Presentation/MyPage/MyPageResignDialog.swift</code>: 기존 디자인 토큰 <code>FillsaColor.gray700</code>(#212121) 80% 딤, Light 카드 그림자 적용.</li><li><code>FiilsaUITests/MyPageUITests.swift</code>: Light/Dark 하단 선택 탭의 원색 픽셀이 팝업 뒤 사라지는 회귀 검사와 전체 화면 첨부 추가.</li></ul>
+    <p>TCA 상태·액션·리듀서·효과와 domain/data/API 계약은 변경하지 않았다. Android MVI의 상태·이벤트를 유지하고 SwiftUI View의 조립 위치만 바꾼 것과 같다.</p>
+    <h3 id="issue-comparison">수정 전 · 목표 기준 · 수정 후</h3>
+    <p>다음 3열은 Light 전체 프레임이다. 원본 비율을 유지하고 자르지 않았다. <a href="assets/2026-11-03-mypage-resign-40ce639f/runtime-asis-dark-popup-17e-full.png">Dark AS-IS</a> · <a href="assets/2026-11-03-mypage-resign-40ce639f/figma-dark-2936-20153.png">Dark Figma</a> · <a href="assets/2026-11-03-mypage-resign-40ce639f/xctest-round2/B80F25FA-0A61-4116-A651-D987973656DB.png">Dark TO-BE</a>도 각각 전체 프레임으로 보존했다.</p>
+    <div class="comparison">
+      <figure><h3>AS-IS · 수정 전 실제 결과</h3><img src="assets/2026-11-03-mypage-resign-40ce639f/runtime-asis-light-popup-17e-full.png" alt="수정 전 Light 전체 화면, 하단 3탭은 밝게 남음"><figcaption>stage be3d680 · iPhone 17e / iOS 26.4 · Light 회원·3탭 · 390×844pt / 1170×2532px · CLI Simulator 실제 캡처 · 2026-11-03</figcaption></figure>
+      <figure><h3>Figma · 목표 기준</h3><img src="assets/2026-11-03-mypage-resign-40ce639f/figma-light-2936-20033.png" alt="Figma Light 전체 프레임"><figcaption><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20033">Light 2936:20033</a> · 360×720 · 비회원·4탭. 승인 범위는 팝업·딤이다.</figcaption></figure>
+      <figure><h3>TO-BE · 수정 후 실제 결과</h3><img src="assets/2026-11-03-mypage-resign-40ce639f/xctest-round2/1748AD40-BE6D-4887-87BB-18EE8D438443.png" alt="수정 후 Light 전체 화면, 하단 3탭까지 딤 적용"><figcaption>2차 수정 빌드 · iPhone 17e / iOS 26.4 · Light 회원·3탭 · 390×844pt / 1170×2532px · XCTest 전체 화면 첨부 · 2026-11-03</figcaption></figure>
+    </div>
+    <h3>검증 결과</h3>
+    <div class="table-wrap"><table><thead><tr><th>검증 항목</th><th>실행 명령·절차·시각</th><th>실제 결과</th><th>증거</th></tr></thead><tbody>
+      <tr><td>수정 전 재현</td><td>2026-11-03, 회원 fixture Light/Dark 팝업을 Simulator에서 열고 CLI 전체 화면 캡처</td><td>Fail 재현: 하단 3탭이 딤되지 않음</td><td><a href="assets/2026-11-03-mypage-resign-40ce639f/runtime-asis-light-popup-17e-full.png">Light</a> · <a href="assets/2026-11-03-mypage-resign-40ce639f/runtime-asis-dark-popup-17e-full.png">Dark</a></td></tr>
+      <tr><td>회귀 테스트 수정 전</td><td><code>test_memberAccountDeletionDimsBottomNavigationInBothAppearances</code>, 2026-11-03</td><td>예상대로 Fail: Light 4264, Dark 4244개의 선택 탭 원색 픽셀이 딤 뒤에도 남음</td><td><code>/tmp/Fiilsa-QA1-red.xcresult</code> · 로그는 QA 기록 참조</td></tr>
+      <tr><td>탈퇴 팝업 수정 후</td><td>2차 <code>xcodebuild test</code>의 탈퇴 팝업 딤·카드 2건, 2026-11-03</td><td>2건 통과, Light/Dark 하단 딤과 카드 치수·문구 확인</td><td><code>/tmp/Fiilsa-QA1-round2b.xcresult</code> · <a href="assets/2026-11-03-mypage-resign-40ce639f/xctest-round2/manifest.json">캡처 목록</a></td></tr>
+      <tr><td>테마 팝업 회귀</td><td>함께 실행 후 단독 재실행, 2026-11-03</td><td>Fail: 테스트 기대 237pt, 실제 238.33pt. 탈퇴 팝업과 별도</td><td><code>/tmp/Fiilsa-QA1-theme-recheck.xcresult</code></td></tr>
+    </tbody></table></div>
+    <h3>컴포넌트·전체 화면 UI QA</h3>
+    <p><strong>1차:</strong> 루트 이동과 Figma 딤 색으로 본문·하단 3탭을 같은 회색으로 덮었다. Light 카드 그림자가 Figma와 달라 보정했다. <strong>2차:</strong> Light 그림자를 적용한 전체 프레임과 Dark 카드를 재확인했다. 딤과 카드의 승인 범위는 부분 통과다. 두 차수 모두 status bar 아이콘은 OS 레이어에서 원색으로 보이고, Figma 프레임의 배경 구성·크기가 실행 화면과 다르므로 조립 화면 전체 결과는 Blocked다. <a href="2026-11-03-mypage-resign-40ce639f-qa.md">차수별 상세 QA</a>.</p>
+    <h3>남은 항목과 다음 행동</h3>
+    <p>전체 화면 Figma 최종 수용은 하지 않았다. 동일 회원·3탭 및 실행 기기 크기의 Figma 목표가 제공되면 전체 프레임을 다시 비교할 수 있다. status bar 아이콘의 딤 표현은 시스템 레이어 차이를 별도로 판단해야 한다. 기존 테마 팝업 높이 XCTest 실패는 독립 이슈로 기록한다. Notion 상태는 사용자의 별도 요청 전까지 유지한다.</p>
+  </article>
+  <footer class="meta"><p><a href="../screens/2026-11-03-mypage-resign-40ce639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-03-mypage-resign-40ce639f-plan.md">계획 Markdown</a> · <a href="2026-11-03-mypage-resign-40ce639f-qa.md">QA 기록</a> · <a href="assets/2026-11-03-mypage-resign-40ce639f/figma-dark-2936-20153.png">Figma Dark 전체 기준</a></p></footer>
+</main></body></html>

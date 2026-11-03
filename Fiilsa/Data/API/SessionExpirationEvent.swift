@@ -5,6 +5,7 @@ enum SessionExpirationReason: String, Sendable {
     case missingRefreshToken
     case refreshFailed
     case retryRejected
+    case withdrawnAccount
 }
 
 struct SessionExpirationEvent: Equatable, Sendable {

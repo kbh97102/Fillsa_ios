@@ -11,18 +11,6 @@ struct MyPageView: View {
             ZStack {
                 content(viewStore: viewStore)
 
-                if viewStore.isResignDialogPresented {
-                    MyPageResignDialog(
-                        confirm: {
-                            viewStore.send(.resignConfirmed)
-                        },
-                        dismiss: {
-                            viewStore.send(.resignDialogDismissed)
-                        },
-                        isProcessing: viewStore.isProcessing
-                    )
-                }
-
                 if let message = viewStore.toastMessage {
                     toast(message, viewStore: viewStore)
                 }

@@ -36,6 +36,80 @@ struct TokenRefreshTests {
         #expect(await tokens.refreshToken() == "renewed-refresh")
         #expect(await expirationEvents.next() == nil)
     }
+
+    @Test @MainActor func withdrawnAccountResponseExpiresOnlyTheFailedMemberSession() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [WithdrawalURLProtocol.self]
+        let observed = AsyncStream<(String, String?)>.makeStream()
+        let observer = NotificationCenter.default.addObserver(
+            forName: .fillsaSessionExpired,
+            object: nil,
+            queue: nil
+        ) { notification in
+            let reason = notification.userInfo?["reason"] as? String ?? ""
+            let fingerprint = notification.userInfo?["failedAccessTokenFingerprint"] as? String
+            observed.continuation.yield((reason, fingerprint))
+        }
+        defer { NotificationCenter.default.removeObserver(observer) }
+        let client = APIClientFactory.authenticated(
+            environment: APIEnvironment(baseURL: URL(string: "https://withdrawal-test.invalid")!),
+            tokenStore: TestTokenStore(),
+            sessionConfiguration: configuration
+        )
+
+        do {
+            let _ = try await client.send(
+                APIRequest<EmptyRequestBody>(method: .get, path: "/member-withdrawn"),
+                responseType: Int.self
+            )
+            Issue.record("A withdrawn member request must fail")
+        } catch let error as ErrorResponse {
+            #expect(error.httpStatus == 404)
+            #expect(error.errorCode == 1002)
+        }
+
+        observed.continuation.finish()
+        var iterator = observed.stream.makeAsyncIterator()
+        let event = await iterator.next()
+        #expect(event?.0 == "withdrawnAccount")
+        #expect(event?.1 == SessionExpirationEvent.fingerprint(of: "expired-access"))
+        #expect(await iterator.next() == nil)
+    }
+
+    @Test @MainActor func ordinaryAndUnauthenticatedErrorsDoNotExpireTheSession() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [WithdrawalURLProtocol.self]
+        let observed = AsyncStream<Void>.makeStream()
+        let observer = NotificationCenter.default.addObserver(
+            forName: .fillsaSessionExpired,
+            object: nil,
+            queue: nil
+        ) { _ in observed.continuation.yield(()) }
+        defer { NotificationCenter.default.removeObserver(observer) }
+        let client = APIClientFactory.authenticated(
+            environment: APIEnvironment(baseURL: URL(string: "https://withdrawal-test.invalid")!),
+            tokenStore: TestTokenStore(),
+            sessionConfiguration: configuration
+        )
+
+        for (path, requiresAuthorization) in [("/ordinary-404", true), ("/unauthenticated-withdrawn", false)] {
+            do {
+                let _ = try await client.send(
+                    APIRequest<EmptyRequestBody>(
+                        method: .get, path: path, requiresAuthorization: requiresAuthorization
+                    ),
+                    responseType: Int.self
+                )
+                Issue.record("The mocked request must fail: \(path)")
+            } catch let error as ErrorResponse {
+                #expect(error.httpStatus == 404)
+            }
+        }
+
+        observed.continuation.finish()
+        var iterator = observed.stream.makeAsyncIterator()
+        #expect(await iterator.next() == nil)
+    }
 }
 
 private actor TestTokenStore: TokenStore {
@@ -109,4 +183,30 @@ private final class RefreshURLProtocol: URLProtocol {
         }
         return body
     }
+}
+
+private final class WithdrawalURLProtocol: URLProtocol {
+    override class func canInit(with request: URLRequest) -> Bool {
+        request.url?.host == "withdrawal-test.invalid"
+    }
+
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    override func startLoading() {
+        let isOrdinary = request.url?.path == "/ordinary-404"
+        let errorCode = isOrdinary ? 404 : 1002
+        let message = isOrdinary ? "Not found" : "Withdrawal user"
+        let response = HTTPURLResponse(
+            url: request.url!, statusCode: 404, httpVersion: nil,
+            headerFields: ["Content-Type": "application/json"]
+        )!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(
+            self,
+            didLoad: Data("{\"timestamp\":\"\",\"httpStatus\":404,\"errorCode\":\(errorCode),\"message\":\"\(message)\"}".utf8)
+        )
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    override func stopLoading() {}
 }

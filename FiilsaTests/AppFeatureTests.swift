@@ -199,6 +199,48 @@ final class AppFeatureTests: XCTestCase {
         XCTAssertEqual(store.state.screen, .login)
     }
 
+    func test_withdrawnAccountResponseReturnsTheMatchingSessionToLogin() async {
+        var state = AppFeature.State()
+        state.memberAccess = .member
+        state.screen = .main
+        state.home.answerDraft = "private answer"
+        let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+            $0.sessionClient.getAccessToken = { "withdrawn-session-token" }
+            $0.sessionClient.logout = {}
+        }
+        store.exhaustivity = .off
+
+        await store.send(.sessionExpired(SessionExpirationEvent(
+            statusCode: 404,
+            reason: .withdrawnAccount,
+            failedAccessTokenFingerprint: SessionExpirationEvent.fingerprint(of: "withdrawn-session-token")
+        )))
+        await store.receive(.sessionExpiredHandled)
+
+        XCTAssertEqual(store.state.screen, .login)
+        XCTAssertEqual(store.state.home.answerDraft, "")
+    }
+
+    func test_lateWithdrawnAccountResponseDoesNotClearANewSession() async {
+        var state = AppFeature.State()
+        state.memberAccess = .member
+        state.screen = .main
+        let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+            $0.sessionClient.getAccessToken = { "new-session-token" }
+            $0.sessionClient.logout = { XCTFail("New session must stay signed in") }
+        }
+        store.exhaustivity = .off
+
+        await store.send(.sessionExpired(SessionExpirationEvent(
+            statusCode: 404,
+            reason: .withdrawnAccount,
+            failedAccessTokenFingerprint: SessionExpirationEvent.fingerprint(of: "old-session-token")
+        )))
+        await store.receive(.sessionExpirationIgnored)
+
+        XCTAssertEqual(store.state.screen, .main)
+    }
+
     func test_calendarAuthenticationLossReturnsToLogin() async {
         var state = AppFeature.State()
         state.memberAccess = .member

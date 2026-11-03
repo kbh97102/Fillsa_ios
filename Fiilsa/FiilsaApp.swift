@@ -48,6 +48,16 @@ struct FiilsaApp: App {
             state.calendar.memberQuotes = Self.calendarUITestQuotes(
                 completed: arguments.contains("ui-testing-calendar-completed")
             )
+            if arguments.contains("ui-testing-calendar-image-saved"),
+               let imageURL = Bundle.main.url(
+                   forResource: "home-dialog-wide", withExtension: "png", subdirectory: "UITestFixtures"
+               ) ?? Bundle.main.url(forResource: "home-dialog-wide", withExtension: "png") {
+                state.calendar.memberQuotes.indices.forEach { index in
+                    if state.calendar.memberQuotes[index].quoteDate == "2025-03-21" {
+                        state.calendar.memberQuotes[index].imagePath = imageURL.absoluteString
+                    }
+                }
+            }
             if arguments.contains("ui-testing-calendar-answer-saved") {
                 let answer = "오늘의 질문에 답을 기록했어요."
                 state.calendar.memberQuotes.indices.forEach { index in

@@ -30,6 +30,16 @@ struct AppView: View {
                     )
                 }
 
+                if viewStore.screen == .main,
+                   viewStore.selectedTab == .myPage,
+                   viewStore.myPage.isResignDialogPresented {
+                    MyPageResignDialog(
+                        confirm: { viewStore.send(.myPage(.resignConfirmed)) },
+                        dismiss: { viewStore.send(.myPage(.resignDialogDismissed)) },
+                        isProcessing: viewStore.myPage.isProcessing
+                    )
+                }
+
                 if viewStore.isGlobalLoading {
                     GlobalLoadingOverlay()
                 }

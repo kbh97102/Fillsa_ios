@@ -111,10 +111,11 @@ struct HomeView: View {
                     .font(FillsaTypography.body3)
                     .foregroundStyle(palette.primaryText.color)
                 Spacer()
-                HomeLocaleSwitch(selected: $selectedLocale)
+                HomeLocaleSwitch(selected: $selectedLocale, expandsHomeHitArea: true)
             }
             .padding(.top, 16)
             .padding(.horizontal, 20)
+            .zIndex(1)
             HomeQuoteCard(
                 text: quote(from: viewStore.quote),
                 author: author(from: viewStore.quote),

@@ -1,5 +1,20 @@
 # [Home] `2.home`
 
+## 2026-11-03 한영 전환 터치 영역 QA · 4번 진행 중
+
+- Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X
+- 대상 전체 프레임: Light [`2929:13556`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13556), 360×821; Dark `3039:26518`. [Light 전체 기준 이미지](../design-qa/assets/2026-11-03-home-locale-40ce639f/figma-home-light-2929-13556.png)는 루트 배경·status bar·하단 3탭·광고 영역을 포함한다. Dark 기준 이미지는 기존 `docs/design-qa/assets/home-figma-2929-9603/2026-09-07/figma-dark-3039-26518-default.png`.
+- 스위치 [`2929:13611`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13611) 60×28, [컴포넌트 PNG](../design-qa/assets/2026-11-03-home-locale-40ce639f/figma-locale-2929-13611.png); 명언 카드 `2929:13642`. Figma의 보이는 스위치·카드 간격 4pt를 유지한다.
+- 상태·데이터·상호작용: 한글 선택/영문 선택, Light/Dark, 스위치 가장자리와 아래 4pt 틈의 탭은 언어 전환, 카드 안쪽은 필사 입력으로 이동. 현재 fixture 날짜·문장은 Figma 예시와 다르다.
+- 수정 전 실행 [Light 전체 화면](../design-qa/assets/2026-11-03-home-locale-40ce639f/runtime-asis-light-full.png)은 iPhone 17e / iOS 26.4.1, 390×844pt. 좌표별 동작은 테스트 예정.
+- 계획 [Markdown](2026-11-03-home-locale-40ce639f-plan.md) · [HTML](2026-11-03-home-locale-40ce639f-plan.html), [독립 QA](../design-qa/2026-11-03-home-locale-40ce639f-qa.md).
+
+| 컴포넌트 | Figma 노드 | 책임·상태 | 조립 위치 | 검증 상태 |
+|---|---|---|---|---|
+| 언어 스위치 | `2929:13611` | 60×28 캡슐, 한/A 선택과 터치 | `HomeView` 안내 행 | Light/Dark 기능 통과, 시각 부분 통과 |
+| 명언 카드 | `2929:13642` | 카드 내부 필사 이동과 스위치 경계 | `HomeView` 스위치 아래 | Light/Dark 기능 통과, 시각 부분 통과 |
+| 전체 Home | `2929:13556`, `3039:26518` | 본문·시스템/하단 영역 조립 | `AppView` | 기기·데이터 차이로 Blocked |
+
 ## 2026-11-01 · 주간 날짜 좌우 스크롤 QA
 
 - Notion [Home 날짜 영역 좌우 스크롤](https://app.notion.com/p/Home-407e639fc7a48023a54fece5aa7bb156), ID `407e639f-c7a4-8023-a54f-ece5aa7bb156`.
@@ -195,8 +210,8 @@
 
 | 컴포넌트 | Figma 노드 | 책임 | 조립 위치 | 검증 상태 |
 |---|---|---|---|---|
-| 안내 문구 | `3087:28753`, `3087:29001` | Pretendard Bold16/24, #5C65FF | `TypingPromptSection` | 로컬 코드/캡처 부분 확인, 현재 런타임 재검증 중 |
-| 복사 버튼 | `3087:28758`, `3087:28759` | 원본 19.2pt 아이콘, 선택 locale 문장+저자 복사 | `TypingQuoteView.bottomSection` | 자산 부분 확인, 실제 클립보드 검증 중 |
+| 안내 문구 | `3087:28753`, `3087:29001` | Pretendard Bold16/24, #5C65FF | `TypingPromptSection` | [6번 QA](../design-qa/2026-11-03-typing-prompt-3ffe639f-qa.md): Light/Dark 실행에서 캐릭터·Bold 확인, 제보 증상 미재현 |
+| 복사 버튼 | `3087:28758`, `3087:28759` | 원본 19.2pt 아이콘, 선택 locale 문장+저자 복사 | `TypingQuoteView.bottomSection` | [6번 QA](../design-qa/2026-11-03-typing-prompt-3ffe639f-qa.md): Figma SVG 해시 일치·버튼 탭 후 클립보드 확인 |
 
 ### 상단
 
@@ -391,6 +406,12 @@ GET /api/v1/member-quotes/{dailyQuoteSeq}/typing
 - QA: [2026-10-25 기록](../design-qa/2026-10-25-ios-qa.md). 팝업 4종 연결 및 Light/Dark 동작 검증 완료. 전체 프레임·폰트 차이로 최종 시각 수용은 Blocked.
 
 ### 저장 팝업 구현 및 검증 · 2026-10-25
+
+#### 2026-11-03 후속 QA 7 · 제목과 연속 완료 캐릭터
+
+- Figma 파일: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X. 새 일반 완료 Light 전체 `3566:2674`/카드 `3566:2737`/캐릭터 `3566:2743`, 연속 완료 Light 전체 `2988:23962`/캐릭터 `3039:28689`, Dark 전체 `2929:9844`/캐릭터 `3025:24708`. 전체 상태는 360×720, 카드 320pt, 그림 120pt, 제목 Pretendard Bold 20pt/30pt, 확인 49pt다. [7번 계획](2026-11-03-typing-result-3ffe639f-plan.md)·[QA](../design-qa/2026-11-03-typing-result-3ffe639f-qa.md).
+- 기존 격려/미완료 결과도 같은 공유 팝업의 버튼·상태 회귀 대상으로 확인한다. 새로운 일반 완료 Figma는 이전 사용자 승인으로 재사용하던 리뉴얼 카드/캐릭터·제목 `필사 완료!`와 직접 대조한다. 연속 완료 Light/Dark의 1x PNG 확대 품질은 실행 캡처로 판정한다. Figma에 없는 토스트나 분기는 추가하지 않는다.
+- [7번 결과](../design-qa/2026-11-03-typing-result-3ffe639f-qa.md): 연속 완료 Light/Dark 120×120px PNG 확대 흐림을 실행 캡처로 재현해 Figma 캐릭터 벡터로 교체했다. 새 일반 완료 Light는 기존 필기 캐릭터와 달라 `3566:2743` 인사 캐릭터 원본 SVG로 교체했다. UI 테스트는 수정 전 2건·연속 벡터 후 2건·최종 Light 1건 통과. 새 Dark 일반 완료 프레임은 확인되지 않아 기존 Dark 디자인을 유지하며 전체 화면 수용은 Blocked다.
 
 - POST `/api/v2/member-quotes/{id}/typing` 응답 모델을 연결했다. GET typing은 기존 v1을 유지한다.
 - `completedChanged`/`todayCompletedChanged`는 현재 완료가 아닌 변경 여부이므로 재저장 판정에는 사용하지 않는다. 기존 월간 조회의 `completed`와 과거 문장일 때 회원 streak의 `isTodayWritten`으로 결과를 정한다.
