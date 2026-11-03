@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "CCFC6DB2-2BDD-4C12-815B-848FAD4FE794.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Calendar no-writing dark full screen_0_0EBF91CD-5BC1-424C-A2ED-739EE7D06AAB.png",
+        "timestamp" : 1793712840.956
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "3B0FD36C-CB88-4AF5-8E48-81FF470D0EFF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Calendar no-writing light full screen_0_2D657FAB-3BAF-4D46-8929-0AC5BB90339B.png",
+        "timestamp" : 1793712834.76
+      }
+    ],
+    "testIdentifier" : "CalendarUITests/testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/CalendarUITests/testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances"
+  }
+]

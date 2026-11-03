@@ -3,6 +3,21 @@ import XCTest
 
 final class CalendarUITests: XCTestCase {
     @MainActor
+    func testNoWritingQuoteCardTopEdgeNavigatesHomeInBothAppearances() throws {
+        for theme in ["light", "dark"] {
+            let app = launchCalendar(theme: theme, state: "no-writing")
+            let card = app.descendants(matching: .any)["calendarSelectedQuote"]
+            XCTAssertTrue(card.waitForExistence(timeout: 3))
+            let point = app.coordinate(withNormalizedOffset: .zero).withOffset(
+                CGVector(dx: card.frame.midX, dy: card.frame.minY + 5)
+            )
+            point.tap()
+            XCTAssertTrue(app.buttons["home.quoteCard"].waitForExistence(timeout: 3), "Card top edge did not navigate in \(theme)")
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances() throws {
         for theme in ["light", "dark"] {
             let app = launchCalendar(theme: theme, state: "no-writing")

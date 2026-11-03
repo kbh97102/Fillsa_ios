@@ -123,6 +123,7 @@ struct CalendarSelectedQuoteSection: View {
             Button(action: onClick) {
                 quoteContent
                     .padding(.vertical, isCompleted ? 26 : 21)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 

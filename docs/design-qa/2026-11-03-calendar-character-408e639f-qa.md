@@ -45,3 +45,15 @@
 - 캐릭터/카드 겹침은 부분 비교로 판정하고 시스템 chrome 전체 일치를 주장하지 않는다.
 - 카드 상단 5pt hit 영역은 미해결. 이 이슈에서 카드의 터치 설계를 바꾸지 않았다.
 - Notion 상태 변경 없음.
+
+## 2026-11-03 후속 재검증 · Round 3 준비
+
+- `stage` HEAD `9a59c73`의 Calendar UI 전체 12건 통과(`/tmp/Fiilsa-Reverify-05.xcresult`). 새 Light/Dark 전체 캡처의 캐릭터 발이 카드 테두리 위에 보이고, 중앙 탭으로 Home 이동했다.
+- 위에서 미해결로 남긴 상단 5pt 탭을 별도 UI 테스트로 재현했다. Light/Dark 모두 카드 접근성 프레임 내부의 중앙 x·상단+5pt 탭 후 Home으로 이동하지 않았다(`/tmp/Fiilsa-Reverify-05-edge-red.xcresult`). 재현 결과는 겹침 그림 순서 통과와 별도로 처리한다.
+- `CalendarSelectedQuoteSection`의 `Button` 라벨은 `quoteContent.padding(.vertical, 21)`이며 보이는 카드 배경은 버튼 바깥 `VStack`에 있다. 버튼의 글자 없는 여백이 plain 스타일에서 터치 영역에 포함되지 않는 것이 원인 후보다. 카드 버튼 라벨의 사각형 hit shape를 명시하고 같은 좌표·완료 카드 액션을 재검증한다.
+
+### Round 3 결과
+
+- 카드 `Button` 라벨의 세로 패딩 뒤에 `.contentShape(Rectangle())`를 추가했다. Light/Dark 카드 상단 5pt 탭이 Home으로 이동하고, 기존 캐릭터 발 픽셀·중앙 탭·완료 카드 액션을 포함한 Calendar UI **13/13 통과**(`/tmp/Fiilsa-Reverify-05-green.xcresult`). 이 변경으로 앱에 새 글자·그림·애니메이션은 생기지 않는다.
+- [재검증 Light](assets/2026-11-03-nine-reverification/issue-05/xctest-final/3B0FD36C-CB88-4AF5-8E48-81FF470D0EFF.png)·[Dark](assets/2026-11-03-nine-reverification/issue-05/xctest-final/CCFC6DB2-2BDD-4C12-815B-848FAD4FE794.png) 전체 캡처에서 캐릭터 발과 카드 테두리·레이아웃을 다시 확인했다. [XCTest 요약](assets/2026-11-03-nine-reverification/issue-05/final-summary.json).
+- 위 Round 2의 “상단 5pt 미해결”은 당시 결과이며 이번 Round 3에서 해결했다. Figma 360×816과 실행 390×844/예시 데이터 차이 때문에 조립 화면 전체 수용은 여전히 Blocked다.
