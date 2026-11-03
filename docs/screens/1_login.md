@@ -1,5 +1,19 @@
 # [온보딩/로그인 페이지] `1.login`
 
+## 2026-11-02 로그인 안내 문구 정렬 QA · 계획 v1
+
+- Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-4854
+- 대상 전체 프레임: Light `2438:4854` / Dark `2438:6471`, 각 360×720pt. 루트 배경과 status bar, 하단 영역을 포함한 기준 이미지: [Light](../design-qa/assets/qa-login-caption-3ffe639f-20261102/figma-login-light.png) / [Dark](../design-qa/assets/qa-login-caption-3ffe639f-20261102/figma-login-dark.png).
+- 대상 컴포넌트: 로그인 안내 문구 Light `2438:4857` / Dark `2438:6474`. Figma에서는 화면 좌우 20pt 안쪽의 320pt 너비, 16pt Pretendard Regular, 24pt 줄 높이, 가운데 정렬이다.
+- 대상 상태: 첫 진입/재로그인에서 Light/Dark 및 기기 너비에 따른 1줄·2줄 문구. 변경 범위는 안내 문구의 수평 정렬이다. 현재 Figma의 비회원 버튼과 기존 회원 전용 정책의 차이는 이번 이슈 범위 밖의 기존 기록이다.
+- 컴포넌트 검증 상태: 문구 중앙 정렬은 Light/Dark iPhone SE 3세대(2줄)·17e·17 Pro Max(1줄) 캡처에서 부분 통과. Figma 360×720pt와 실행 기기 크기 및 기존 비회원 버튼 차이 때문에 조립 화면 최종 수용은 Blocked다. [QA 기록](../design-qa/2026-11-02-login-caption-3ffe639f-qa.md).
+- [이슈별 Markdown 계획 v1](2026-11-02-login-caption-3ffe639f-plan.md) · [HTML 계획 v1](2026-11-02-login-caption-3ffe639f-plan.html).
+
+| 컴포넌트 | Figma 노드 | 책임 | 조립 위치 | 검증 상태 |
+|---|---|---|---|---|
+| 안내 문구 | Light `2438:4857`, Dark `2438:6474` | 1줄·2줄 문구와 가운데 정렬 | `LoginView`의 로고와 Apple 버튼 사이 | 부분 통과: 375pt 2줄·390/440pt 1줄 가운데 정렬 |
+| 전체 로그인 | Light `2438:4854`, Dark `2438:6471` | 배경, 로고, 안내 문구, 버튼, 약관을 포함한 전체 프레임 | 앱 로그인 진입점 | Blocked: 프레임 크기·기존 버튼 차이 |
+
 온보딩 로그인(첫 진입)과 이후 재로그인 화면 두 가지로 구분된다.
 
 카카오 버튼은 Android와 동일하게 카카오톡 앱 로그인을 시작한다. 카카오톡이 설치되지 않은 기기에서는 `카카오톡 설치 후 이용해주세요.` 안내 다이얼로그를 표시하고, 카카오계정 브라우저 로그인으로 대체하지 않는다.

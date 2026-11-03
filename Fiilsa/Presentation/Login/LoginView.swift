@@ -57,7 +57,7 @@ struct LoginView: View {
                         .multilineTextAlignment(.center)
                         .lineSpacing(5)
                         .frame(minHeight: 48)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, alignment: .center)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 10)
 

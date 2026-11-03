@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로그인 안내 문구 중앙 정렬 · 계획 v1</title>
+  <style>
+    :root { color-scheme:light; --bg:#f5f7f8; --paper:#fff; --ink:#17242b; --muted:#51616b; --line:#dbe2e5; --accent:#2c645b; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:40px 20px 72px; } header,.panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:18px; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em; } h1 { font-size:clamp(27px,4vw,42px); line-height:1.25; margin:10px 0; } h2 { font-size:23px; line-height:1.3; margin:32px 0 12px; } h3 { font-size:19px; }
+    p,li { overflow-wrap:anywhere; } a { color:#1760a5; } code { background:#eef2f4; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    .meta,figcaption { color:var(--muted); font-size:14px; } .status { display:inline-block; background:#fff3d6; color:#634607; border:1px solid #f0d182; padding:5px 10px; border-radius:8px; font-weight:700; }
+    .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } .proof figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fafcfc; } .proof img { display:block; width:auto; max-width:100%; max-height:420px; margin:auto; object-fit:contain; } .proof figcaption { margin-top:10px; }
+    .body h2 { border-top:1px solid var(--line); padding-top:25px; margin-top:38px; } .body ul,.body ol { padding-left:25px; } .body li { margin:8px 0; }
+    @media(max-width:760px) { main { padding:16px 10px 48px; } header,.panel { padding:18px; } .proof { grid-template-columns:1fr; } .proof img { max-height:360px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header,.panel { border:0; border-radius:0; } .proof img { max-height:220px; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">NOTION QA · 로그인 · 3ffe639f-c7a4-80b0-b19c-f56f597ddba9</div>
+    <h1>로그인 안내 문구 중앙 정렬</h1>
+    <p>최신 Notion 댓글은 일부 기기에서 안내 문구가 화면 가운데에서 벗어난다고 제보했습니다. Figma Light/Dark 문구 노드의 가운데 정렬을 기준으로 작은 표시 수정과 복수 폭 검증을 계획합니다.</p>
+    <p><span class="status">계획 v1 · 사용자 “v1 승인” · 기능 검증 통과 / Figma 전체 화면 Blocked</span></p>
+    <p class="meta"><a href="https://app.notion.com/p/3ffe639fc7a480b0b19cf56f597ddba9">Notion 원본</a> · <a href="2026-11-02-login-caption-3ffe639f-plan.md">Markdown 계획</a> · 기준 stage 2c99ab1 · 독립 브랜치 codex/qa-20261102-login-caption</p>
+  </header>
+  <section class="panel"><h2>검토할 기준과 현재 증거</h2><div class="proof">
+    <figure><img src="../design-qa/assets/qa-login-caption-3ffe639f-20261102/notion-comment-1.png" alt="Notion 댓글의 제보 당시 Light 기기 화면"><figcaption>Notion 제보 첨부 · 실제 기기 1206×2622px · 2026-10-31. 이번 작업의 수정 전 시뮬레이터 캡처와 구별합니다.</figcaption></figure>
+    <figure><img src="../design-qa/assets/qa-login-caption-3ffe639f-20261102/figma-login-light.png" alt="Figma 로그인 Light 전체 프레임"><figcaption>Figma Light 전체 `2438:4854`, 문구 `2438:4857`, 360×720pt.</figcaption></figure>
+    <figure><img src="../design-qa/assets/qa-login-caption-3ffe639f-20261102/figma-login-dark.png" alt="Figma 로그인 Dark 전체 프레임"><figcaption>Figma Dark 전체 `2438:6471`, 문구 `2438:6474`, 360×720pt.</figcaption></figure>
+  </div></section>
+  <section class="panel"><h2>수정 전 CLI 시뮬레이터</h2><div class="proof">
+    <figure><img src="../design-qa/assets/qa-login-caption-3ffe639f-20261102/as-is-login-light.png" alt="수정 전 로그인 Light 전체 화면"><figcaption>AS-IS Light · iPhone 17e / iOS 26.4.1 · 390×844pt.</figcaption></figure>
+    <figure><img src="../design-qa/assets/qa-login-caption-3ffe639f-20261102/as-is-login-dark.png" alt="수정 전 로그인 Dark 전체 화면"><figcaption>AS-IS Dark · 같은 시뮬레이터와 빌드. Light/Dark UI 테스트 2건 통과.</figcaption></figure>
+  </div></section>
+  <nav class="panel" aria-label="계획 목차"><h2>계획 목차</h2><ul><li><a href="#source">선택·원문·재현</a></li><li><a href="#cause">원인과 해결 설계</a></li><li><a href="#steps">변경 순서</a></li><li><a href="#validation">검증·위험</a></li></ul></nav>
+  <article class="panel body">
+    <h2 id="source">선택·원문·재현</h2>
+    <p>Notion 제목은 “로그인 &gt; 구글 계정으로 시작하기 누락”이지만 과거 Google 버튼·로고·링크 항목은 완료 체크되어 있습니다. 현재 범위는 2026-10-31 다영 이 댓글의 “로그인 후, 나만의 필사를 안전하게 저장할 수 있습니다.” 중앙 정렬과 2026-11-02 SooJi 재확인입니다. Notion은 In progress / 높음 / iOS이며 마지막 수정은 2026-10-31 07:00 UTC입니다.</p>
+    <p>수정 전 코드에서 <code>LoginView.swift</code>는 문구 내부에 <code>.multilineTextAlignment(.center)</code>를 적용한 뒤 외부 확장 프레임에는 <code>alignment: .leading</code>을 줍니다. 실제 iPhone 17e Light/Dark UI 테스트 2건 통과와 전체 AS-IS 캡처를 확보했습니다. 390×844pt에서는 한 줄 문구의 좌측 시작점이 약 20pt입니다. 제보 기기와 같은 환경은 아직 재현하지 않았으며, 더 넓은 기기에서 중심 이탈이 커질 수 있다는 것은 코드 기반 추론입니다. <a href="../design-qa/2026-11-02-login-caption-3ffe639f-qa.md">QA 기록</a>에 비교를 남깁니다.</p>
+    <h2 id="cause">원인과 해결 설계</h2>
+    <p>Figma 문구는 화면 좌우 20pt 안의 320pt 영역에 16pt Pretendard Regular, 24pt 줄 높이, 가운데 정렬입니다. 한 줄이 되는 넓은 기기에서 문구의 고유 너비가 좁아지면 외부 <code>.leading</code>이 내용 뷰를 좌측에 둘 수 있습니다. 권장안은 이 외부 정렬만 <code>.center</code>로 변경하는 것입니다. 문구, 글꼴, 색, 세로 간격, 버튼·약관 동작은 유지합니다.</p>
+    <p>고정 320pt 너비는 360pt Figma에서는 단순하지만 다양한 기기 폭에서 줄바꿈이 어색할 수 있습니다. <code>.multilineTextAlignment(.center)</code>만 유지하면 외부 배치를 해결하지 못합니다. 이 수정은 SwiftUI View에만 해당하고 TCA State/Action/Reducer, domain/data, OAuth/API에는 영향이 없습니다. SwiftUI의 <code>Text</code>와 <code>.frame</code>은 Android Compose의 <code>Text</code>와 부모 배치 규칙에 가깝습니다.</p>
+    <h2 id="steps">변경 순서</h2>
+    <ol><li>수정 전 전체 화면과 코드 근거를 기록합니다.</li><li><code>LoginView.swift</code>의 안내 문구 외부 프레임 정렬을 가운데로 바꿉니다.</li><li>Light/Dark 로그인 fixture를 재실행하고 복수 폭에서 한 줄·두 줄 문구 위치를 검증합니다.</li><li>화면 계획·QA·독립 AS-IS/TO-BE HTML 보고서를 실제 결과로 갱신합니다.</li></ol>
+    <h2 id="validation">검증·완료 조건과 위험</h2>
+    <p>문구 컴포넌트를 Figma 노드 `2438:4857` / `2438:6474`와 먼저 비교하고 Light/Dark 전체 프레임을 이어서 비교합니다. 최대 5차 검증입니다. Figma 360×720pt와 기본 시뮬레이터 390×844pt 및 기존 회원 전용 버튼 차이를 같다고 판정할 수 없으면 전체 화면은 Blocked로 남깁니다. 문구 변화가 줄바꿈과 버튼의 세로 시작점에 영향을 주는지 확인합니다. 한 줄 수정은 독립 브랜치 커밋으로 되돌릴 수 있습니다.</p>
+    <p>사용자 “v1 승인”의 범위는 안내 문구의 수평 중앙 정렬과 검증·보고입니다. 제품 판단 질문은 없습니다. 최신 Notion 요구와 Figma 방향이 일치합니다.</p>
+  </article>
+  <footer class="meta">브라우저 시각 점검이 불가능하면 HTML 상대 링크·이미지 존재를 정적으로 확인하고 QA에 기록합니다.</footer>
+</main></body></html>
