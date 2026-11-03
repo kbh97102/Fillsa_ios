@@ -1,5 +1,19 @@
 # [Home] `2.home`
 
+## 2026-11-01 · 주간 날짜 좌우 스크롤 QA
+
+- Notion [Home 날짜 영역 좌우 스크롤](https://app.notion.com/p/Home-407e639fc7a48023a54fece5aa7bb156), ID `407e639f-c7a4-8023-a54f-ece5aa7bb156`.
+- Figma 파일: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X. 대상 전체 프레임 Light `2929:13556` / Dark `3039:26518`, 날짜 줄 `3204:2435`, 월 선택 `2929:15667`.
+- 기준 이미지: [Light](../design-qa/assets/qa-home-date-407e639f-20261101/figma-home-light.png), [Dark](../design-qa/assets/qa-home-date-407e639f-20261101/figma-home-dark.png), 각 360×821pt 전체 화면; [날짜 줄](../design-qa/assets/qa-home-date-407e639f-20261101/figma-week-strip.png) 240×40pt.
+- 대상 상태: 기본 오늘 오른쪽 끝, 이전/다음 주, 날짜 선택, 필사 완료, 과거 시작·오늘 경계, Light/Dark. 표시 데이터는 기존 회원 주간 응답의 날짜별 완료 기록을 사용한다.
+- Figma 주석은 7일 노출과 좌우 스크롤을 명시한다. 사용자가 [독립 설계·계획 v1](2026-11-01-home-date-scroll-407e639f-plan.md)을 “v1 승인”했다. 표시 주만 이동하고 날짜 탭에서 명언을 바꾼다. [HTML 계획](2026-11-01-home-date-scroll-407e639f-plan.html), [QA 기록](../design-qa/2026-11-01-home-date-scroll-407e639f-qa.md), [AS-IS/TO-BE 보고](../design-qa/2026-11-01-home-date-scroll-407e639f-report.html).
+
+| 컴포넌트 | Figma 노드 | 책임 | 조립 위치 | 검증 상태 |
+|---|---|---|---|---|
+| 월 선택 | `2929:15667` | 연·월 표시와 기존 달력 팝업 | `HomeDateControls` | Light/Dark 부분 통과 |
+| 주간 날짜 | `3204:2435` | 7일, 선택/완료, 좌우 스크롤과 경계 | `HomeDateControls` | 기능 통과, 시각 부분 통과 |
+| 전체 Home | `2929:13556`, `3039:26518` | 날짜 줄을 포함한 Light/Dark 전체 화면 | `HomeView` | Blocked: 360×821pt 기준과 390×844pt 런타임, 하단 광고 영역 차이 |
+
 ## 2026-10-09 iOS QA 대상
 
 - Figma 파일: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X
