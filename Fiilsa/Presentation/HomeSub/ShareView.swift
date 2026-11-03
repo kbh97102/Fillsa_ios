@@ -5,6 +5,7 @@ import SwiftUI
 struct ShareView: View {
     let store: StoreOf<ShareFeature>
 
+    @Environment(\.colorScheme) private var colorScheme
     @State private var shareImage: UIImage?
     @State private var isShareSheetPresented = false
 
@@ -30,7 +31,7 @@ struct ShareView: View {
                         }
                 }
             }
-            .background(FillsaColor.background.ignoresSafeArea())
+            .background(FillsaColor.dynamic(light: .white, dark: FillsaColor.gray700).ignoresSafeArea())
             .onAppear {
                 viewStore.send(.onAppear)
             }
@@ -53,11 +54,11 @@ struct ShareView: View {
 
             Text("배경을 선택해주세요.")
                 .font(FillsaTypography.heading4)
-                .foregroundStyle(FillsaColor.gray700)
+                .foregroundStyle(FillsaColor.onBackground1)
 
             Text("필사한 문장이 이미지로 저장됩니다.")
                 .font(FillsaTypography.body2)
-                .foregroundStyle(FillsaColor.gray700)
+                .foregroundStyle(FillsaColor.onBackground1)
                 .padding(.top, 4)
 
             TabView(
@@ -93,9 +94,10 @@ struct ShareView: View {
             Button {
                 viewStore.send(.backTapped)
             } label: {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(FillsaColor.gray700)
+                Image("share_back")
+                    .resizable()
+                    .frame(width: 32, height: 32)
+                    .rotationEffect(.degrees(180))
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
@@ -110,7 +112,7 @@ struct ShareView: View {
         viewStore: ViewStore<ShareFeature.State, ShareFeature.Action>
     ) -> some View {
         HStack(spacing: 50) {
-            shareButton(systemName: "square.and.arrow.down", text: "저장") {
+            shareButton(assetName: "share_save", iconSize: 24, text: "저장") {
                 Task {
                     guard let image = renderCurrentCard(viewStore: viewStore) else {
                         await viewStore.send(.saveCompleted(false)).finish()
@@ -121,12 +123,12 @@ struct ShareView: View {
                 }
             }
 
-            shareButton(systemName: "doc.on.doc", text: "복사") {
+            shareButton(assetName: "share_copy", iconSize: 19.2, text: "복사") {
                 UIPasteboard.general.string = "\(viewStore.quote) - \(viewStore.author)"
                 viewStore.send(.copyTapped)
             }
 
-            shareButton(systemName: "message.fill", text: "카카오톡") {
+            shareButton(assetName: "share_kakao", iconSize: 48, text: "카카오톡") {
                 guard let image = renderCurrentCard(viewStore: viewStore) else { return }
                 shareImage = image
                 isShareSheetPresented = true
@@ -135,24 +137,25 @@ struct ShareView: View {
     }
 
     private func shareButton(
-        systemName: String,
+        assetName: String,
+        iconSize: CGFloat,
         text: String,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            VStack(spacing: 8) {
+            VStack(spacing: 4) {
                 Circle()
-                    .fill(FillsaColor.white)
+                    .fill(colorScheme == .dark ? FillsaColor.gray600 : FillsaColor.gray700)
                     .frame(width: 48, height: 48)
                     .overlay {
-                        Image(systemName: systemName)
-                            .font(.system(size: 22, weight: .semibold))
-                            .foregroundStyle(FillsaColor.gray700)
+                        Image(assetName)
+                            .resizable()
+                            .frame(width: iconSize, height: iconSize)
                     }
 
                 Text(text)
                     .font(FillsaTypography.body3)
-                    .foregroundStyle(FillsaColor.gray700)
+                    .foregroundStyle(FillsaColor.onBackground1)
             }
         }
         .buttonStyle(.plain)
@@ -162,18 +165,11 @@ struct ShareView: View {
     private func renderCurrentCard(
         viewStore: ViewStore<ShareFeature.State, ShareFeature.Action>
     ) -> UIImage? {
-        let style = ShareBackgroundStyle(rawValue: viewStore.selectedPage) ?? .background1
-        let renderer = ImageRenderer(
-            content: ShareCard(
-                quote: viewStore.quote,
-                author: viewStore.author,
-                style: style
-            )
-            .frame(width: 270, height: 400)
-            .clipShape(RoundedRectangle(cornerRadius: 30))
+        ShareImageRenderer.render(
+            quote: viewStore.quote,
+            author: viewStore.author,
+            selectedPage: viewStore.selectedPage
         )
-        renderer.scale = UIScreen.main.scale
-        return renderer.uiImage
     }
 
     private func saveImageToPhotoLibrary(_ image: UIImage) async -> Bool {
@@ -240,6 +236,19 @@ private struct ShareCard: View {
             .foregroundStyle(style.textColor)
             .padding(26)
         }
+    }
+}
+
+enum ShareImageRenderer {
+    @MainActor
+    static func render(quote: String, author: String, selectedPage: Int) -> UIImage? {
+        let style = ShareBackgroundStyle(rawValue: selectedPage) ?? .background1
+        let renderer = ImageRenderer(
+            content: ShareCard(quote: quote, author: author, style: style)
+                .frame(width: 270, height: 400)
+        )
+        renderer.scale = UIScreen.main.scale
+        return renderer.uiImage
     }
 }
 
