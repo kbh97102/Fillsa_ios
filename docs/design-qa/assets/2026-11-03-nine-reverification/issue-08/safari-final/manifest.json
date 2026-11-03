@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "5DE308B1-DE87-4ED9-A2E2-10B8C21D7002.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "login-개인정보 처리방침-safari-full-frame_0_E488AD27-D432-4B06-96E8-920B1FE0C20B.png",
+        "timestamp" : 1793714310.051
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "15807A68-72AB-4C47-A06A-1E7B0D8D943E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "login-이용약관-safari-full-frame_0_901739E5-486A-431E-B469-306D9EB5E124.png",
+        "timestamp" : 1793714304.013
+      }
+    ],
+    "testIdentifier" : "LoginDarkModeUITests/testAgreementLinksOpenSafari()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/LoginDarkModeUITests/testAgreementLinksOpenSafari"
+  }
+]

@@ -48,3 +48,9 @@
 - Final runtime capture: 2차 XCTest [Light](assets/2026-11-03-mypage-resign-40ce639f/xctest-round2/1748AD40-BE6D-4887-87BB-18EE8D438443.png)·[Dark](assets/2026-11-03-mypage-resign-40ce639f/xctest-round2/B80F25FA-0A61-4116-A651-D987973656DB.png)
 - Result: **팝업·3탭 딤 부분 통과 / 조립 화면 전체 Figma 수용 Blocked**. 이 이슈를 전체 UI 완료로 표시하지 않는다.
 - Remaining differences: status bar 아이콘의 딤 미적용, Figma 비회원·4탭/360×720과 실행 회원·3탭/390×844 차이.
+
+## 2026-11-03 후속 재검증
+
+- `stage` 병합본의 `MyPageUITests` 전체 10건 중 9건 통과, 기존 테마 선택 팝업 높이 테스트 1건 실패(`/tmp/Fiilsa-Reverify-01.xcresult`, [요약](assets/2026-11-03-nine-reverification/issue-01/summary.json)). 탈퇴 카드의 크기·문구·색, Light/Dark 3탭 딤 및 로그아웃/회원 화면 이동 테스트는 통과했다. 테마 팝업은 기대 237pt 대 실제 238.33pt이며 이번 탈퇴 수정 전 QA에도 같은 실패가 있다.
+- 딤 뒤 Home 탭 좌표를 눌러도 My Page가 유지되고 팝업이 닫힌 뒤 같은 탭을 누르면 Home으로 이동하는 새 테스트가 **1/1 통과**했다(`/tmp/Fiilsa-Reverify-01-extra.xcresult`, [요약](assets/2026-11-03-nine-reverification/issue-01/extra-summary.json)). 딤이 배경 탭을 실제로 막는지 확인한 결과다.
+- 새 [Light](assets/2026-11-03-nine-reverification/issue-01/xctest/4954A5B6-1113-4F41-A499-8E8A9592F122.png)·[Dark](assets/2026-11-03-nine-reverification/issue-01/xctest/781B65E5-C77B-4368-ABA4-784D1ABC69BF.png) 전체 캡처에서 본문·3탭 딤을 재확인했다. status bar 아이콘은 여전히 OS 레이어에서 원색으로 보이고 Figma 비회원·4탭 대 현 회원·3탭 차이는 승인 범위 밖이다. 이번 재검증의 production 변경은 없다.

@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "807A94B4-FB63-476F-81C9-9FBE94E14C44.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-copy-button-tapped-full-frame_0_7744A8BD-7192-4856-8F4B-427279E2B165.png",
+        "timestamp" : 1793712977.198
+      }
+    ],
+    "testIdentifier" : "TypingLayoutUITests/testCopyButtonCanBeTappedOnTypingScreen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingLayoutUITests/testCopyButtonCanBeTappedOnTypingScreen"
+  }
+]

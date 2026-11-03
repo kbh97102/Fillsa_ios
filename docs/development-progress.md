@@ -1,5 +1,11 @@
 # Development Progress
 
+## 2026-11-03 · In progress 9건 순차 재검증
+
+- [통합 보고 Markdown](design-qa/2026-11-03-open-ios-qa-nine-reverification.md)·[HTML](design-qa/2026-11-03-open-ios-qa-nine-reverification.html)에 Notion 원문, 기존 수정, 각 이슈의 새 XCTest·Simulator 증거, 부작용과 남은 검증 게이트를 분리했다. 모두 `In progress`를 유지했고 이번 재검증에서 Notion은 변경하지 않았다.
+- 5번의 카드 상단 5pt 탭 실패를 Light/Dark에서 재현해 카드 버튼의 투명 패딩에 `contentShape(Rectangle())`를 지정했다. Calendar UI 13/13, 완료 액션·TCA 23/23 통과. 4번의 첫 상단 실패는 잘못 잡은 테스트 좌표였고 제품 코드는 되돌려 원래 코드에서 고친 좌표 테스트를 통과시켰다.
+- 1번 My Page 전체 9/10의 테마 팝업 높이 실패와 4번 Home 전체 19/20의 스트릭 툴팁 화살표 실패는 기존 기록과 동일하다. 2·7·8·9번의 서버·실계정 동작은 가짜 API 결과와 구분해 Blocked/미검증으로 남겼다. Figma 전체 화면 수용은 기기·데이터 차이와 각 이슈의 잔여 사항을 통합 보고서에 명시했다.
+
 ## 2026-11-03 · iOS Notion QA 9건 후속 상태 전환
 
 - [9건 종합 보고서](design-qa/2026-11-03-open-ios-qa-nine-fix-report.html). 사용자 후속 요청으로 Notion 1~5번을 `Not started`에서 `In progress`로 변경했다. 6~9번은 이미 `In progress`였으며 9건 모두 재조회했다. Notion 본문·댓글은 변경하지 않았다. 9건 결과를 `stage`에 병합했다.

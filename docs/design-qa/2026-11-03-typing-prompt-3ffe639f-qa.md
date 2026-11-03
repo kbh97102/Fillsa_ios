@@ -33,3 +33,10 @@
 - 복사 탭 후 Simulator CLI `pbpaste`에서 기대 문장과 저자의 줄바꿈 값을 확인했다. XCTest 내부 pasteboard 읽기는 iOS 앱 간 붙여넣기 확인창을 일으킬 수 있어 CLI로 분리했다.
 - 하위 캐릭터·안내·복사 아이콘/기능은 부분 통과. Figma 전체 프레임과 실행은 크기·키보드·샘플 데이터·토글 색이 달라 조립 화면 최종 수용은 **Blocked**. 1차에서 종료하고 production 코드는 수정하지 않았다.
 - `git diff --check`는 별도 확인. Notion 상태 변경 없음.
+
+## 2026-11-03 후속 재검증
+
+- 현재 `stage` 병합본의 `TypingLayoutUITests` 2/2 통과(`/tmp/Fiilsa-Reverify-06.xcresult`). Light/Dark 기본·긴 문장에서 안내와 저장 버튼이 키보드 위에 남고, 스크롤·한/A 전환·복귀가 작동했다. [XCTest 요약](assets/2026-11-03-nine-reverification/issue-06/summary.json).
+- 복사 탭 테스트 전에 Simulator 클립보드를 `reverify-six-sentinel`로 초기화했다. 테스트 뒤 CLI `simctl pbpaste`는 `사랑이라는 선물은 억지로 줄 수 없고 받아들여지기를 기다릴 뿐이다.\n존우든`을 반환했다. 따라서 단순 버튼 존재가 아니라 실제 문장·저자 기록을 확인했다.
+- [새 Light 전체 캡처](assets/2026-11-03-nine-reverification/issue-06/xctest/807A94B4-FB63-476F-81C9-9FBE94E14C44.png)에서 캐릭터·굵은 안내·단색 복사 아이콘과 키보드를 확인했다. 복사 탭은 Figma에 없는 토스트나 화면 이동을 만들지 않았다.
+- 이번에도 원 제보의 세 증상은 재현되지 않아 production 변경은 없다. 입력 화면 한/A 토글의 현재 노랑과 Figma 연보라 차이, 360×720 대 390×844 및 예시 데이터 차이로 전체 화면 수용은 Blocked다. 토글 색은 이 QA의 복사 아이콘 색과 구분한다.

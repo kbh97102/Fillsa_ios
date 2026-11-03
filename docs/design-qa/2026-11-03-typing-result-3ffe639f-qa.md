@@ -29,3 +29,9 @@
 | 3 · 새 일반 완료 Light | 인사 캐릭터·Bold 제목·카드/확인 부분 통과, Light UI 1건 통과. [캡처 manifest](assets/2026-11-03-typing-result-3ffe639f/xctest-final/manifest.json) |
 
 - 3차에서 종료, 최대 5차 이내. `git diff --check` 통과. Figma 전체 360×720과 실행 390×844/예시 데이터·시스템 바·토글 색이 달라 전체 화면 수용 **Blocked**. Dark 새 일반 완료 기준 없음. 실서버 POST/완료 분기는 UI fixture만으로 최종 확인 불가. Notion 상태 변경 없음.
+
+## 2026-11-03 후속 재검증
+
+- 현재 `stage` 병합본에서 `TypingResultUITests` 2건(각 Light/Dark 4상태)과 `TypingFeatureTests` 8건이 **10/10 통과**했다(`/tmp/Fiilsa-Reverify-07.xcresult`, [요약](assets/2026-11-03-nine-reverification/issue-07/summary.json)). UI 테스트는 4종 제목, 저장 후 키보드 숨김, 완료 계열 확인→Home, 미완료 취소/필사하기→입력 복귀를 확인했다.
+- TCA 테스트의 가짜 저장·월간·스트릭 응답으로 오늘 완료→연속 완료, 과거 완료→일반 완료/격려, 미완료, 조회 실패 시 입력 보존, 중복 저장 방지와 오래된 응답 무시를 확인했다. 실제 다중 기기·서버 저장 왕복은 실행하지 않았다.
+- [새 Light 연속](assets/2026-11-03-nine-reverification/issue-07/xctest/23815BB2-D429-4D08-8791-31CEBB064519.png)·[Dark 연속](assets/2026-11-03-nine-reverification/issue-07/xctest/692DE297-AFDB-4F14-A80B-78ACD20DFD4E.png)·[Light 일반 완료](assets/2026-11-03-nine-reverification/issue-07/xctest/CF280D20-5D29-462A-941F-56C6506B5227.png) 전체 캡처에서 선명한 캐릭터와 굵은 제목을 재확인했다. Dark 일반 완료의 새 Figma 기준이 없고 전체 프레임 크기·예시 데이터가 달라 시각 최종 수용은 Blocked다. 이번 재검증의 production 변경은 없다.

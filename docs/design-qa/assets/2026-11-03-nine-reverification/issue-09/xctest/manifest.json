@@ -1,0 +1,47 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "7E198325-EFC4-4FB3-8D5D-08A66E5353D3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "calendar-image-dark-dialog_0_32DCD0F1-301F-49A3-A1E5-D6F51ACB6BE4.png",
+        "timestamp" : 1793714375.52
+      }
+    ],
+    "testIdentifier" : "CalendarUITests/testCompletedCalendarImageActionOpensTheExistingDialog()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/CalendarUITests/testCompletedCalendarImageActionOpensTheExistingDialog"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "A56D8A6C-9DFB-40D4-BA8E-28E1963A5D3A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "calendar-copy-full-frame_0_E5F66680-468B-4CC9-8055-1DB64ACDB505.png",
+        "timestamp" : 1793714394.938
+      }
+    ],
+    "testIdentifier" : "CalendarUITests/testCopyShowsConfirmationAndLikedRecordShowsSelection()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/CalendarUITests/testCopyShowsConfirmationAndLikedRecordShowsSelection"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "45FF7407-3565-44AB-BAC8-C1F67DAAA8D2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "calendar-saved-image-light-dialog_0_610AC141-9460-4E43-91D9-329DE1B86866.png",
+        "timestamp" : 1793714417.767
+      }
+    ],
+    "testIdentifier" : "CalendarUITests/testSavedCalendarImageOpensViewAndChangeDialogOnCalendar()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/CalendarUITests/testSavedCalendarImageOpensViewAndChangeDialogOnCalendar"
+  }
+]

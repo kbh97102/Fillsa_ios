@@ -1,0 +1,37 @@
+Application, 0x11581abc0, pid: 15695, label: 'Fiilsa' <App element pid: 15695>
+  Window (Main), 0x11581ad00, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 15695, elementOrHash.elementID: 4402726912.4>
+    Other, 0x11581ae40, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 15695, elementOrHash.elementID: 4505411584.5>
+      Other, 0x11581af80, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 15695, elementOrHash.elementID: 4505392768.6>
+        Other, 0x11581b0c0, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 15695, elementOrHash.elementID: 4402725888.7>
+          Other, 0x11581b200, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 15695, elementOrHash.elementID: 4504731648.8>
+            Other, 0x11581b340, {{0.0, 0.0}, {390.0, 750.0}}, identifier: 'myPage.screen' <AX element pid: 15695, elementOrHash.elementID: 4504692352.9>
+              Button, 0x11581b480, {{163.0, 57.0}, {64.0, 30.0}}, identifier: 'myPage.logo', label: 'icn_top_logo' <AX element pid: 15695, elementOrHash.elementID: 4403031424.13>
+              Other, 0x11581b5c0, {{19.5, 116.5}, {351.0, 81.0}}, identifier: 'myPage.memberCard' <AX element pid: 15695, elementOrHash.elementID: 4504682496.14>
+                Image, 0x11581b700, {{27.7, 132.0}, {74.7, 50.0}}, label: 'my_page_profile' <AX element pid: 15695, elementOrHash.elementID: 4505431872.28>
+                StaticText, 0x11581b840, {{106.0, 147.3}, {27.7, 19.3}}, label: '필사' <AX element pid: 15695, elementOrHash.elementID: 4403555264.29>
+              Button, 0x11581b980, {{19.5, 216.5}, {351.0, 61.0}}, identifier: 'myPage.noticeMenu', label: '공지사항' <AX element pid: 15695, elementOrHash.elementID: 4504684288.15>
+                Image, 0x11581bac0, {{32.0, 237.0}, {20.0, 20.0}}, label: 'my_page_info' <AX element pid: 15695, elementOrHash.elementID: 4504682944.30>
+                StaticText, 0x11581bc00, {{60.0, 237.3}, {55.3, 19.3}}, label: '공지사항' <AX element pid: 15695, elementOrHash.elementID: 4504683392.31>
+                Image, 0x11581bd40, {{334.0, 235.0}, {24.0, 24.0}}, identifier: 'myPage.menuArrow', label: 'my_page_arrow' <AX element pid: 15695, elementOrHash.elementID: 4504683840.32>
+              Button, 0x11581be80, {{19.5, 288.5}, {351.0, 61.0}}, identifier: 'myPage.alertMenu', label: '알림' <AX element pid: 15695, elementOrHash.elementID: 4504686528.16>
+                Image, 0x115810a00, {{32.0, 309.0}, {20.0, 20.0}}, label: 'my_page_bell' <AX element pid: 15695, elementOrHash.elementID: 4504684736.33>
+                StaticText, 0x115810c80, {{60.0, 309.3}, {27.7, 19.3}}, label: '알림' <AX element pid: 15695, elementOrHash.elementID: 4504685632.34>
+                Image, 0x115810b40, {{334.0, 307.0}, {24.0, 24.0}}, identifier: 'myPage.menuArrow', label: 'my_page_arrow' <AX element pid: 15695, elementOrHash.elementID: 4504686080.35>
+              Button, 0x115810640, {{19.5, 360.5}, {351.0, 61.0}}, identifier: 'myPage.themeMenu', label: '테마' <AX element pid: 15695, elementOrHash.elementID: 4504688768.17>
+                Image, 0x1158108c0, {{34.7, 383.7}, {15.0, 15.0}}, label: 'my_page_theme' <AX element pid: 15695, elementOrHash.elementID: 4504687424.36>
+                StaticText, 0x115810780, {{60.0, 381.3}, {27.7, 19.3}}, label: '테마' <AX element pid: 15695, elementOrHash.elementID: 4504687872.37>
+              Button, 0x115810280, {{32.0, 441.0}, {326.0, 50.0}}, identifier: 'myPage.logout', label: '로그아웃' <AX element pid: 15695, elementOrHash.elementID: 4504690112.18>
+                StaticText, 0x115810500, {{32.0, 456.3}, {55.3, 19.3}}, label: '로그아웃' <AX element pid: 15695, elementOrHash.elementID: 4504689216.38>
+                Image, 0x1158103c0, {{334.0, 454.0}, {24.0, 24.0}}, label: 'my_page_arrow' <AX element pid: 15695, elementOrHash.elementID: 4504689664.39>
+              StaticText, 0x115810140, {{32.0, 506.3}, {27.7, 19.3}}, identifier: 'myPage.version', label: '버전' <AX element pid: 15695, elementOrHash.elementID: 4504690560.19>
+              StaticText, 0x115810000, {{325.3, 506.3}, {32.7, 19.3}}, identifier: 'myPage.version', label: '1.0.5' <AX element pid: 15695, elementOrHash.elementID: 4504691008.20>
+              Button, 0x104e6be80, {{32.0, 556.3}, {55.3, 19.3}}, identifier: 'myPage.resign', label: '회원탈퇴' <AX element pid: 15695, elementOrHash.elementID: 4504691904.21>
+            Button, 0x104e6bc00, {{0.0, 750.0}, {130.0, 60.0}}, identifier: 'bottomNavigation', label: 'Home' <AX element pid: 15695, elementOrHash.elementID: 4504693696.10>
+              Image, 0x1148526c0, {{49.0, 756.0}, {32.0, 32.0}}, label: 'home_nav_home' <AX element pid: 15695, elementOrHash.elementID: 4504692800.22>
+              StaticText, 0x114851900, {{49.0, 789.8}, {32.0, 14.3}}, label: 'Home' <AX element pid: 15695, elementOrHash.elementID: 4504693248.23>
+            Button, 0x114852580, {{130.0, 750.0}, {130.0, 60.0}}, identifier: 'bottomNavigation', label: 'Calendar' <AX element pid: 15695, elementOrHash.elementID: 4504695936.11>
+              Image, 0x1148521c0, {{179.0, 756.0}, {32.0, 32.0}}, label: 'home_nav_calendar' <AX element pid: 15695, elementOrHash.elementID: 4504694592.24>
+              StaticText, 0x114852300, {{170.7, 789.8}, {48.7, 14.3}}, label: 'Calendar' <AX element pid: 15695, elementOrHash.elementID: 4504695040.25>
+            Button, 0x114852440, {{260.0, 750.0}, {130.0, 60.0}}, identifier: 'bottomNavigation', label: 'My page' <AX element pid: 15695, elementOrHash.elementID: 4504697728.12>
+              Image, 0x114851040, {{309.0, 756.0}, {32.0, 32.0}}, label: 'home_nav_mypage' <AX element pid: 15695, elementOrHash.elementID: 4504696832.26>
+              StaticText, 0x114853d40, {{301.7, 789.8}, {46.7, 14.3}}, label: 'My page' <AX element pid: 15695, elementOrHash.elementID: 4504697280.27>

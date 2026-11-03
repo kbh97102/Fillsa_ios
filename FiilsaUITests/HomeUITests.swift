@@ -21,6 +21,18 @@ final class HomeUITests: XCTestCase {
             XCTAssertEqual(toggle.value as? String, "eng")
             XCTAssertTrue(app.buttons["home.quoteCard"].exists)
 
+            let rightEdge = origin.withOffset(CGVector(dx: card.frame.maxX + 6, dy: card.frame.minY - 18))
+            rightEdge.tap()
+            XCTAssertEqual(toggle.value as? String, "kor")
+            XCTAssertTrue(app.buttons["home.quoteCard"].exists)
+
+            // The quote card's accessibility frame begins above its visible card.
+            // The visible switch begins 19pt above that frame; tap 6pt above the switch.
+            let upperEdge = origin.withOffset(CGVector(dx: card.frame.maxX - 30, dy: card.frame.minY - 25))
+            upperEdge.tap()
+            XCTAssertEqual(toggle.value as? String, "eng")
+            XCTAssertTrue(app.buttons["home.quoteCard"].exists)
+
             let lowerEdge = origin.withOffset(CGVector(dx: card.frame.maxX - 30, dy: card.frame.minY - 2))
             lowerEdge.tap()
             XCTAssertEqual(toggle.value as? String, "kor")

@@ -29,3 +29,9 @@
 3. 3차 `-parallel-testing-enabled NO`, `/tmp/Fiilsa-QA9-retry.xcresult`: 복사·등록 이미지 보기 UI **2 통과·0 실패**. 실행 중인 동일 Simulator에서 `xcrun simctl pbpaste`로 위 문자열을 직접 확인했다. [요약 JSON](assets/2026-11-03-calendar-actions-3f4e639f/final-summary.json)·[최종 캡처 manifest](assets/2026-11-03-calendar-actions-3f4e639f/xctest-final/manifest.json). 테스트용 등록 이미지 상태와 좋아요 후 화면 유지 assertion만 추가했다. 앱의 production Calendar 동작은 변경하지 않았다.
 
 네 액션의 fixture 기능은 부분 통과. 현재 iOS에서 제보된 Home 오이동은 재현되지 않았고 Notion 댓글도 iOS 정상이라고 적는다. Figma 360×1101 긴 프레임과 Simulator 390×844 viewport·달력 날짜 그리드·데이터·하단 콘텐츠 차이 때문에 **조립 화면 전체 Figma 수용은 Blocked**. 실회원 서버 좋아요/이미지 요청 및 사진 선택 흐름도 미검증이다. `git diff --check` 통과. Notion 상태·본문·댓글 변경 없음.
+
+## 2026-11-03 후속 재검증
+
+- 5번 카드 터치 영역 보정 이후 현재 `stage`에서 완료 날짜 액션 UI 8건과 `CalendarFeatureTests` 15건, **23/23 통과**(`/tmp/Fiilsa-Reverify-09.xcresult`, [요약](assets/2026-11-03-nine-reverification/issue-09/summary.json)). 복사 안내·공유 화면, 좋아요 후 Calendar 유지, Dark 이미지 등록 대화상자, 저장 이미지 보기/변경/삭제 버튼, 비회원 이미지 요청의 로그인 이동과 Light/Dark 작업 글자색을 다시 확인했다.
+- 복사 테스트 전 Simulator 클립보드를 `reverify-nine-sentinel`로 초기화했다. 뒤의 CLI `simctl pbpaste`는 선택 문장과 ` - `를 반환했다. [복사 전체](assets/2026-11-03-nine-reverification/issue-09/xctest/A56D8A6C-9DFB-40D4-BA8E-28E1963A5D3A.png)·[Dark 이미지 대화상자](assets/2026-11-03-nine-reverification/issue-09/xctest/7E198325-EFC4-4FB3-8D5D-08A66E5353D3.png)·[Light 저장 이미지 대화상자](assets/2026-11-03-nine-reverification/issue-09/xctest/45FF7407-3565-44AB-BAC8-C1F67DAAA8D2.png)를 보존했다. 빨간 저장 이미지는 기능 fixture이며 디자인 근거가 아니다.
+- TCA 테스트는 가짜 응답으로 좋아요와 이미지 업로드가 **탭 당시의 선택 명언 ID**에 반영되는지, 날짜를 이동한 뒤에도 다른 기록을 덮어쓰지 않는지, 이미지 준비 실패 시 업로드가 시작되지 않는지 확인한다. 실제 계정의 좋아요/사진 업로드·삭제 API 왕복과 OS 사진 선택은 이번에도 미검증이다. production 코드는 9번에서 변경하지 않았다.

@@ -1,0 +1,146 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "781B65E5-C77B-4368-ABA4-784D1ABC69BF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Resign dialog Dark full screen_0_6EF2FCE5-DE75-4E3A-9E88-77C312F9ADEA.png",
+        "timestamp" : 1793711425.65
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "4954A5B6-1113-4F41-A499-8E8A9592F122.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Resign dialog Light full screen_0_16E05BAD-0AEF-4607-8A24-C7466EC6D3EC.png",
+        "timestamp" : 1793711418.101
+      }
+    ],
+    "testIdentifier" : "MyPageUITests/test_memberAccountDeletionDimsBottomNavigationInBothAppearances()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/MyPageUITests/test_memberAccountDeletionDimsBottomNavigationInBothAppearances"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "90611A9E-D136-4885-9C07-6DED283A0EC2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Login after member logout_0_51179E86-6D65-4367-AEA6-4FF8A2A74035.png",
+        "timestamp" : 1793711455.463
+      }
+    ],
+    "testIdentifier" : "MyPageUITests/test_memberLogoutOpensLogin()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/MyPageUITests/test_memberLogoutOpensLogin"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "27151C3A-1B16-4D93-877B-00F498745FF9.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for kbhdev_0_46B6A30B-F4EE-4654-B2CB-F074D6E0657B.Fiilsa",
+        "timestamp" : 1793711473.041
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "820C6785-2641-4789-A137-FB27059AAF03",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-03 at 10.11.13 PM",
+        "timestamp" : 1793711473.041
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "F8559C36-8C08-42B1-85FB-B6A13AEEEBD2.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"myPage.themeDialog\" Other`_0_FA6E92FD-15A7-4238-A784-621B672C7FED.txt",
+        "timestamp" : 1793711473.02
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "B92921F7-3D3F-4C3B-8FF9-E098256EC2EE",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-03 at 10.11.13 PM",
+        "timestamp" : 1793711473.02
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "0712C4ED-301C-4EE0-ADD3-AB68B3C6363D",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-03 at 10.11.11 PM",
+        "timestamp" : 1793711471.619
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "E86B4297-7DC9-45B1-9850-F09A91DC88F1",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-03 at 10.11.11 PM",
+        "timestamp" : 1793711471.909
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "9EB119C1-D96C-4C7C-AD48-3D8F0AB252C6",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-03 at 10.11.11 PM",
+        "timestamp" : 1793711471.281
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "BC6F042D-04C0-496C-B364-B3755F3ED69E",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-03 at 10.11.11 PM",
+        "timestamp" : 1793711471.572
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "E1975F85-A4FF-42F8-B867-D16138200818.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "My Page theme dialog_0_5D3B6753-14B0-49B7-A176-E41D0E8D8868.png",
+        "timestamp" : 1793711471.238
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "7CB651AE-0EC4-407B-ACA7-53B632953FA9",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-03 at 10.11.09 PM",
+        "timestamp" : 1793711469.722
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "CA45A2B3-D653-4BD8-88FA-5A2E49278818.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-03 at 10.11.04 PM.mp4",
+        "timestamp" : 1793711464.965
+      }
+    ],
+    "testIdentifier" : "MyPageUITests/test_themeDialogShowsSelectsAndConfirms()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/MyPageUITests/test_themeDialogShowsSelectsAndConfirms"
+  }
+]

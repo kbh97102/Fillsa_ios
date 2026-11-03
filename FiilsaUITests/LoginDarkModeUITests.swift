@@ -11,6 +11,9 @@ final class LoginDarkModeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["login.google"].exists)
         XCTAssertTrue(app.links["이용약관"].exists)
         XCTAssertTrue(app.links["개인정보 처리방침"].exists)
+        let caption = app.staticTexts["로그인 후, 나만의 필사를 안전하게 저장할 수 있습니다."]
+        XCTAssertTrue(caption.exists)
+        XCTAssertEqual(caption.frame.midX, app.frame.midX, accuracy: 1)
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "login-light-full-frame"
         attachment.lifetime = .keepAlways
@@ -53,6 +56,9 @@ final class LoginDarkModeUITests: XCTestCase {
         XCTAssertFalse(guest.exists)
         let google = app.buttons["login.google"]
         XCTAssertTrue(google.exists)
+        let caption = app.staticTexts["로그인 후, 나만의 필사를 안전하게 저장할 수 있습니다."]
+        XCTAssertTrue(caption.exists)
+        XCTAssertEqual(caption.frame.midX, app.frame.midX, accuracy: 1)
         XCTAssertLessThan(apple.frame.midY, kakao.frame.midY)
         XCTAssertLessThan(kakao.frame.midY, google.frame.midY)
         let attachment = XCTAttachment(screenshot: app.screenshot())
@@ -63,6 +69,26 @@ final class LoginDarkModeUITests: XCTestCase {
         let screenshot = app.screenshot().image
         assertColor(at: CGPoint(x: apple.frame.minX + 12, y: apple.frame.midY), in: screenshot, appFrame: app.frame, equals: .white)
         assertColor(at: CGPoint(x: kakao.frame.minX + 12, y: kakao.frame.midY), in: screenshot, appFrame: app.frame, equals: UIColor(red: 1, green: 230 / 255, blue: 0, alpha: 1))
+    }
+
+    @MainActor
+    func testAgreementLinksOpenSafari() throws {
+        for (title, heading) in [("이용약관", "서비스 이용약관"), ("개인정보 처리방침", "개인정보 처리방침")] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-ui-testing-login"]
+            app.launch()
+            let link = app.links[title]
+            XCTAssertTrue(link.waitForExistence(timeout: 3))
+            link.tap()
+            let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 5), "Safari did not open for \(title)")
+            XCTAssertTrue(safari.staticTexts[heading].waitForExistence(timeout: 5), "Expected page did not load for \(title)")
+            let attachment = XCTAttachment(screenshot: safari.screenshot())
+            attachment.name = "login-\(title)-safari-full-frame"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            app.terminate()
+        }
     }
 
     @MainActor

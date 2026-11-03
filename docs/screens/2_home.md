@@ -8,10 +8,11 @@
 - 상태·데이터·상호작용: 한글 선택/영문 선택, Light/Dark, 스위치 가장자리와 아래 4pt 틈의 탭은 언어 전환, 카드 안쪽은 필사 입력으로 이동. 현재 fixture 날짜·문장은 Figma 예시와 다르다.
 - 수정 전 실행 [Light 전체 화면](../design-qa/assets/2026-11-03-home-locale-40ce639f/runtime-asis-light-full.png)은 iPhone 17e / iOS 26.4.1, 390×844pt. 좌표별 동작은 테스트 예정.
 - 계획 [Markdown](2026-11-03-home-locale-40ce639f-plan.md) · [HTML](2026-11-03-home-locale-40ce639f-plan.html), [독립 QA](../design-qa/2026-11-03-home-locale-40ce639f-qa.md).
+- 2026-11-03 후속 재검증: 최초 상단 테스트는 명언 카드의 접근성 프레임을 보이는 카드 상단으로 잘못 간주해 스위치 위 20pt를 눌렀다. 실제 스위치 위 6pt 좌표로 보정한 Light/Dark 테스트는 좌·우·상·하단과 카드 내부 이동이 모두 통과했다. 제품 레이아웃 수정은 하지 않았다. [9건 통합 재검증 보고서](../design-qa/2026-11-03-open-ios-qa-nine-reverification.md)에 좌표 산출 근거를 남긴다.
 
 | 컴포넌트 | Figma 노드 | 책임·상태 | 조립 위치 | 검증 상태 |
 |---|---|---|---|---|
-| 언어 스위치 | `2929:13611` | 60×28 캡슐, 한/A 선택과 터치 | `HomeView` 안내 행 | Light/Dark 기능 통과, 시각 부분 통과 |
+| 언어 스위치 | `2929:13611` | 60×28 캡슐, 한/A 선택과 터치 | `HomeView` 안내 행 | Light/Dark 좌·우·상·하단 통과 |
 | 명언 카드 | `2929:13642` | 카드 내부 필사 이동과 스위치 경계 | `HomeView` 스위치 아래 | Light/Dark 기능 통과, 시각 부분 통과 |
 | 전체 Home | `2929:13556`, `3039:26518` | 본문·시스템/하단 영역 조립 | `AppView` | 기기·데이터 차이로 Blocked |
 

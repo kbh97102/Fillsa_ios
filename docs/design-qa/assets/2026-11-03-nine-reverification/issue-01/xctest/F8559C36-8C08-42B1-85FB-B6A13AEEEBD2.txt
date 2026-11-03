@@ -1,0 +1,20 @@
+Attributes: Other, 0x114850a00, {{19.5, 309.5}, {351.0, 238.3}}, identifier: 'myPage.themeDialog'
+Element subtree:
+ →Other, 0x114850a00, {{19.5, 309.5}, {351.0, 238.3}}, identifier: 'myPage.themeDialog'
+Path to element:
+ →Other, 0x114850a00, {{19.5, 309.5}, {351.0, 238.3}}, identifier: 'myPage.themeDialog'
+Query chain:
+ →Find: Target Application 'kbhdev.Fiilsa'
+  Output: {
+    Application, 0x115813c00, pid: 15695, label: 'Fiilsa'
+  }
+  ↪︎Find: Descendants matching type Other
+    Output: {
+      Other, 0x115811040, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x115811180, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x1158112c0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x115811400, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x115811540, {{0.0, 0.0}, {390.0, 750.0}}, identifier: 'myPage.screen'
+      Other, 0x1158117c0, {{19.5, 116.5}, {351.0, 81.0}}, identifier: 'myPage.memberCard'
+    }
+    ↪︎Find: Elements matching predicate '"myPage.themeDialog" IN identifiers'

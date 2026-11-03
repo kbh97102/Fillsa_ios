@@ -27,3 +27,9 @@
 - Round 1, 현재 stage: `xcodebuild` `/tmp/Fiilsa-QA8.xcresult`, `LoginDarkModeUITests` 3건(두 테마/세 공급자·로고·링크 존재, Kakao 미설치 대화상자)과 `LoginFeatureTests` Google 성공·취소 2건, 총 5건 통과·0 실패. 모의 Google 성공은 provider `GOOGLE` 사용자 → backend 로그인 → 홈 delegate를, 취소는 로그인 화면 유지/메시지 없음을 확인한다. 실계정 OAuth를 테스트한 결과로 확대하지 않는다.
 - 하위 로고·버튼·문구는 현재 fixture 부분 통과. 2026-11-02 병합 수정의 현 stage 회귀는 발견하지 못했다. 1차에서 종료, production 변경 없음. `git diff --check` 통과.
 - 조립 화면은 Figma 360×720과 실행 390×844, Figma 비회원 버튼과 회원 전용 정책, 시스템 바/줄바꿈 차이로 **Blocked**. 실제 Google 계정 OAuth·서버 로그인 및 이번 회차 실제 약관 링크 탭은 미검증. Notion 상태 변경 없음.
+
+## 2026-11-03 후속 재검증
+
+- 현재 `stage` 병합본에서 `LoginDarkModeUITests` 4건과 `LoginFeatureTests` 6건이 **10/10 통과**했다(`/tmp/Fiilsa-Reverify-08.xcresult`, [요약](assets/2026-11-03-nine-reverification/issue-08/summary.json)). UI는 Light/Dark 로고, Apple→Kakao→Google 순서, 비회원 버튼 부재, Kakao 미설치 안내와 문구의 수평 중심 오차 1pt 이내를 확인했다. [Light](assets/2026-11-03-nine-reverification/issue-08/xctest/A0D97E32-A1E7-4761-B283-AD66A3C3EEFA.png)·[Dark](assets/2026-11-03-nine-reverification/issue-08/xctest/BD66F7BF-869B-4003-B735-93A01FB48A91.png) 전체 캡처를 보존했다.
+- 앞선 회차의 “약관 링크 실제 탭 미검증”을 해소했다. 두 링크를 각각 눌러 Safari 전면 전환과 실제 `서비스 이용약관`/`개인정보 처리방침` 문서 제목 노출을 확인했다(`/tmp/Fiilsa-Reverify-08-links-final.xcresult`, [요약](assets/2026-11-03-nine-reverification/issue-08/links-final-summary.json), [약관](assets/2026-11-03-nine-reverification/issue-08/safari-final/15807A68-72AB-4C47-A06A-1E7B0D8D943E.png)·[개인정보](assets/2026-11-03-nine-reverification/issue-08/safari-final/5DE308B1-DE87-4ED9-A2E2-10B8C21D7002.png)). 앱 코드의 목적지는 `https://www.fillsa.com/terms/`와 `/privacy/`다.
+- Google 성공·취소는 가짜 SocialAuthClient/backend 응답에서만 확인했다. 실제 계정 SDK·서버 왕복, 제보 실기기와 같은 모델의 줄바꿈, Figma 전체 360×720 일치는 미검증/Blocked다. 이번 재검증의 production 변경은 없다.

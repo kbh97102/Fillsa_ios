@@ -136,6 +136,23 @@ final class MyPageUITests: XCTestCase {
         }
     }
 
+    func test_resignDimConsumesTabTapAndNavigationReturnsAfterDismissal() {
+        launchMyPage(isMember: true, isDark: false)
+        let homeTab = app.buttons.matching(
+            NSPredicate(format: "identifier == %@ AND label == %@", "bottomNavigation", "Home")
+        ).firstMatch
+        XCTAssertTrue(homeTab.waitForExistence(timeout: 2))
+
+        app.buttons[Identifier.resign].tap()
+        XCTAssertTrue(app.otherElements[Identifier.resignDialog].waitForExistence(timeout: 2))
+        homeTab.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+
+        XCTAssertFalse(app.otherElements[Identifier.resignDialog].exists)
+        XCTAssertTrue(app.otherElements[Identifier.screen].exists)
+        homeTab.tap()
+        XCTAssertTrue(app.buttons["home.quoteCard"].waitForExistence(timeout: 3))
+    }
+
     func test_themeDialogShowsSelectsAndConfirms() {
         launchMyPage(isMember: true, isDark: false)
 

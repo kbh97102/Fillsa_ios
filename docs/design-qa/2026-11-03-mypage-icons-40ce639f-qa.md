@@ -39,3 +39,9 @@
 - 결과: **컴포넌트 부분 통과 · 전체 화면 Blocked**. 크기·데이터·광고 상태가 다른 Figma 기준만 있어 동일 상태 전체 화면 Pass를 주장하지 않는다.
 - 자동 검증: `xcodebuild` iPhone 17e / iOS 26.4.1의 `test_memberLightFramePresence`, `test_memberDarkFramePresence` 2건 통과, 0 실패. `/tmp/Fiilsa-QA3-ui.xcresult`와 `/tmp/Fiilsa-QA3-ui.log`(일시 경로). 앱 빌드 성공, `git diff --check` 통과. 이 테스트들은 화면 존재·회원 카드 위치를 확인하며 Figma 픽셀 일치의 근거로 사용하지 않는다.
 - Notion 상태: 변경하지 않음.
+
+## 2026-11-03 후속 재검증
+
+- 현재 `stage` 병합본의 My Page 표적 UI **3/3 통과**(`/tmp/Fiilsa-Reverify-03.xcresult`, [요약](assets/2026-11-03-nine-reverification/issue-03/summary.json)). 회원 Light/Dark 화면 존재와 테마 선택·탈퇴 카드 경로를 확인했다. 새 [Light](assets/2026-11-03-nine-reverification/issue-03/runtime-light.png)·[Dark](assets/2026-11-03-nine-reverification/issue-03/runtime-dark.png) 1170×2532px 전체 캡처에서 Light 로고가 선명하고 테마 내부 15pt 그림이 20pt 슬롯에 들어가는지 다시 확인했다.
+- Light 로고 자산의 SVG 포장 파일 해시는 Figma SVG와 다르지만 내부 8개 path가 각각 동일하고 asset catalog의 벡터 보존 옵션이 켜져 있다. 공지·알림 아이콘과 Dark 로고는 수정 범위 밖이며 실행에서 기존 모양을 유지한다.
+- Figma 360×720의 예시 이름·광고 상태와 현 390×844 fixture가 달라 화면 전체 픽셀 일치는 주장하지 않는다. 이번 재검증의 production 변경은 없다.

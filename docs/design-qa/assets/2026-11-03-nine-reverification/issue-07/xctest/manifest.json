@@ -1,0 +1,86 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "9114EE0C-DC9D-4BD6-A2A3-893FCDD72A22.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-incomplete-dark-full-frame_0_3E842C73-0BCC-423B-A5F4-F2FE20C2317D.png",
+        "timestamp" : 1793714059.302
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "7EE98AE9-7F21-4DF9-BFA9-74CD96B771B4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-encouragement-dark-full-frame_0_D7764622-CB34-4F69-B7AA-F0D49720EBA2.png",
+        "timestamp" : 1793714049.956
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "692DE297-AFDB-4F14-A80B-78ACD20DFD4E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-streak-dark-full-frame_0_16B22CF3-5974-4B01-B3CC-F0ADABC38904.png",
+        "timestamp" : 1793713093.035
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "73C16C95-6326-4324-ABE9-2ED8CB5A41A7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-completed-dark-full-frame_0_CF159C80-7C0A-45BD-9C75-B119A64FCB62.png",
+        "timestamp" : 1793713083.728
+      }
+    ],
+    "testIdentifier" : "TypingResultUITests/testDarkResultsAndConfirmation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingResultUITests/testDarkResultsAndConfirmation"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "2E042627-773A-4005-82D4-20E4E5C5028F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-incomplete-light-full-frame_0_BDBEA766-624A-4A18-81DF-63D086906231.png",
+        "timestamp" : 1793714099.397
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "D31B7F0A-9310-4FFD-B2AC-6E69F89A64FC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-encouragement-light-full-frame_0_C3CC0BCD-C65E-4A82-9B1D-9E3A83BC3277.png",
+        "timestamp" : 1793714090.349
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "23815BB2-D429-4D08-8791-31CEBB064519.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-streak-light-full-frame_0_8FC718F6-5C7E-41D4-A4EA-4527C54CE071.png",
+        "timestamp" : 1793714081.248
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "CF280D20-5D29-462A-941F-56C6506B5227.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-completed-light-full-frame_0_79789F34-7D4E-4361-A566-65EDE50A08AC.png",
+        "timestamp" : 1793714072.119
+      }
+    ],
+    "testIdentifier" : "TypingResultUITests/testLightResultsAndConfirmation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingResultUITests/testLightResultsAndConfirmation"
+  }
+]
