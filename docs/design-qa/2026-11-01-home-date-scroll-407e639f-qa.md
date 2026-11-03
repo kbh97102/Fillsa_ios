@@ -52,3 +52,9 @@
 - Final runtime capture: [Light 초기](assets/qa-home-date-407e639f-20261101/to-be-home-light.png), [Light 이전 주](assets/qa-home-date-407e639f-20261101/to-be-home-older-week-light.png), [Dark 초기](assets/qa-home-date-407e639f-20261101/to-be-home-dark.png).
 - Result: **Blocked** (전체 조립 화면 Figma 최종 수용). 승인된 날짜 스크롤 기능은 UI 테스트 통과.
 - Remaining differences: 기준/런타임 크기 30×23pt 차이, 광고 영역과 하단 배치 차이, 폭에 따른 날짜 간격 차이.
+
+## 2026-11-03 시뮬레이터 재검증
+
+- Computer Use의 Simulator 접근이 거부되어 `xcodebuild`/XCTest로 iPhone 17e iOS 26.4.1 앱을 새로 빌드·실행했다. `HomeUITests.testHomeWeekSwipeShowsOlderDaysWithoutChangingQuote` **1건 통과, 0 실패**. 결과: `/tmp/fiilsa-qa-20261103-home.xcresult`.
+- 새 전체 캡처: [Light 초기](assets/qa-home-date-407e639f-20261101/recheck-20261103-home-light.png) → [Light 이전 주](assets/qa-home-date-407e639f-20261101/recheck-20261103-home-older-week-light.png), [Dark 초기](assets/qa-home-date-407e639f-20261101/recheck-20261103-home-dark.png). 직접 확인 결과 10~16일에서 3~9일로 이동했고 명언은 그대로였다. Dark 월 선택과 날짜도 보인다.
+- 조립 화면의 Figma 판정은 기존과 같이 **Blocked**다. 기준 360×821pt와 실행 390×844pt 및 하단 광고 상태가 달라 전체 일치를 확인할 수 없다.

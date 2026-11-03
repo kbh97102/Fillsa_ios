@@ -92,6 +92,13 @@
     </tbody></table></div>
     <h3>컴포넌트와 전체 화면 QA</h3>
     <p>1차 검증: 날짜 원형 버튼·완료 아이콘·선택 상태와 가로 이동은 Figma 주간 날짜 노드에 대응합니다. 런타임 기기 폭이 더 커 날짜 간격은 Figma 240pt 컴포넌트보다 넓습니다. Light/Dark 전체 화면을 비교하면 Figma의 하단 광고 영역이 런타임에 없고 status/navigation 영역 크기도 다릅니다. 동일 크기 런타임과 광고 상태가 없어 최종 전체 화면을 Pass로 판정할 수 없습니다. <a href="2026-11-01-home-date-scroll-407e639f-qa.md">차수별 QA 기록</a>에 증거와 차이를 남겼습니다.</p>
+    <h3>2026-11-03 시뮬레이터 재검증</h3>
+    <p>Computer Use의 Simulator 접근이 거부되어 CLI/XCTest로 iPhone 17e 앱을 새로 빌드·실행했습니다. 날짜 스와이프 UI 테스트 1건이 통과했고 10~16일 → 3~9일 이동 중 명언이 유지되는 것을 새 캡처에서 직접 확인했습니다. 결과 번들: <code>/tmp/fiilsa-qa-20261103-home.xcresult</code>. 전체 Figma 화면 판정은 계속 Blocked입니다.</p>
+    <div class="comparison">
+      <figure><h3>재검증 · Light 초기</h3><img src="assets/qa-home-date-407e639f-20261101/recheck-20261103-home-light.png" alt="2026-11-03 Home Light 초기 전체 화면"><figcaption>iPhone 17e, 390×844pt, 10~16일.</figcaption></figure>
+      <figure><h3>재검증 · Light 이전 주</h3><img src="assets/qa-home-date-407e639f-20261101/recheck-20261103-home-older-week-light.png" alt="2026-11-03 Home Light 이전 주 전체 화면"><figcaption>3~9일 표시, 명언 유지.</figcaption></figure>
+      <figure><h3>재검증 · Dark 초기</h3><img src="assets/qa-home-date-407e639f-20261101/recheck-20261103-home-dark.png" alt="2026-11-03 Home Dark 전체 화면"><figcaption>월 선택과 날짜가 표시된 전체 화면.</figcaption></figure>
+    </div>
     <h3>남은 항목과 다음 행동</h3>
     <p>360×821pt와 동일한 iOS 런타임 및 Figma와 같은 하단 광고 표시 상태에서 전체 프레임을 다시 비교해야 합니다. 그 전까지 Home 날짜 스크롤은 기능 검증 통과, 조립 화면 Figma 최종 수용은 Blocked입니다.</p>
   </article>
