@@ -1,5 +1,51 @@
 # Development Progress
 
+## 2026-11-03 · iOS Notion QA 9건 후속 상태 전환
+
+- [9건 종합 보고서](design-qa/2026-11-03-open-ios-qa-nine-fix-report.html). 사용자 후속 요청으로 Notion 1~5번을 `Not started`에서 `In progress`로 변경했다. 6~9번은 이미 `In progress`였으며 9건 모두 재조회했다. Notion 본문·댓글은 변경하지 않았다. 9건 결과를 `stage`에 병합한다.
+
+## 2026-11-03 · Calendar 완료 날짜 액션 QA · 9번
+
+- [9번 계획](screens/2026-11-03-calendar-actions-3f4e639f-plan.md)·[HTML](screens/2026-11-03-calendar-actions-3f4e639f-plan.html), [독립 QA](design-qa/2026-11-03-calendar-actions-3f4e639f-qa.md), [AS-IS/TO-BE HTML](design-qa/2026-11-03-calendar-actions-3f4e639f-report.html). 복사·공유·좋아요 후 Calendar 유지·이미지 등록/보기 대화상자를 UI fixture에서 확인했고 관련 21건 및 추가 2건 통과. 실제 복사 문자열은 `simctl pbpaste`로 확인했다. production Calendar 동작 수정은 없고 등록 이미지 테스트 fixture만 추가했다. 실서버 좋아요/이미지 요청·사진 선택과 전체 Figma 화면 수용은 미검증/Blocked. Notion 변경 없음.
+
+## 2026-11-03 · 로그인 Google·안내 후속 QA · 8번
+
+- [8번 계획](screens/2026-11-03-login-google-3ffe639f-plan.md)·[HTML](screens/2026-11-03-login-google-3ffe639f-plan.html), [독립 QA](design-qa/2026-11-03-login-google-3ffe639f-qa.md), [AS-IS/TO-BE HTML](design-qa/2026-11-03-login-google-3ffe639f-report.html). 현 stage에서 Light/Dark 세 공급자·로고·중앙 안내·약관 링크 요소를 캡처했고 UI 3건·Google 모의 성공/취소 단위 2건 통과. 이전 병합 수정을 다시 성과로 기록하지 않으며 이번 production 변경 없음. 실계정 OAuth·서버·링크 탭 목적지·전체 Figma 수용은 미검증/Blocked. Notion 변경 없음.
+
+## 2026-11-03 · 필사 저장 결과 팝업 QA · 7번
+
+- [7번 계획](screens/2026-11-03-typing-result-3ffe639f-plan.md)·[HTML](screens/2026-11-03-typing-result-3ffe639f-plan.html), [독립 QA](design-qa/2026-11-03-typing-result-3ffe639f-qa.md), [AS-IS/TO-BE HTML](design-qa/2026-11-03-typing-result-3ffe639f-report.html). 연속 완료 Light/Dark의 1x PNG 확대 흐림을 재현해 Figma 벡터로 교체했고, 새 일반 완료 Light의 인사 캐릭터도 Figma 원본으로 교체했다. 수정 전 UI 2건, 연속 벡터 후 2건, 최종 Light 1건 통과. 제목 Bold 확인. Dark 새 일반 완료 기준·실서버 분기·전체 프레임은 Blocked. Notion 변경 없음.
+
+## 2026-11-03 · 필사 작성 안내·복사 QA · 6번
+
+- [6번 계획](screens/2026-11-03-typing-prompt-3ffe639f-plan.md)·[HTML](screens/2026-11-03-typing-prompt-3ffe639f-plan.html), [독립 QA](design-qa/2026-11-03-typing-prompt-3ffe639f-qa.md), [AS-IS/TO-BE HTML](design-qa/2026-11-03-typing-prompt-3ffe639f-report.html). 캐릭터·Bold 안내·단색 Figma 복사 아이콘과 Simulator 복사 결과를 재확인했다. UI 테스트 2건 통과, production 변경 없음. 제보 빌드는 미확인이고 전체 Figma 화면은 크기·키보드·토글 색 차이로 Blocked. Notion 상태 변경 없음.
+
+## 2026-11-03 · Calendar 미필사 캐릭터·카드 겹침 QA · 5번
+
+- Notion 댓글의 Light/Dark 첨부가 미필사 상태임을 확인하고 Figma 미필사 `2985:21952`/`3039:24906`을 목표로 사용했다. 수정 전 캐릭터 발/카드 겹침 영역의 보라색 픽셀 0개를 실패 XCTest로 재현했다. 안내의 `zIndex`를 카드보다 높이고 hit test를 통과시켜 Figma의 16pt 겹침과 카드 배치를 유지했다.
+- Light/Dark 실행 전체 캡처에서 발이 카드 위에 보이고 최종 UI 테스트 1건(두 테마 반복) 통과, 카드 중앙 Home 이동 확인. [5번 QA](design-qa/2026-11-03-calendar-character-408e639f-qa.md) · [AS-IS/TO-BE HTML](design-qa/2026-11-03-calendar-character-408e639f-report.html). 카드 상단 5pt 탭은 작동하지 않아 별도 QA 필요(수정 전 동일 좌표 미측정). 전체 Figma 화면 수용은 기기·데이터 차이로 Blocked. Notion 상태 변경 없음.
+
+## 2026-11-03 · Home 한영 전환 터치 영역 QA · 4번
+
+- 현재 stage의 iPhone 17e Home fixture에서 스위치 왼쪽 6pt 탭이 필사 입력 화면으로 이동하는 제보를 실패 XCTest로 재현했다. 단순 `contentShape` 확장은 실패했고, Home에서만 버튼 실제 투명 탭 영역을 좌우 8pt·위 12pt·아래 4pt 확대해 보이는 60×28pt 스위치와 4pt 카드 간격을 유지했다.
+- Light/Dark 좌표 테스트 1건(두 테마 반복) 통과: 가장자리·아래 틈은 언어 전환, 카드 내부는 필사 이동. [4번 QA](design-qa/2026-11-03-home-locale-40ce639f-qa.md) · [AS-IS/TO-BE HTML](design-qa/2026-11-03-home-locale-40ce639f-report.html). Figma/실행 프레임·데이터 차이로 전체 화면 시각 수용은 Blocked. Notion 상태 변경 없음.
+
+## 2026-11-03 · My Page 메뉴 아이콘·Light 로고 QA · 3번
+
+- Notion 첨부와 Figma Light `2929:11031`을 비교해 테마 15×15 SVG의 20×20pt 확대와 Light 64×30px 1x 로고의 흐림을 현재 iPhone 17e 회원 fixture에서 확인했다. 테마 그림을 15×15pt로 표시하고 Figma 로고 SVG를 asset catalog에 보존했다.
+- 수정 후 Light/Dark 전체 화면 캡처를 확보했고 회원 화면 UI 테스트 2건 통과, 빌드·`git diff --check` 통과. [3번 QA](design-qa/2026-11-03-mypage-icons-40ce639f-qa.md) · [AS-IS/TO-BE HTML](design-qa/2026-11-03-mypage-icons-40ce639f-report.html). 구성요소는 부분 통과, Figma 360×720과 실행 390×844/데이터·광고 상태 차이로 전체 화면은 Blocked. Notion 상태 변경 없음.
+
+## 2026-11-03 · 타 기기 탈퇴 계정의 로그인 이동 QA · 2번
+
+- 모의 보호 API가 `404/1002/Withdrawal user`를 반환할 때 기존 iOS는 세션 소실 이벤트를 내지 않는 것을 실패 테스트로 확인했다. 인증된 `APIClient`에서만 정확한 오류와 실패 토큰 지문을 이벤트로 올려 `AppFeature`의 기존 로그인 이동을 사용한다.
+- `TokenRefreshTests`·`AppFeatureTests` 30건 통과. 일반 404·무인증 오류·새 로그인 세션 보호를 확인했다. [이슈별 QA](design-qa/2026-11-03-login-withdrawn-40ce639f-qa.md). 실제 서버·두 기기 동일 계정 탈퇴는 미검증이므로 원본 제보 완료 판정은 Blocked. Notion 상태 변경 없음.
+
+## 2026-11-03 · My Page 탈퇴 팝업 딤 QA · 1번
+
+- iPhone 17e Light/Dark 회원 화면의 수정 전 전체 캡처에서 하단 3탭 딤 누락을 재현했다. 탈퇴 팝업을 `AppView` 루트로 옮기고 Figma `#212121` 80% 딤과 Light 카드 그림자를 적용했다.
+- 새 하단 탭 딤 XCTest는 수정 전 두 테마에서 실패했고 수정 후 통과했다. 탈퇴 팝업 카드·문구 XCTest도 통과했다. 별도 테마 팝업 높이 XCTest는 237pt 기대값 대비 238.33pt로 단독 재실행에서도 실패했으며 이 이슈의 수정 범위 밖으로 기록한다.
+- [1번 QA 기록](design-qa/2026-11-03-mypage-resign-40ce639f-qa.md): 팝업·3탭 딤 부분 통과. 시스템 status bar 아이콘과 Figma 비회원·4탭/360×720 대 실행 회원·3탭/390×844 차이로 전체 화면 Figma 수용은 Blocked. Notion 상태 변경 없음.
+
 ## 2026-11-02 · 온보딩 Notion QA
 
 - 사용자 승인 계획 v1에 따라 첫 로그인 후 가이드 정책을 신규 설치 직후 가이드 → 로그인 → Home으로 교체했다. 화면별 새 제목·설명과 이전 페이지 뒤로가기를 TCA 상태·액션으로 연결했다.

@@ -108,6 +108,34 @@ final class MyPageUITests: XCTestCase {
         assertFrame(app.otherElements[Identifier.resignDialog], width: 320, height: 189)
     }
 
+    func test_memberAccountDeletionDimsBottomNavigationInBothAppearances() {
+        for isDark in [false, true] {
+            launchMyPage(isMember: true, isDark: isDark)
+            let appearance = isDark ? "Dark" : "Light"
+            let selectedTab = app.buttons.matching(
+                NSPredicate(format: "identifier == %@ AND label == %@", "bottomNavigation", "My page")
+            ).firstMatch
+            XCTAssertTrue(selectedTab.waitForExistence(timeout: 2))
+            let selectedColor = isDark
+                ? UIColor.white
+                : UIColor(red: 92 / 255, green: 101 / 255, blue: 255 / 255, alpha: 1)
+            let before = app.screenshot()
+            XCTAssertGreaterThan(matchingPixelCount(in: selectedTab.frame, image: before.image, expected: selectedColor), 20)
+
+            app.buttons[Identifier.resign].tap()
+            XCTAssertTrue(app.otherElements[Identifier.resignDialog].waitForExistence(timeout: 2))
+            let after = app.screenshot()
+            let attachment = XCTAttachment(screenshot: after)
+            attachment.name = "Resign dialog \(appearance) full screen"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+
+            XCTAssertLessThan(matchingPixelCount(in: selectedTab.frame, image: after.image, expected: selectedColor), 5)
+            app.buttons[Identifier.resignCancel].tap()
+            XCTAssertFalse(app.otherElements[Identifier.resignDialog].exists)
+        }
+    }
+
     func test_themeDialogShowsSelectsAndConfirms() {
         launchMyPage(isMember: true, isDark: false)
 

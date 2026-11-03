@@ -32,19 +32,22 @@ struct APIClient: APIClientProtocol {
     private let encoder: JSONEncoder
     private let decoder: JSONDecoder
     private let onTiming: @Sendable (APIRequestTiming) -> Void
+    private let onSessionExpired: (@Sendable (SessionExpirationEvent) -> Void)?
 
     init(
         environment: APIEnvironment = .production,
         session: Session = .default,
         encoder: JSONEncoder = JSONEncoder(),
         decoder: JSONDecoder = JSONDecoder(),
-        onTiming: @escaping @Sendable (APIRequestTiming) -> Void = { HTTPLogger.logTiming($0) }
+        onTiming: @escaping @Sendable (APIRequestTiming) -> Void = { HTTPLogger.logTiming($0) },
+        onSessionExpired: (@Sendable (SessionExpirationEvent) -> Void)? = nil
     ) {
         self.environment = environment
         self.session = session
         self.encoder = encoder
         self.decoder = decoder
         self.onTiming = onTiming
+        self.onSessionExpired = onSessionExpired
     }
 
     func send<Response: Decodable, Body: Encodable>(
@@ -199,6 +202,22 @@ struct APIClient: APIClientProtocol {
 
     private func apiError(from response: AFDataResponse<Data>, fallback: AFError) -> Error {
         if let data = response.data, let error = try? decoder.decode(ErrorResponse.self, from: data) {
+            if response.response?.statusCode == 404,
+               error.httpStatus == 404,
+               error.errorCode == 1002,
+               error.message == "Withdrawal user",
+               let authorization = response.request?.value(forHTTPHeaderField: "Authorization"),
+               authorization.hasPrefix("Bearer "),
+               let onSessionExpired {
+                let token = String(authorization.dropFirst("Bearer ".count))
+                if !token.isEmpty {
+                    onSessionExpired(SessionExpirationEvent(
+                        statusCode: 404,
+                        reason: .withdrawnAccount,
+                        failedAccessTokenFingerprint: SessionExpirationEvent.fingerprint(of: token)
+                    ))
+                }
+            }
             return error
         }
         if let statusCode = response.response?.statusCode {

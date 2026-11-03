@@ -28,6 +28,8 @@ struct CalendarSelectedDaySection: View {
         VStack(spacing: presentation == .incomplete ? -16 : 10) {
             if presentation == .incomplete {
                 CalendarNoWritingMessage()
+                    .zIndex(1)
+                    .allowsHitTesting(false)
             }
 
             CalendarSelectedQuoteSection(
@@ -65,6 +67,7 @@ private struct CalendarNoWritingMessage: View {
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 100, height: 100)
+                .accessibilityIdentifier("calendar.emptyCharacter")
 
             Text("필사하지 않은 날이에요.\n아래 필사를 선택하여 기록해주세요!")
                 .font(FillsaTypography.subtitle2)

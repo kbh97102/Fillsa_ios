@@ -1,0 +1,95 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "0BCFE6C2-63C1-4DAD-BF33-B90950E778D5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-copy-button-tapped-full-frame_0_EF66923B-BCB9-4B09-BFAB-435B189D3D96.png",
+        "timestamp" : 1793707216.649
+      }
+    ],
+    "testIdentifier" : "TypingLayoutUITests/testCopyButtonCanBeTappedOnTypingScreen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingLayoutUITests/testCopyButtonCanBeTappedOnTypingScreen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "BE2FA27D-491F-48AC-8E46-0E7FCBD68A58.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-layout-dark-long-scrolled_0_78752568-AB0F-4912-ADD7-451CEAD1BA98.png",
+        "timestamp" : 1793707254.587
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "DD7D361E-7999-4136-B7E6-693E493B71CE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-layout-dark-long_0_6756BC6B-CFA5-43D0-937C-30274E65DE2F.png",
+        "timestamp" : 1793707253.838
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "D3B51DC5-9C76-4431-9D87-EC773036E5C1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-layout-dark-english_0_98FB8515-2BDD-4DC5-8F05-EC742354B2E0.png",
+        "timestamp" : 1793707245.897
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "AFBE75F8-442F-44B2-B2A6-3E0718660E03.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-layout-dark-normal_0_BCEEEE4C-361D-4D3F-869F-9A9A72589F80.png",
+        "timestamp" : 1793707244.308
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "05AC4E76-442F-42A7-ADB4-027F7D5AF541.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-layout-light-long-scrolled_0_2751F057-7561-4BD6-87CC-5EBDDEB3D477.png",
+        "timestamp" : 1793707234.839
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "C134684C-61CC-4D70-9176-196E6386820A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-layout-light-long_0_8CAB25C3-01E8-41BA-A061-091E6312254F.png",
+        "timestamp" : 1793707234.088
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "6FD3DBE0-9ECC-4E2D-9885-67E68BDD2DA1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-layout-light-english_0_49984E42-C8B4-46EF-81CE-0E9E9D701FF4.png",
+        "timestamp" : 1793707226.132
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "0AFDA07A-0B88-4B5D-B169-9EB9E5FB7E91.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-layout-light-normal_0_641AD8CC-80EE-4776-A554-CFDAE84BEE40.png",
+        "timestamp" : 1793707224.514
+      }
+    ],
+    "testIdentifier" : "TypingLayoutUITests/testPromptAndSaveRemainAccessibleWithKeyboard()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingLayoutUITests/testPromptAndSaveRemainAccessibleWithKeyboard"
+  }
+]

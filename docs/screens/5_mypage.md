@@ -1,5 +1,39 @@
 # [마이 페이지] `5.mypage`
 
+## 2026-11-03 메뉴 아이콘·Light 로고 QA · 3번 진행 중
+
+- Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X
+- 대상 프레임: 회원 My Page Light [`2929:11031`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-11031), 360×720. [전체 프레임 기준 이미지](../design-qa/assets/2026-11-03-mypage-icons-40ce639f/figma-2929-11031.png)는 루트 배경·status bar·하단 3탭·광고 영역을 포함한다.
+- 하위 노드: 로고 틀 `2929:11034` 64×30, 벡터 그림 `2929:11035` 60×26.666; 메뉴 `2929:11070`, 테마 행 `2929:11085`, 아이콘 틀 `2929:11087` 20×20과 내부 그림 `2929:11088` 15×15.
+- 표시 데이터·구조: 회원 카드, 공지사항·알림·테마, 로그아웃·버전·회원탈퇴, 3탭. 로고와 아이콘만 3번 수정 대상이며 회원 데이터·메뉴 동작은 유지한다.
+- 대상 상태·엣지: Light 로고 선명도·테마 아이콘 크기, Dark 로고 회귀, 390×844 Simulator와 Figma 360×720 기기 크기 차이. 제보 AS-IS/TO-BE는 실행 증거와 구분한다.
+- 수정 전 실행 화면: [Light 전체 캡처](../design-qa/assets/2026-11-03-mypage-icons-40ce639f/runtime-asis-light-full.png), iPhone 17e 계열 390×844pt / iOS 26.4 fixture. 로고 흐림과 테마 그림 확대를 확인했다.
+- 계획: [Markdown](2026-11-03-mypage-icons-40ce639f-plan.md) · [HTML](2026-11-03-mypage-icons-40ce639f-plan.html). QA 기록: [3번 독립 QA](../design-qa/2026-11-03-mypage-icons-40ce639f-qa.md).
+
+| 컴포넌트 | Figma 노드 | 책임·상태 | 조립 위치 | 검증 상태 |
+|---|---|---|---|---|
+| Light 로고 | `2929:11034`/`2929:11035` | 64×30 틀과 벡터 그림 | My Page 헤더 | 수정 후 부분 통과 |
+| 메뉴 테마 아이콘 | `2929:11087`/`2929:11088` | 20×20 틀·15×15 그림 | 테마 메뉴 행 | 수정 후 부분 통과 |
+| 메뉴 조립 | `2929:11070` | 공지·알림·테마 정렬 | My Page 본문 | 수정 후 부분 통과 |
+| 전체 화면 | `2929:11031` | 상단부터 3탭·시스템 영역 | AppView | Blocked: 프레임·데이터 상태 차이 |
+
+## 2026-11-03 탈퇴 팝업 딤 QA · 1번 진행 중
+
+- Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X
+- 대상 프레임/노드: Light [2936:20033](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20033), Dark [2936:20153](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20153); 각 360×720, 탈퇴 팝업 표시 상태.
+- 기준 이미지: [Light 전체 프레임](../design-qa/assets/2026-11-03-mypage-resign-40ce639f/figma-light-2936-20033.png), [Dark 전체 프레임](../design-qa/assets/2026-11-03-mypage-resign-40ce639f/figma-dark-2936-20153.png). 루트 배경·status bar·하단 영역 포함.
+- 표시 데이터·구조: 두 Figma 프레임은 비회원 카드·4탭이다. 2026-11-03 사용자가 현재 회원 전용·3탭 유지와 팝업·딤만 적용을 확인했다. 탈퇴 팝업의 문구·탈퇴하기·취소와 본문/하단/시스템 영역 딤을 대상으로 한다. 비회원 카드·4탭은 이 이슈 범위가 아니다.
+- 상태/엣지: Light/Dark, 팝업 전/후, 취소 후 탭 재활성화, 전역 로딩과의 겹침. 화면 전체 Figma 수용은 프레임 상태·크기 차이를 기록해야 한다.
+- 검증 상태: iPhone 17e 수정 전 Light/Dark 전체 화면에서 하단 3탭 딤 누락 재현. 루트 팝업 이동과 Figma 딤 색 적용 후 탈퇴 팝업 XCTest 통과. 팝업·3탭 딤은 부분 통과, status bar 아이콘과 Figma 전체 프레임의 상태·크기 차이로 조립 화면 수용은 Blocked. [2차 QA 기록](../design-qa/2026-11-03-mypage-resign-40ce639f-qa.md).
+- QA 기록: [1번 독립 QA](../design-qa/2026-11-03-mypage-resign-40ce639f-qa.md). 계획 [Markdown](2026-11-03-mypage-resign-40ce639f-plan.md) · [HTML](2026-11-03-mypage-resign-40ce639f-plan.html).
+
+### 컴포넌트 분해
+| 컴포넌트 | Figma 범위 | 책임·상태 | 조립 위치 | 검증 상태 |
+|---|---|---|---|---|
+| 탈퇴 팝업 딤 | Light `2936:20117`, Dark `2936:20249` | 팝업 중 전체 화면 회색 처리 | `AppView` 루트 | 본문·3탭 부분 통과, status bar 아이콘 차이 |
+| 탈퇴 팝업 카드 | Light `2936:20119`, Dark `2936:20251` | 문구·버튼·Light/Dark 카드 | 루트 팝업 내부 | 2차 부분 통과: Light 그림자 포함 |
+| 회원 My Page 조립 | Light `2936:20033`, Dark `2936:20153`의 승인된 팝업·딤 범위 | 회원 화면의 3탭까지 딤 | `AppView` | Blocked: Figma 상태·크기, 시스템 아이콘 차이 |
+
 ## 2026-10-09 iOS 테마 팝업 QA 대상
 
 - Figma 파일: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X

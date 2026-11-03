@@ -1,0 +1,44 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "75E65004-D639-4F59-85F7-1A69F967D8A7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-incomplete-light-full-frame_0_3E5086E7-82ED-4A60-9811-AA82C446A505.png",
+        "timestamp" : 1793708009.285
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "E94A29BE-E771-4E31-94F4-EC091EA1AFCA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-encouragement-light-full-frame_0_50EA4EFD-15ED-4140-ACC6-B9D33321D13E.png",
+        "timestamp" : 1793708000.051
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "4A20B223-7CE6-413F-99C5-F6F301016406.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-streak-light-full-frame_0_580FAA96-7299-4A81-B2F6-7E1B25330FC2.png",
+        "timestamp" : 1793707990.738
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "7A7E75B2-27AB-4F47-A432-B651C2063EAF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-completed-light-full-frame_0_3F50E356-0751-466E-A504-9BFE7FC0A06A.png",
+        "timestamp" : 1793707981.459
+      }
+    ],
+    "testIdentifier" : "TypingResultUITests/testLightResultsAndConfirmation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingResultUITests/testLightResultsAndConfirmation"
+  }
+]

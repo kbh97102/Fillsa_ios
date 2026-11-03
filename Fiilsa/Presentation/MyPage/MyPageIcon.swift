@@ -22,6 +22,12 @@ struct MyPageIcon: View {
         Image(assetName)
             .resizable()
             .scaledToFit()
+            .frame(width: isTheme ? 15 : nil, height: isTheme ? 15 : nil)
+    }
+
+    private var isTheme: Bool {
+        if case .theme = kind { return true }
+        return false
     }
 
     private var assetName: String {

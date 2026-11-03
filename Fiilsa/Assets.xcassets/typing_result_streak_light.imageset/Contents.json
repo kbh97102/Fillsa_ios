@@ -1,12 +1,15 @@
 {
-  "images": [
+  "images" : [
     {
-      "filename": "typing_result_streak_light.png",
-      "idiom": "universal"
+      "filename" : "typing_result_streak_light.svg",
+      "idiom" : "universal"
     }
   ],
-  "info": {
-    "author": "xcode",
-    "version": 1
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
   }
 }

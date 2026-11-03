@@ -30,7 +30,8 @@ enum APIClientFactory {
 
         return APIClient(
             environment: environment,
-            session: Session(configuration: sessionConfiguration, interceptor: interceptor)
+            session: Session(configuration: sessionConfiguration, interceptor: interceptor),
+            onSessionExpired: SessionExpirationEventCenter.emit
         )
     }
 
