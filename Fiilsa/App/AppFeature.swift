@@ -11,6 +11,7 @@ struct AppFeature {
         var screen: AppScreen = .splash
         var splash = SplashFeature.State()
         var login = LoginFeature.State()
+        var onboardingGuide = OnboardingGuideFeature.State()
         var home = HomeFeature.State()
         var quoteList = QuoteListFeature.State()
         var calendar = CalendarFeature.State()
@@ -31,6 +32,7 @@ struct AppFeature {
             memberAccess = .loginRequired
             screen = .login
             login = LoginFeature.State()
+            onboardingGuide = OnboardingGuideFeature.State()
             home = HomeFeature.State()
             quoteList = QuoteListFeature.State()
             calendar = CalendarFeature.State()
@@ -51,6 +53,7 @@ struct AppFeature {
         case themeLoaded(DarkModeType)
         case splash(SplashFeature.Action)
         case login(LoginFeature.Action)
+        case onboardingGuide(OnboardingGuideFeature.Action)
         case home(HomeFeature.Action)
         case quoteList(QuoteListFeature.Action)
         case calendar(CalendarFeature.Action)
@@ -73,7 +76,6 @@ struct AppFeature {
         case noticeDetailSelected(NoticeResponse)
         case alertSelected
         case backToMain
-        case onboardingStatusLoaded(Bool)
         case onboardingCompletionSaved
         case onboardingGuideFinished
         case selectedTabChanged(AppTab)
@@ -99,6 +101,10 @@ struct AppFeature {
 
         Scope(state: \.login, action: \.login) {
             LoginFeature()
+        }
+
+        Scope(state: \.onboardingGuide, action: \.onboardingGuide) {
+            OnboardingGuideFeature()
         }
 
         Scope(state: \.notice, action: \.notice) {
@@ -211,11 +217,17 @@ struct AppFeature {
             case let .splash(.delegate(.move(destination))):
                 guard state.screen == .splash, state.memberAccess == .unknown else { return .none }
                 switch destination {
+                case let .onboardingGuide(isLoggedIn):
+                    state.memberAccess = isLoggedIn ? .member : .loginRequired
+                    state.onboardingGuide = OnboardingGuideFeature.State()
+                    state.screen = .onboardingGuide
                 case .login:
                     state.routeToLoginAndClearMemberState()
                 case .home:
                     state.memberAccess = .member
-                    return checkOnboarding()
+                    state.screen = .main
+                    state.selectedTab = .home
+                    return .send(.generalPopup(.loadIfNeeded))
                 }
                 return .none
 
@@ -226,16 +238,17 @@ struct AppFeature {
                 state.memberAccess = .member
                 state.myPage = MyPageFeature.State(selectedTheme: state.selectedTheme)
                 state.home = HomeFeature.State()
-                return checkOnboarding()
-
-            case let .onboardingStatusLoaded(completed):
-                guard state.memberAccess == .member,
-                      state.screen == .login || state.screen == .splash else { return .none }
-                state.screen = completed ? .main : .onboardingGuide
+                state.screen = .main
                 state.selectedTab = .home
-                return completed ? .send(.generalPopup(.loadIfNeeded)) : .none
+                return .send(.generalPopup(.loadIfNeeded))
 
             case .login:
+                return .none
+
+            case .onboardingGuide(.delegate(.finish)):
+                return .send(.onboardingGuideFinished)
+
+            case .onboardingGuide:
                 return .none
 
             case .notice(.delegate(.back)):
@@ -416,14 +429,11 @@ struct AppFeature {
                 return .none
 
             case .onboardingGuideFinished:
-                guard state.memberAccess == .member else {
-                    state.routeToLoginAndClearMemberState()
-                    return .none
-                }
                 guard state.screen == .onboardingGuide else { return .none }
                 return .run { send in
                     do {
                         try await sessionClient.completeOnboarding()
+                        try? await sessionClient.setFirstOpen(false)
                         await send(.onboardingCompletionSaved)
                     } catch {
                         // Keep the guide available for retry when persistence fails.
@@ -431,10 +441,14 @@ struct AppFeature {
                 }
 
             case .onboardingCompletionSaved:
-                guard state.memberAccess == .member, state.screen == .onboardingGuide else { return .none }
-                state.screen = .main
-                state.selectedTab = .home
-                return .send(.generalPopup(.loadIfNeeded))
+                guard state.screen == .onboardingGuide else { return .none }
+                if state.memberAccess == .member {
+                    state.screen = .main
+                    state.selectedTab = .home
+                    return .send(.generalPopup(.loadIfNeeded))
+                }
+                state.routeToLoginAndClearMemberState()
+                return .none
 
             case let .selectedTabChanged(tab):
                 state.selectedTab = tab
@@ -471,13 +485,6 @@ struct AppFeature {
                 state.routeToLoginAndClearMemberState()
                 return .none
             }
-        }
-    }
-
-    private func checkOnboarding() -> Effect<Action> {
-        .run { send in
-            let completed = (try? await sessionClient.isOnboardingCompleted()) ?? false
-            await send(.onboardingStatusLoaded(completed))
         }
     }
 
