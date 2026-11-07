@@ -1,5 +1,9 @@
 # [마이 페이지] `5.mypage`
 
+## 2026-11-06 Apple 로그인 프로필 QA · 조사만
+
+- 사용자 요청에 따라 [Notion 40ee639f 조사 계획 v2](2026-11-06-mypage-profile-40ee639f-plan.md) · [HTML](2026-11-06-mypage-profile-40ee639f-plan.html) · [조사 보고](../design-qa/2026-11-06-mypage-profile-40ee639f-research.md) · [보고 HTML](../design-qa/2026-11-06-mypage-profile-40ee639f-research.html)만 작성했다. 실제 Apple 계정·서버 재현과 앱 UI 변경은 수행하지 않았다.
+
 ## 2026-11-03 메뉴 아이콘·Light 로고 QA · 3번 진행 중
 
 - Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X

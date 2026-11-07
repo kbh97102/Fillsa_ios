@@ -1,5 +1,35 @@
 # Development Progress
 
+## 2026-11-07 · Home 연속필사 날짜 데이터·Dark 선택 원 v2
+
+- [Notion 당일 연속필사 기획](https://www.notion.so/293e639fc7a480089621fa884d2d00c0)에 맞춰 Home 불꽃 날짜를 주간 일반 완료에서 월간 `todayCompleted`로 바꿨다. 보이는 7일의 월 경계 두 달 조회와 월별 캐시를 추가했고, Figma Dark `3039:26518`의 선택 날짜 원을 흰색·보라 테두리·짙은 숫자로 고쳤다. 당일/일반 완료 불일치와 월 경계 등 Home 단위 테스트 최종 실행 통과, 선택 미완료/완료 × Light/Dark UI 테스트 1/1 통과 및 전체 캡처 4개 확보. 반복 실행에서 주간 API 테스트가 이전 요청을 읽던 문제는 스트림 초기화로 해결했다. 2026-11-07 실제 iPhone에서 오늘 필사를 저장해 완료 팝업·Home 불꽃을 확인했고, 월간 API 200에서 `todayCompleted`가 false→true로 바뀐 것을 확인했다. [독립 QA](design-qa/2026-11-06-home-streak-40de639f-qa.md) · [AS-IS/TO-BE HTML](design-qa/2026-11-07-home-streak-40de639f-report.html). 전체 화면은 Figma와 기기 크기·광고 영역 차이로 Blocked, 원 제보 당시 서버 값은 미확정.
+
+## 2026-11-07 · Notion 실제 기획·Figma 재점검
+
+- [재점검 기록](design-qa/2026-11-07-notion-figma-recheck.md): 선택 11건의 QA 원문/댓글과 연속필사 기획·월간 API를 다시 확인했다. 새 Figma 화면 14개·컴포넌트 5개 중 기존 기준이 있는 16개는 파일 바이트가 모두 일치했다. 회원 전용 3탭·광고 미노출은 승인된 출시 범위이므로 Figma 전체 프레임과의 차이를 이 이슈 수정으로 되돌리지 않는다. 2번 알림은 제외하고 Notion 상태는 변경하지 않았다.
+
+## 2026-11-07 · iOS Notion QA 4번 Home 날짜 불꽃
+
+- 사용자가 모든 계획을 본 뒤 “진행”이라고 답한 범위에서 [4번 계획](screens/2026-11-06-home-streak-40de639f-plan.md)의 선택+완료 날짜를 흰 선택 원+기존 불꽃으로 표시했다. Light/Dark 전체 캡처의 16일 불꽃 누락을 재현하고 `HomeWeekStrip`의 불꽃 조건 한 줄을 완료 데이터 기준으로 바꿨다. UI 테스트 RED 0/1 → GREEN 1/1, Home 단위+UI 회귀 55/56 통과(기존 툴팁 화살표 위치 실패 1건). [독립 QA](design-qa/2026-11-06-home-streak-40de639f-qa.md)·[AS-IS/TO-BE HTML](design-qa/2026-11-07-home-streak-40de639f-report.html). Figma에 없는 조합과 전체 크기·광고 영역 차이로 최종 화면 수용 Blocked. 원 제보의 서버 완료 데이터 미확정. Notion 변경 없음.
+
+## 2026-11-07 · iOS Notion QA 2번 제외
+
+- 사용자가 “2번의 이슈는 들어오면 안 돼”라고 정정했다. [보존된 계획](screens/2026-11-06-alert-nine-am-40ee639f-plan.md)과 [QA 기록](design-qa/2026-11-06-alert-nine-am-40ee639f-qa.md)에 범위 제외를 남겼고, 이번 실행의 알림 코드·테스트 변경과 보고서 연결은 제거했다. Notion 변경 없음.
+
+## 2026-11-07 · iOS Notion QA 1번 앱 표시 이름
+
+- 사용자 “진행”으로 [1번 계획 v1](screens/2026-11-06-app-name-410e639f-plan.md)을 승인받아 `CFBundleDisplayName`만 `Fillsa`로 바꿨다. Debug·Release 빌드, 생성 번들 이름/ID, iOS 26.4 App Library 전후 전체 캡처와 Springboard 홈 아이콘 아래 `Fillsa` 전체 캡처로 시스템 표시 이름을 확인했다. [독립 QA](design-qa/2026-11-06-app-name-410e639f-qa.md)·[AS-IS/TO-BE HTML](design-qa/2026-11-07-app-name-410e639f-report.html). 이후 사용자가 기존 데이터 폐기를 허용해 데이터 연속성을 완료 조건에서 제외했다(실제 삭제 없음). Figma 전체 화면 수용은 기준 프레임 부재로 Blocked이며 Notion 상태는 변경하지 않았다.
+
+## 2026-11-06 · 열린 iOS Notion QA 12건 상태
+
+- [이슈별 색인 HTML](design-qa/2026-11-06-open-ios-qa-index.html)·[Markdown](design-qa/2026-11-06-open-ios-qa-index.md)에 현재 단계·기존 보고서를 연결했다. 앱 이름과 Home 불꽃은 계획 검토 대기, 오전 9시 알림은 사용자 요청으로 보류, Apple 프로필은 조사만 완료했다.
+- 11월 4일 Home 한/A 터치 영역과 로그인 안내 정렬 재제보를 반영했다. 현재 HEAD `c11ac42`에서 iPhone 17e·SE 각각 Home 경계 테스트 1건과 로그인 Light/Dark 2건이 통과했다. [Home 후속 QA](design-qa/2026-11-03-home-locale-40ce639f-qa.md)·[로그인 후속 QA](design-qa/2026-11-03-login-google-3ffe639f-qa.md)에 댓글·실행 캡처·한계를 추가했다. 제보 당시 배포 빌드와 기기는 불명이며 앱 코드·Notion은 변경하지 않았다.
+
+## 2026-11-06 · My Page Apple 프로필 QA · 조사만
+
+- 사용자 요청에 따라 [Notion 40ee639f 이슈 조사](design-qa/2026-11-06-mypage-profile-40ee639f-research.md)·[HTML](design-qa/2026-11-06-mypage-profile-40ee639f-research.html)만 수행했다. Apple 최초 승인 시 이름 제공과 iOS 요청→서버 응답→로컬 저장→My Page 표시 경로를 확인했다. 제보 계정의 서버 응답·Google/Apple 회원 연결 정책은 확인되지 않아 원인은 미확정이다. 앱 코드·Notion 상태 변경 없음.
+- 2026-11-07 사용자의 2번 제외·나머지 수정 요청 후 다시 조회해도 원문·댓글은 같았다. 서버의 빈 nickname 덮어쓰기 수정은 Notion에 기록돼 있으나 배포·실계정 요청/응답 증거가 없어 iOS 코드 원인과 수정 위치를 특정할 수 없다. 무근거 데이터 변경을 하지 않고 실제 값 확보를 Blocked 조건으로 남겼다.
+
 ## 2026-11-03 · In progress 9건 순차 재검증
 
 - [통합 보고 Markdown](design-qa/2026-11-03-open-ios-qa-nine-reverification.md)·[HTML](design-qa/2026-11-03-open-ios-qa-nine-reverification.html)에 Notion 원문, 기존 수정, 각 이슈의 새 XCTest·Simulator 증거, 부작용과 남은 검증 게이트를 분리했다. 모두 `In progress`를 유지했고 이번 재검증에서 Notion은 변경하지 않았다.

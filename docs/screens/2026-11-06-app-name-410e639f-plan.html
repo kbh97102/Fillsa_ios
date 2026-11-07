@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1번 · iOS 앱 표시 이름 · 계획 v1</title>
+  <style>
+    :root { color-scheme:light; --bg:#f5f7f8; --paper:#fff; --ink:#17242b; --muted:#51616b; --line:#dbe2e5; --accent:#2c645b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:40px 20px 72px; }
+    header,.panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:18px; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em; }
+    h1 { font-size:clamp(27px,4vw,42px); line-height:1.25; margin:10px 0; }
+    h2 { font-size:23px; line-height:1.3; margin:32px 0 12px; }
+    h3 { font-size:19px; }
+    p,li { overflow-wrap:anywhere; }
+    a { color:#1760a5; }
+    code { background:#eef2f4; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    .meta,figcaption { color:var(--muted); font-size:14px; }
+    .status { display:inline-block; background:#fff3d6; color:#634607; border:1px solid #f0d182; padding:5px 10px; border-radius:8px; font-weight:700; }
+    .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .proof figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fafcfc; }
+    .proof img { display:block; width:auto; max-width:100%; max-height:420px; margin:auto; object-fit:contain; }
+    .proof figcaption { margin-top:10px; }
+    .body h2 { border-top:1px solid var(--line); padding-top:25px; margin-top:38px; }
+    .body ul,.body ol { padding-left:25px; }
+    .body li { margin:8px 0; }
+    @media(max-width:760px) { main { padding:16px 10px 48px; } header,.panel { padding:18px; } .proof { grid-template-columns:1fr; } .proof img { max-height:360px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header,.panel { border:0; border-radius:0; } .proof img { max-height:220px; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">NOTION QA 01 · iOS · 410e639f</div>
+    <h1>1번 · iOS 앱 표시 이름 · 계획 v1</h1>
+    <p>iOS 앱 아이콘 아래 이름을 Fiilsa에서 Fillsa로 바꾸는 Info.plist 한 값 수정 계획입니다. Figma 공통 로고가 이름 철자를 보여주지만 Springboard 전체 프레임은 없습니다.</p>
+    <p><span class="status">v1 · 2026-11-07 승인 · 표시 이름 기능 통과, 전체 이슈 미완료</span></p>
+    <p class="meta"><a href="https://app.notion.com/p/Fiilsa-Fillsa-410e639fc7a48069be54f0fd36673026">Notion 원본</a> · <a href="2026-11-06-app-name-410e639f-plan.md">Markdown 계획</a></p>
+  </header>
+  <section class="panel">
+    <h2>검토할 기준과 현재 증거</h2>
+    <div class="proof"><figure><img src="../design-qa/assets/2026-11-06-app-name-410e639f/notion-attachment.png" alt="Notion 제보 당시 Fiilsa 이름"><figcaption>Notion 제보 당시 · 앱 아이콘 아래 Fiilsa · 262×294px 크롭</figcaption></figure><figure><img src="../design-qa/assets/2026-11-06-app-name-410e639f/figma-logo-2929-3725.png" alt="Figma Fillsa 로고"><figcaption>Figma 공통 로고 2929:3725 · Fillsa 철자 · 180×150px</figcaption></figure></div>
+  </section>
+  <nav class="panel" aria-label="계획 목차">
+    <h2>계획 목차</h2>
+    <ul><li><a href="#선택승인-기록">범위</a></li><li><a href="#문제as-isfigma-기준">근거</a></li><li><a href="#원인과-해결-설계--to-be">설계</a></li><li><a href="#검증완료-조건">검증</a></li></ul>
+  </nav>
+  <article class="panel body"><h1 id="1번--ios-앱-표시-이름-fiilsa--fillsa--계획-v1">1번 · iOS 앱 표시 이름 Fiilsa → Fillsa · 계획 v1</h1>
+
+<h2 id="선택승인-기록">선택·승인 기록</h2>
+
+<ul>
+  <li>Notion: <a href="https://app.notion.com/p/Fiilsa-Fillsa-410e639fc7a48069be54f0fd36673026">앱 이름 Fiilsa → Fillsa 변경</a>, page ID <code>410e639f-c7a4-8069-be54-f0fd36673026</code>; 2026-11-06 09:09 UTC 최종 수정. <code>Not started</code> / <code>높음</code> / iOS·Android / 화면·분류 미기재.</li>
+  <li>사용자 선택: 이전 “ios wjsqn”에 이어 2026-11-07 “ios 전부”로 열린 iOS 12건을 선택했다. <strong>이 선택은 계획 승인이 아니다.</strong> Figma 출처 답변: 공통 리뉴얼 페이지 <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-3720">2929:3720</a>, “ios만 따로 있지는않아 플랫폼 공통이야”. 이 계획은 <strong>1번 iOS 표시 이름만</strong> 다룬다.</li>
+  <li>계획 v1, 단계 <strong>표시 이름 기능 검증·보고 완료, Figma 전체 화면 수용 미완료</strong>. 2026-11-07 사용자가 12건의 기존 계획을 모두 열람한 뒤 “진행”이라고 답했다. 이를 이 계획 v1의 iOS 표시 이름 한 값 변경 및 명시된 검증 한계에 대한 승인으로 기록한다. 다른 이슈의 개별 완료 판정은 승계하지 않는다. 실제 결과는 <a href="../design-qa/2026-11-06-app-name-410e639f-qa.md">QA 기록</a>과 <a href="../design-qa/2026-11-07-app-name-410e639f-report.html">AS-IS/TO-BE HTML</a>에 있다. App Library와 홈 아이콘 아래 <code>Fillsa</code>를 확인했다. Figma 전체 화면 수용은 남았다. <a href="0_app_identity.md">화면 계획</a> · <a href="2026-11-06-app-name-410e639f-plan.html">HTML 계획</a>.</li>
+  <li>2026-11-07 사용자 추가 결정: “기존 데이터는 날려도되”. 기존 로그인·저장 데이터 연속성은 이 이슈의 완료 조건에서 제외한다. 실제 데이터 삭제는 실행하지 않았고 bundle ID도 유지했다.</li>
+</ul>
+
+<h2 id="문제as-isfigma-기준">문제·AS-IS·Figma 기준</h2>
+
+<ul>
+  <li>Notion 본문에는 빈 문단과 <a href="../design-qa/assets/2026-11-06-app-name-410e639f/notion-attachment.png">제보 당시 홈 화면 크롭 이미지</a>(262×294px)가 있다. 이미지의 앱 아이콘 아래 라벨은 <code>Fiilsa</code>다. 댓글 0건. 이 첨부를 현재 빌드 AS-IS 런타임 캡처로 대체하지 않는다.</li>
+  <li>Figma <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-3725">공통 로고 <code>2929:3725</code></a>의 <a href="../design-qa/assets/2026-11-06-app-name-410e639f/figma-logo-2929-3725.png">원본 캡처</a>(180×150)는 <code>Fillsa</code> 철자를 보여준다. 제공된 Figma 페이지에는 iOS 홈 화면 전체 프레임이 없으므로 앱 아이콘 아래 시스템 라벨의 크기·줄바꿈·위치를 Figma와 대조할 수 없다. 제품 이름 변경의 목표 철자만 Figma와 Notion에서 확인했다.</li>
+  <li>수정 전 리비전 <code>c11ac42568cc82d24a60bfbd6be2428ba1263870</code>. 2026-11-07 02:55 UTC 재확인 시 앱 설정 파일은 미수정이며, 작업 트리에는 다른 QA 문서의 미커밋 변경이 있다. 이를 보존한다. <code>Fiilsa/Info.plist</code>의 <code>CFBundleDisplayName</code>은 <code>$(PRODUCT_NAME)</code>, Xcode 프로젝트의 Debug/Release <code>PRODUCT_NAME</code>은 <code>$(TARGET_NAME)</code>, 타깃 이름은 <code>Fiilsa</code>다. 이전 조사에서 설치된 QA 시뮬레이터 앱의 <code>Info.plist</code>는 <code>CFBundleDisplayName=Fiilsa</code>였다. 현재 설정도 제보 철자를 내보내지만, 이번 턴의 새 설치본 화면 재현은 아직 아니다.</li>
+  <li>앱 아이콘 자체의 그림은 제보된 변경 대상이 아니다. 2026-11-07 현재 부팅된 시뮬레이터가 없어 Springboard 전체 AS-IS 캡처는 수집하지 못했다. 승인 후 설치 전 캡처를 우선 확보하고, 불가능하면 그 한계를 QA에 남긴다.</li>
+</ul>
+
+<h2 id="원인과-해결-설계--to-be">원인과 해결 설계 / TO-BE</h2>
+
+<ol>
+  <li>원인: iOS 홈 화면 이름은 앱 번들의 <code>CFBundleDisplayName</code>에서 오는데, 이 값이 타깃 이름 <code>Fiilsa</code>를 따라간다. 이는 SwiftUI View나 TCA state가 아닌 앱 번들 메타데이터다. Android의 앱 표시 이름 리소스에 가까운 역할이다.</li>
+  <li><strong>권장안:</strong> <code>Fiilsa/Info.plist</code>의 <code>CFBundleDisplayName</code>만 리터럴 <code>Fillsa</code>로 지정한다. Debug·Release 모두 같은 철자를 내보낸다. 번들 ID <code>kbhdev.Fiilsa</code>, 실행 파일·타깃·테스트 타깃·URL scheme·Apple 연결 식별자는 유지한다. 이를 함께 이름 바꾸는 대안은 로그인·설치 업데이트·앱 데이터 연속성에 영향을 줄 수 있어 이 제보의 표시 이름 수정 범위를 넘는다.</li>
+  <li>전후 흐름: Xcode가 Info.plist를 앱 번들에 포함 → iOS 시스템이 설치 앱의 표시 이름을 읽음 → 홈 화면 아이콘 아래 라벨이 <code>Fillsa</code>로 표시됨. domain/data/presentation 및 TCA state/action/reducer/effect/view에는 변화가 없다. 데이터/API 계약 변화도 없다.</li>
+  <li>경계: 이미 설치된 앱의 홈 화면 이름은 새 빌드를 <strong>같은 bundle ID로 설치한 뒤</strong> 확인한다. 한글·영문 기기 언어와 Light/Dark에서 표시 이름을 확인한다. OS의 라벨 줄바꿈은 기기 설정·아이콘 배치에 따라 달라질 수 있고 Figma 전체 기준이 없어 시각 Pass로 판정하지 않는다.</li>
+  <li>공유 영향: 3번 Apple 프로필 조사와 Apple 계정 연결 화면에는 여전히 내부 bundle ID/앱 등록명이 <code>Fiilsa</code>로 보일 수 있다. 이 계획은 이를 바꾸지 않는다. Android 앱 표시는 다른 저장소의 별도 작업이다.</li>
+</ol>
+
+<h2 id="파일별-변경-순서">파일별 변경 순서</h2>
+
+<ol>
+  <li><code>Fiilsa/Info.plist</code>의 <code>CFBundleDisplayName</code> 한 값만 바꾼다. 기존 이름 참조·테스트·설정·export를 확인했으며 앱 내부 이름 문구를 일괄 치환하지 않는다.</li>
+  <li>Debug/Release 빌드의 생성된 <code>Info.plist</code>를 <code>plutil</code>로 읽어 <code>Fillsa</code>, 동일 bundle ID, 동일 실행 파일을 확인한다.</li>
+  <li>QA 시뮬레이터에 새 빌드를 같은 bundle ID로 설치하고 홈 화면 전체 런타임 캡처를 남긴다. 앱 아이콘 아래 <code>Fillsa</code> 표시를 확인하고 Light/Dark 및 앱 재실행을 본다.</li>
+  <li><a href="0_app_identity.md">화면 계획</a>, 독립 QA·HTML 보고서, <code>docs/development-progress.md</code>를 실제 결과로 갱신한다. Notion 상태·본문·댓글은 변경하지 않는다.</li>
+</ol>
+
+<h2 id="검증완료-조건">검증·완료 조건</h2>
+
+<ul>
+  <li>생성된 번들의 <code>CFBundleDisplayName=Fillsa</code>, <code>CFBundleIdentifier=kbhdev.Fiilsa</code>가 확인돼야 한다. 시뮬레이터 홈 화면 아이콘 아래 실제 라벨도 <code>Fillsa</code>여야 한다. 기존 데이터 연속성은 사용자 결정에 따라 완료 조건이 아니다.</li>
+  <li>앱 표시 이름과 Figma 로고 철자는 일치해야 한다. 로고 컴포넌트는 이름 근거로만 사용하고 그림은 수정하지 않는다. <strong>iOS Springboard 전체 Figma 기준 프레임이 없으므로 전체 화면 시각 검증은 Blocked</strong>로 기록한다. 시스템 라벨 표시 확인을 Figma 전체 화면 Pass로 바꾸지 않는다.</li>
+  <li>UI 검증 차수는 최대 5회이며, 라벨 외 앱 UI를 수정하지 않는다. 런타임 캡처를 얻지 못하면 실제 표시 확인도 Blocked다. 기존 코드 동작을 그대로 두는 표시 설정 1값 변경이므로 새 단위 테스트는 만들지 않는다.</li>
+</ul>
+
+<h2 id="위험복구판단-사항">위험·복구·판단 사항</h2>
+
+<ul>
+  <li>표시 이름만 바꿔도 홈 화면에서 사용자가 앱을 찾는 이름이 달라진다. bundle ID를 그대로 두어 기존 설치 데이터를 보존한다.</li>
+  <li>복구는 <code>CFBundleDisplayName</code> 값을 이전 설정으로 돌리고 재설치해 확인한다. 현재 사용자의 로컬 데이터는 삭제하지 않는다.</li>
+  <li>사용자 판단: 이 계획의 승인은 Figma에 시스템 홈 화면 프레임이 없는 상태에서 <strong>브랜드 철자 <code>Fillsa</code>를 iOS 표시 이름에 적용</strong>하고, 전체 Figma 화면 수용은 Blocked로 기록하는 범위까지 포함한다. 추가 전체 프레임이 있다면 제공받아 기준을 갱신한다.</li>
+</ul>
+</article>
+  <footer class="meta">2026-11-07 결과: 홈 아이콘 아래 Fillsa 직접 확인. 데이터 보존은 완료 조건에서 제외했고, Figma Springboard 전체 프레임이 없어 전체 시각 수용은 Blocked입니다.</footer>
+</main></body>
+</html>

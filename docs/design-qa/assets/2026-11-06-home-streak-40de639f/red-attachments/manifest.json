@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "A6FB601D-8EED-42B2-8DCD-CB43C23C3996.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "home-selected-completed-dark-full-frame_0_99E262A5-AFA1-4F41-B89D-0C747CBBED9B.png",
+        "timestamp" : 1794030391.549
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "14962E8D-3C2B-47F3-B030-9EC2E4AC194D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "home-selected-completed-light-full-frame_0_EBCAB5B3-556C-4B24-A874-CFB26406AB09.png",
+        "timestamp" : 1794030386.849
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "BD1A3D81-FBC5-4EBB-81D6-1DF1E12CA526.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-07 at 02.46.22 PM.mp4",
+        "timestamp" : 1794030382.31
+      }
+    ],
+    "testIdentifier" : "HomeUITests/testSelectedCompletedDayShowsFlame()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/HomeUITests/testSelectedCompletedDayShowsFlame"
+  }
+]

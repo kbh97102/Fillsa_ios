@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3번 · My Page 프로필 · 조사 보고</title>
+  <style>
+    :root { color-scheme:light; --bg:#f5f7f8; --paper:#fff; --ink:#17242b; --muted:#51616b; --line:#dbe2e5; --accent:#2c645b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:40px 20px 72px; }
+    header,.panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:18px; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em; }
+    h1 { font-size:clamp(27px,4vw,42px); line-height:1.25; margin:10px 0; }
+    h2 { font-size:23px; line-height:1.3; margin:32px 0 12px; }
+    h3 { font-size:19px; }
+    p,li { overflow-wrap:anywhere; }
+    a { color:#1760a5; }
+    code { background:#eef2f4; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    .meta,figcaption { color:var(--muted); font-size:14px; }
+    .status { display:inline-block; background:#fff3d6; color:#634607; border:1px solid #f0d182; padding:5px 10px; border-radius:8px; font-weight:700; }
+    .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .proof figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fafcfc; }
+    .proof img { display:block; width:auto; max-width:100%; max-height:420px; margin:auto; object-fit:contain; }
+    .proof figcaption { margin-top:10px; }
+    .body h2 { border-top:1px solid var(--line); padding-top:25px; margin-top:38px; }
+    .body ul,.body ol { padding-left:25px; }
+    .body li { margin:8px 0; }
+    @media(max-width:760px) { main { padding:16px 10px 48px; } header,.panel { padding:18px; } .proof { grid-template-columns:1fr; } .proof img { max-height:360px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header,.panel { border:0; border-radius:0; } .proof img { max-height:220px; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">NOTION QA 03 · iOS · 조사 결과</div>
+    <h1>3번 · My Page 프로필 · 조사 보고</h1>
+    <p>Apple 최초 승인 시 이름을 전달합니다. 현재 iOS는 서버 응답 nickname을 저장해 My Page에 표시합니다. 제보 계정의 실제 빈 값 발생 지점은 미확정입니다.</p>
+    <p><span class="status">조사 완료 · 코드 수정 없음 · 원인 미확정</span></p>
+    <p class="meta"><a href="https://app.notion.com/p/40ee639fc7a480edbe72d76f93a2885f">Notion 원본</a> · <a href="2026-11-06-mypage-profile-40ee639f-research.md">Markdown 계획</a></p>
+  </header>
+  <section class="panel">
+    <h2>검토할 기준과 현재 증거</h2>
+    <div class="proof"><figure><img src="assets/2026-11-06-mypage-profile-40ee639f/notion-comment-attachment.png" alt="Notion 제보 당시 Dark My Page 전체 화면"><figcaption>Notion 제보 첨부 · 1170×2532px · 실제 이름 내용 판독 불가</figcaption></figure></div>
+  </section>
+  <nav class="panel" aria-label="계획 목차">
+    <h2>계획 목차</h2>
+    <ul><li><a href="#1-원본-제보와-후속-설명">원본</a></li><li><a href="#2-apple은-이름을-언제-주나">Apple</a></li><li><a href="#3-현재-ios-코드의-값-흐름">코드</a></li><li><a href="#4-android-google-선로그인-가설">계정 연결</a></li><li><a href="#5-어느-지점의-문제인지-구분하는-방법">진단</a></li></ul>
+  </nav>
+  <article class="panel body"><h1 id="3번--apple-로그인-후-my-page-프로필-정보-조사">3번 · Apple 로그인 후 My Page 프로필 정보 조사</h1>
+
+<ul>
+  <li>Notion 원본: <a href="https://app.notion.com/p/40ee639fc7a480edbe72d76f93a2885f">마이페이지 &gt; 프로필</a>, <code>40ee639f-c7a4-80ed-be72-d76f93a2885f</code>. 원문 상태 <code>In progress</code>, 우선순위 <code>높음</code>, iOS/기능/My page. 마지막 수정 2026-11-06 09:48 UTC.</li>
+  <li>범위: 사용자의 “이건 자료조사만해서 올려줘”에 따라 읽기·조사만 수행. 앱 코드, 서버, Apple 계정, Notion은 변경하지 않았다. 기준 코드 <code>c11ac42568cc82d24a60bfbd6be2428ba1263870</code>.</li>
+  <li>Notion 재조회: 2026-11-06 13:11 UTC. 본문 4블록·페이지 댓글 1건·댓글 이미지 1개, 추가 페이지 없음. 마지막 수정 시각은 처음 조회와 같았다.</li>
+  <li>결론: <strong>Apple이 이름을 제공하는 시점과 현재 iOS 전달·저장 경로는 확인했다. 제보 계정에서 실제로 값이 비는 최초 지점은 서버 응답/실행 기록 없이 확정할 수 없다.</strong></li>
+</ul>
+
+<h2 id="1-원본-제보와-후속-설명">1. 원본 제보와 후속 설명</h2>
+
+<ul>
+  <li>SooJi의 2026-11-04 04:19 UTC 댓글: “[iOS] - 마이페이지\n애플계정으로 로그인했을 때, 프로필에 정보가 나오지 않고 있습니다”. <a href="assets/2026-11-06-mypage-profile-40ee639f/notion-comment-attachment.png">댓글 첨부 Dark 전체 화면</a>은 1170×2532px이다. 노란 표시가 이름 영역을 가려 이미지에서 실제 닉네임을 읽을 수 없다.</li>
+  <li>
+    <p>2026-11-06 수정된 Notion 본문(다영 이)은 아래 원문 4블록이다. 실제 서버 배포와 이 제보 계정의 재로그인 결과는 확인되지 않았다.</p>
+
+    <blockquote>
+      <p>iOS 같은 경우, 현재 로그인시 프로필 이미지는 받고 있지 않고 nickname 만 전달받고 있습니다.</p>
+
+      <p>이 정보는 최초 apple 로그인 시 첫 1회만 제공해주고 있으며, 이후 로그인 시에는 제공하지 않아서 제가 “”(빈값)으로 계속 업데이트 치고 있어서 이부분 수정하였습니다.</p>
+
+      <p>해당 테스트를 위해 아래와 같이 기기 설정에서 별도의 apple 로그인 탈퇴가 필요합니다! cc. @SooJi @보훈 강</p>
+
+      <p>설정 &gt; 계정 &gt; Apple로 로그인 &gt; ‘XC kbhdev Fiilsa’ &gt; 삭제</p>
+    </blockquote>
+  </li>
+  <li>Notion 본문의 Apple 연결 삭제 절차는 실행하지 않았다. 최초 인증을 다시 시작할 때 계정 승인 상태가 바뀌기 때문이다.</li>
+</ul>
+
+<h2 id="2-apple은-이름을-언제-주나">2. Apple은 이름을 언제 주나</h2>
+
+<ul>
+  <li>Apple 공식 문서에 따르면 사용자가 앱에 <strong>처음 Sign in with Apple을 승인할 때</strong> 이름을 전달한다. 같은 앱에 다시 로그인하거나 다른 기기에서 같은 앱으로 로그인하면 이름을 다시 요청하지 않는다. Apple 연결을 끊고 다시 연결할 때 최초 동의 흐름이 재개될 수 있다. <a href="https://developer.apple.com/documentation/signinwithapple/authenticating-users-with-sign-in-with-apple">Apple 인증 안내</a>, <a href="https://developer.apple.com/documentation/technotes/tn3194-handling-account-deletions-and-revoking-tokens-for-sign-in-with-apple">계정 연결 해제 안내</a>.</li>
+  <li>이름은 identity token에 포함되지 않고 앱이 받은 <code>fullName</code>을 저장해 사용해야 한다. 반복 로그인에서 <code>fullName</code>이 빈 값인 것은 정상 경로다. <a href="https://developer.apple.com/documentation/signinwithapple/receiving-a-users-identity-token">Apple identity token 문서</a>.</li>
+  <li><strong>Android에서 Google로 먼저 로그인했는지는 Apple의 최초 승인 여부를 결정하지 않는다.</strong> Apple의 승인 대상은 이 앱과 Apple 계정 관계다. 다만 Fillsa 서버에서 두 공급자를 한 회원으로 묶을지는 별도 서버 정책이다.</li>
+</ul>
+
+<h2 id="3-현재-ios-코드의-값-흐름">3. 현재 iOS 코드의 값 흐름</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>단계</th>
+      <th>코드 근거</th>
+      <th>확인한 동작</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Apple 인증</td>
+      <td><a href="../../Fiilsa/Core/Dependencies/SocialAuthClient.swift"><code>SocialAuthClient.swift</code></a></td>
+      <td><code>.fullName</code>과 <code>.email</code>을 요청한다. 성공 시 <code>credential.user</code>를 <code>oAuthId</code>, <code>credential.fullName</code>으로 만든 문자열을 nickname, 빈 문자열을 이미지 URL로 둔다.</td>
+    </tr>
+    <tr>
+      <td>Google 인증</td>
+      <td><a href="../../Fiilsa/Core/Dependencies/SocialAuthClient.swift"><code>SocialAuthClient.swift</code></a></td>
+      <td>Google <code>userID</code>, <code>profile.name</code>, <code>profile.imageURL</code>을 별도의 <code>GOOGLE</code> 공급자 값으로 만든다.</td>
+    </tr>
+    <tr>
+      <td>서버 요청</td>
+      <td><a href="../../Fiilsa/Core/Dependencies/AuthUseCasesDependency.swift"><code>AuthUseCasesDependency.swift</code></a>, <a href="../../Fiilsa/Domain/Requests/AuthRequests.swift"><code>AuthRequests.swift</code></a></td>
+      <td><code>POST /api/v1/auth/login</code>에 <code>oAuthProvider</code>, <code>oAuthId</code>, <code>nickname</code>, <code>profileImageUrl</code>을 보낸다. 요청에는 이메일·다른 공급자의 ID·계정 연동 토큰이 없다.</td>
+    </tr>
+    <tr>
+      <td>서버 응답·저장</td>
+      <td><a href="../../Fiilsa/Core/Dependencies/AuthUseCasesDependency.swift"><code>AuthUseCasesDependency.swift</code></a>, <a href="../../Fiilsa/Domain/Responses/AuthResponses.swift"><code>AuthResponses.swift</code></a></td>
+      <td>iOS는 <strong>서버 응답의 <code>nickname</code>과 <code>profileImageUrl</code></strong>을 로컬 저장한다. Apple 요청 이름을 화면에 직접 표시하지 않는다.</td>
+    </tr>
+    <tr>
+      <td>My Page 표시</td>
+      <td><a href="../../Fiilsa/Presentation/MyPage/MyPageFeature.swift"><code>MyPageFeature.swift</code></a>, <a href="../../Fiilsa/Presentation/MyPage/MyPageLoginSection.swift"><code>MyPageLoginSection.swift</code></a></td>
+      <td>저장된 이름을 읽어 <code>Text(userName)</code>으로 그린다. 이미지 URL이 비어 있으면 기본 프로필 아이콘을 그린다.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>이 흐름은 TCA의 로그인 effect가 서버 응답을 저장하고 My Page state가 그 값을 읽는 구조다. Android로 보면 로그인 UseCase가 DataStore에 표시 이름을 저장하고 ViewModel/MVI state가 Compose에 전달하는 흐름과 가깝다. Apple의 프로필 사진이 없는 경우 기본 아이콘이 나오는 것은 현재 코드의 예정된 동작이다.</p>
+
+<h2 id="4-android-google-선로그인-가설">4. Android Google 선로그인 가설</h2>
+
+<ul>
+  <li>iOS의 Apple 요청은 <code>APPLE</code> + Apple 사용자 ID, Google 요청은 <code>GOOGLE</code> + Google 사용자 ID를 보낸다. Apple ID와 Google ID는 서로 다른 공급자의 식별자다. Google은 계정 식별에 안정적인 <code>sub</code>를 사용하라고 안내한다. <a href="https://developers.google.com/identity/openid-connect/openid-connect">Google OpenID Connect</a>.</li>
+  <li><strong>추론:</strong> Android에서 Google로 만든 회원과 iOS에서 Apple로 로그인한 회원이 자동으로 같은 회원이 되려면 서버의 명시적 연동 또는 기존 매핑이 필요하다. 현재 iOS 로그인 요청에는 이메일·Google ID·연동 토큰이 없어, 이 요청 내용만으로 두 계정을 연결할 근거는 보이지 않는다. 백엔드 코드/DB 정책이 없어 실제로 별도 계정이 생성됐는지는 알 수 없다.</li>
+  <li>두 로그인에서 서버가 반환한 <code>memberSeq</code>가 같은지 비교하면 같은 Fillsa 회원으로 처리됐는지 확인할 수 있다. 서로 다르면 계정 분리가 프로필 데이터 차이의 후보 원인이다. 이 값과 개인 ID는 보고서에 공개하지 않고 같은지 여부만 기록한다.</li>
+</ul>
+
+<h2 id="5-어느-지점의-문제인지-구분하는-방법">5. 어느 지점의 문제인지 구분하는 방법</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>관측값</th>
+      <th>해석</th>
+      <th>필요한 증거</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Apple <code>fullName</code> 없음, 이전 Apple 승인 이력 있음</td>
+      <td>정상적인 반복 인증 가능성</td>
+      <td>Apple 연결 상태, 첫 승인 시각. 계정 연결 삭제는 별도 승인 후에만.</td>
+    </tr>
+    <tr>
+      <td>Apple 이름 있음 → iOS 요청 nickname 있음 → 서버 응답 nickname 없음</td>
+      <td>서버 응답·회원 저장 경로 후보</td>
+      <td>해당 요청/응답의 빈 값 여부와 서버 로그. 실제 이름·토큰은 마스킹.</td>
+    </tr>
+    <tr>
+      <td>Apple 이름 없음 → 빈 요청 → 서버 응답에 기존 nickname 있음 → My Page 빈칸</td>
+      <td>iOS 로컬 저장·조회·표시 경로 후보</td>
+      <td>동일 로그인 직후 응답/로컬 값/UI 접근성 값.</td>
+    </tr>
+    <tr>
+      <td>Android Google과 iOS Apple의 서버 회원 번호가 다름</td>
+      <td>공급자 계정이 분리됐을 가능성</td>
+      <td>백엔드 계정 연결 정책, 두 응답의 회원 동일 여부.</td>
+    </tr>
+    <tr>
+      <td>서버 응답도 닉네임 없음, Apple 첫 승인 이름도 없음</td>
+      <td>앱만으로 이름을 복원할 근거 없음</td>
+      <td>서버의 기존 회원정보·Apple 승인 이력·추가 프로필 정책.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="6-현재-판정과-다음에-필요한-자료">6. 현재 판정과 다음에 필요한 자료</h2>
+
+<ul>
+  <li><strong>확인:</strong> Apple 이름의 최초 승인 제공, iOS의 이름 요청·서버 응답 저장·My Page 표시 경로, Apple 이미지 URL이 빈 값으로 전달되는 코드. Notion에는 서버 빈 이름 덮어쓰기 수정 기록이 있다.</li>
+  <li><strong>미확인:</strong> 제보 계정의 Apple 첫 승인 이력, 같은 계정의 Google/Apple 서버 회원 동일 여부, 수정 서버 배포 여부, 실제 로그인 요청/응답의 nickname, 현재 런타임 My Page 표시값. 이 자료 없이 “서버 문제” 또는 “앱 문제”로 단정하지 않는다.</li>
+  <li>다음 확인은 개인 값을 남기지 않는 시험 계정으로 Apple 로그인 1회와 재로그인 각각에서 <code>fullName</code> 유무, 요청·응답 nickname 유무, 응답 회원 동일 여부, My Page 표시 유무를 한 줄씩 기록하는 것이다. 현재 조사 범위에서는 이 계정 작업을 실행하지 않았다.</li>
+  <li>Google iOS 공식 문서는 백엔드 신원 확인에 프로필 정보나 <code>userID</code> 대신 검증 가능한 ID token을 권장한다. 현재 코드의 raw ID 전달은 별도 인증 설계 검토 대상이며 이번 프로필 표시 원인으로 입증된 것은 아니다. <a href="https://developers.google.com/identity/sign-in/ios/people">Google iOS 프로필 문서</a>.</li>
+</ul>
+</article>
+  <footer class="meta">2026-11-07 재조회에서 Notion 원문·댓글 변경 없음. 사용자의 후속 수정 요청을 검토했으나 실제 Apple 계정·서버 응답 증거가 없어 iOS 코드 원인과 수정은 Blocked. 계정·코드·Notion은 변경하지 않았습니다.</footer>
+</main></body>
+</html>

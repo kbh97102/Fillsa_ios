@@ -17,7 +17,10 @@ struct HomeFeature {
         var toastMessage: String?
         var streakCount: Int?
         var isStreakStateLoaded = false
+        // The week strip needs same-day completions, not weekly general completions.
         var completedWritingDates: Set<String> = []
+        var loadedStreakMonths: Set<String> = []
+        var pendingStreakMonths: Set<String> = []
         var isCalendarPresented = false
         var calendarDisplayedMonth = FillsaCalendarDateSupport.startOfMonth(for: Date())
         var isStreakTooltipPresented = false
@@ -38,6 +41,7 @@ struct HomeFeature {
         case weekSwipedToOlder
         case weekSwipedToNewer
         case visibleWeekLoaded(String, Result<HomeFeedResult, ErrorResponse>)
+        case streakMonthLoaded(String, Result<MemberMonthlyQuoteResponse, ErrorResponse>)
         case dailyQuoteLoaded(Result<HomeDailyQuoteResult, ErrorResponse>)
         case datedDailyQuoteLoaded(String, Result<HomeDailyQuoteResult, ErrorResponse>)
         case feedLoaded(Int, Result<HomeFeedResult, ErrorResponse>)
@@ -67,6 +71,7 @@ struct HomeFeature {
     }
 
     @Dependency(\.homeUseCases) private var homeUseCases
+    @Dependency(\.calendarUseCases) private var calendarUseCases
     @Dependency(\.streakClient) private var streakClient
     @Dependency(\.loadingClient) private var loadingClient
 
@@ -118,14 +123,26 @@ struct HomeFeature {
                 state.pendingWeekEndDates.remove(endDate)
                 if case let .member(week) = result {
                     state.weeklyWindows[week.endDate] = week
-                    state.completedWritingDates.formUnion(
-                        week.days.filter { $0.completed == true || $0.state == "done" }.map(\.date)
-                    )
                 }
                 return .none
 
             case let .visibleWeekLoaded(endDate, .failure):
                 state.pendingWeekEndDates.remove(endDate)
+                return .none
+
+            case let .streakMonthLoaded(yearMonth, .success(response)):
+                guard state.isLoggedIn, state.pendingStreakMonths.contains(yearMonth) else { return .none }
+                state.pendingStreakMonths.remove(yearMonth)
+                state.loadedStreakMonths.insert(yearMonth)
+                state.completedWritingDates = state.completedWritingDates.filter { !$0.hasPrefix(yearMonth + "-") }
+                state.completedWritingDates.formUnion(
+                    response.memberQuotes.filter(\.todayCompleted).map(\.quoteDate)
+                )
+                return .none
+
+            case let .streakMonthLoaded(yearMonth, .failure):
+                guard state.pendingStreakMonths.contains(yearMonth) else { return .none }
+                state.pendingStreakMonths.remove(yearMonth)
                 return .none
 
             case let .dailyQuoteLoaded(.success(result)):
@@ -156,13 +173,10 @@ struct HomeFeature {
                     state.isLoggedIn = true
                     if state.serverToday == nil { state.serverToday = week.endDate }
                     state.weeklyWindows[week.endDate] = week
-                    state.completedWritingDates.formUnion(
-                        week.days.filter { $0.completed == true || $0.state == "done" }.map(\.date)
-                    )
                     let key = FillsaCalendarDateSupport.quoteDateString(for: state.date)
                     if let day = week.day(key) {
                         applyDailyResult(HomeDailyQuoteResult(quote: day.asDailyQuote, isLoggedIn: true), state: &state)
-                        return .none
+                        return loadStreakMonths(state: &state)
                     }
                     if let anchor = state.serverToday,
                        let neededEndDate = QuoteDateWindow.endDate(containing: key, anchor: anchor),
@@ -170,9 +184,9 @@ struct HomeFeature {
                         return load(state: &state)
                     }
                     state.isLoading = true
-                    return .runWithLoading { send in
+                    return .merge(loadStreakMonths(state: &state), .runWithLoading { send in
                         await fetchDailyQuote(quoteDate: key, send: send)
-                    }
+                    })
                 }
 
             case let .feedLoaded(requestID, .failure):
@@ -432,6 +446,7 @@ struct HomeFeature {
 
     private func loadVisibleWeek(state: inout State) -> Effect<Action> {
         guard state.isLoggedIn, let anchor = state.serverToday else { return .none }
+        let streakEffect = loadStreakMonths(state: &state)
         let calendar = FillsaCalendarDateSupport.calendar
         let end = state.visibleWeekEndDate ?? state.date
         let neededEndDates = Set((-6...0).compactMap { offset -> String? in
@@ -441,9 +456,9 @@ struct HomeFeature {
                 containing: FillsaCalendarDateSupport.quoteDateString(for: day), anchor: anchor
             )
         }).subtracting(state.weeklyWindows.keys).subtracting(state.pendingWeekEndDates)
-        guard !neededEndDates.isEmpty else { return .none }
+        guard !neededEndDates.isEmpty else { return streakEffect }
         state.pendingWeekEndDates.formUnion(neededEndDates)
-        return .merge(neededEndDates.sorted().map { endDate in
+        return .merge([streakEffect] + neededEndDates.sorted().map { endDate in
             .run { send in
                 do {
                     let result = try await homeUseCases.loadFeed(endDate)
@@ -469,11 +484,12 @@ struct HomeFeature {
     }
 
     private func load(state: inout State) -> Effect<Action> {
+        let streakEffect = loadStreakMonths(state: &state)
         let quoteDate = FillsaCalendarDateSupport.quoteDateString(for: state.date)
         if state.isLoggedIn,
            let day = state.weeklyWindows.values.compactMap({ $0.day(quoteDate) }).first {
             applyDailyResult(HomeDailyQuoteResult(quote: day.asDailyQuote, isLoggedIn: true), state: &state)
-            return .none
+            return streakEffect
         }
         if state.feedRequestID != nil {
             // The in-flight first week supplies the server's date anchor. Apply its
@@ -482,7 +498,7 @@ struct HomeFeature {
             state.answerDraft = ""
             state.recordedAnswer = nil
             state.isEditingAnswer = true
-            return .none
+            return streakEffect
         }
         state.isLoading = true
         state.answerDraft = ""
@@ -493,13 +509,42 @@ struct HomeFeature {
             state.nextFeedRequestID += 1
             let requestID = state.nextFeedRequestID
             state.feedRequestID = requestID
-            return .runWithLoading { send in
+            return .merge(streakEffect, .runWithLoading { send in
                 await fetchFeed(endDate: endDate, requestID: requestID, send: send)
-            }
+            })
         }
-        return .runWithLoading { send in
+        return .merge(streakEffect, .runWithLoading { send in
             await fetchDailyQuote(quoteDate: quoteDate, send: send)
-        }
+        })
+    }
+
+    private func loadStreakMonths(state: inout State) -> Effect<Action> {
+        guard state.isLoggedIn else { return .none }
+        let calendar = FillsaCalendarDateSupport.calendar
+        let end = state.visibleWeekEndDate ?? state.date
+        let needed = Set((-6...0).compactMap { offset -> String? in
+            guard let day = calendar.date(byAdding: .day, value: offset, to: end),
+                  day >= FillsaCalendarDateSupport.startDay else { return nil }
+            return String(FillsaCalendarDateSupport.quoteDateString(for: day).prefix(7))
+        }).subtracting(state.loadedStreakMonths).subtracting(state.pendingStreakMonths)
+        state.pendingStreakMonths.formUnion(needed)
+        return .merge(needed.sorted().map { yearMonth in
+            .run { send in
+                do {
+                    let response = try await calendarUseCases.loadMonth(yearMonth)
+                    guard !Task.isCancelled else { return }
+                    await send(.streakMonthLoaded(yearMonth, .success(response)))
+                } catch is CancellationError {
+                    return
+                } catch let error as ErrorResponse {
+                    guard !Task.isCancelled else { return }
+                    await send(.streakMonthLoaded(yearMonth, .failure(error)))
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    await send(.streakMonthLoaded(yearMonth, .failure(.defaultError)))
+                }
+            }
+        })
     }
 
     private func applyDailyResult(_ result: HomeDailyQuoteResult, state: inout State) {

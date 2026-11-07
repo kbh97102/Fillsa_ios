@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>선택된 iOS QA · Notion 기획/Figma 재점검</title>
+  <style>
+    :root { color-scheme: light; --bg:#f3f5f8; --paper:#fff; --text:#17232e; --muted:#526373; --line:#dce4eb; --accent:#4459db; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:40px 20px 72px; }
+    header, article { background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    header { padding:28px 32px; margin-bottom:16px; }
+    article { padding:12px 32px 32px; }
+    .eyebrow { margin:0; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { margin:8px 0 12px; font-size:clamp(26px,3vw,38px); line-height:1.25; }
+    article h1 { display:none; }
+    h2 { margin:30px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); font-size:21px; }
+    article h2:first-of-type { margin-top:16px; }
+    p, li, td { overflow-wrap:anywhere; }
+    li { margin:7px 0; }
+    a { color:#2856b5; text-underline-offset:2px; }
+    a:hover { color:#12377d; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:3px; }
+    code { padding:2px 5px; border-radius:5px; background:#eef2f7; font-size:.9em; }
+    .meta { color:var(--muted); }
+    nav { display:flex; gap:16px; flex-wrap:wrap; }
+    .table-wrap { width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+    table { width:100%; min-width:790px; border-collapse:collapse; }
+    th, td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#eaf0f9; font-size:13px; }
+    tr:last-child td { border-bottom:0; }
+    tbody tr:nth-child(even) { background:#fafbfd; }
+    td:first-child { width:70px; font-weight:800; color:var(--accent); }
+    td:nth-child(2) { width:43%; }
+      .compare { margin:20px 0 28px; padding:18px; border:1px solid var(--line); border-radius:12px; background:#fafbfd; }
+      .compare h3 { margin:0 0 8px; font-size:18px; }
+      .compare p { margin:0 0 14px; color:var(--muted); }
+      .compare-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+      figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+      figure a { display:block; }
+      figure img { display:block; width:100%; height:460px; object-fit:contain; background:#eef1f5; border-radius:6px; }
+      figcaption { margin-top:10px; color:var(--muted); font-size:13px; }
+      figcaption strong { display:block; color:var(--text); font-size:14px; }
+    ol { padding-left:24px; }
+      @media (max-width:720px) { main { padding:14px 10px 36px; } header, article { padding:18px; } .table-wrap { margin:0 -8px; width:calc(100% + 16px); } .compare { padding:12px; } .compare-grid { grid-template-columns:1fr; } figure img { height:auto; max-height:520px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header, article { border:0; padding:0; } .table-wrap { overflow:visible; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Notion QA · iOS · 2026-11-07</p>
+    <h1>기획과 Figma 재점검</h1>
+    <p class="meta">선택된 11건의 현재 판정과 남은 검증</p>
+      <nav><a href="#screenshots">Figma·iOS 스크린샷 비교</a><a href="2026-11-07-notion-figma-recheck.md">Markdown 원본</a><a href="2026-11-06-open-ios-qa-index.html">이슈별 보고서 색인</a></nav>
+  </header>
+  <article>
+<h1 id="ios-qa--notion-figma---2026-11-07">선택된 iOS QA · Notion 기획/Figma 재점검 · 2026-11-07</h1>
+
+<h2 id="section">범위와 판정 기준</h2>
+
+<ul>
+  <li><a href="2026-11-06-open-ios-qa-index.md">선택 이슈 색인</a>의 11건(원래 번호 1, 3–12). 사용자 지시로 2번 오전 9시 푸시 알림은 제외했다. 기존 데이터 보존은 1번의 완료 조건에서 제외했으며 데이터를 삭제하지 않았다.</li>
+  <li>Notion QA 각 페이지의 속성·본문·댓글을 다시 읽었다. <a href="https://app.notion.com/p/293e639fc7a480089621fa884d2d00c0">연속필사 기획</a>과 <a href="https://app.notion.com/p/28de639fc7a4808c894bdfbf80b77f39">회원 문장 월간 API 기획</a>도 확인했다. QA 상태는 원래 <code>Not started</code>/<code>In progress</code> 그대로이며 이 점검에서 변경하지 않았다.</li>
+  <li>Figma 파일 <code>VdFocqyqTgevMVCQxwAQ2X</code>의 화면 14개와 컴포넌트 5개를 새로 캡처했다. 기존 QA에 보관된 기준 PNG가 있는 16개는 원본 PNG 파일을 <code>cmp -s</code>로 비교해 <strong>16/16 바이트 일치</strong>했다. 비교 노드: Home Light/Dark <code>2929:13556</code>/<code>3039:26518</code>, 탈퇴 Light <code>2936:20033</code>, My Page <code>2929:11031</code>, Calendar Light/Dark <code>2985:21952</code>/<code>3039:24906</code>, Share Light/Dark <code>2929:18543</code>/<code>2929:10850</code>, 결과 팝업 <code>3566:2674</code>/<code>2988:23962</code>/<code>2929:9844</code>, Login Light/Dark <code>2438:4854</code>/<code>2438:6471</code>, 로고 <code>2929:3725</code>, Home 언어 스위치 <code>2929:13611</code>, 주간 날짜 <code>3204:2435</code>. 탈퇴 Dark <code>2936:20153</code>와 딤 Light/Dark <code>2936:20117</code>/<code>2936:20249</code>도 새로 확인했으나 같은 노드의 기존 기준 PNG가 없어 바이트 비교에서 제외했다. 기존 증거 이미지 링크는 각 이슈의 <a href="2026-11-06-open-ios-qa-index.md">색인</a>에 있다.</li>
+  <li><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3204-2435">Home 주간 날짜 <code>3204:2435</code></a>의 새 디자인 컨텍스트는 10·11일 완료 불꽃과 16일 선택 원을 표시한다. 선택+완료 조합은 여전히 정의되지 않았다. 사용자 승인에 따라 구현한 흰 선택 원+기존 불꽃은 Figma에 직접 있는 상태로 주장하지 않는다.</li>
+</ul>
+
+<h2 id="section-1">실제 기획과 화면 범위</h2>
+
+<ul>
+  <li>연속필사 Notion 기획은 <strong>그날 문장의 당일 필사 완료</strong>(타이핑 또는 필기 업로드)를 연속필사 날짜로 정의한다. 월간 API의 일반 완료 <code>completed</code>, 당일 완료 <code>todayCompleted</code>, 헤더 연속일 수 <code>streakCount</code>는 서로 다른 값이다. 4번 불꽃은 <code>todayCompleted</code> 날짜에만 표시해야 하며 기존 iOS의 주간 일반 완료 기준은 수정 대상이다. 제보 당시 3일의 서버 값은 없어 실계정 원인까지 확정할 수 없다.</li>
+  <li><a href="../screens/2_home.md">Home 화면 계획</a>과 <a href="../screens/3_calendar.md">Calendar 화면 계획</a>에는 이번 출시의 <strong>회원 전용 3탭 및 광고 미노출</strong>이 기록돼 있다. Figma의 일부 전체 프레임에는 비회원 카드·4탭 또는 광고 자리 표시가 있다. 이는 현재 승인된 제품 범위 차이이며, 이 QA 이슈를 이유로 탭/광고를 되돌리지 않는다. 동일 크기·상태의 전체 화면 Figma 수용은 별도 판정으로 남긴다.</li>
+  <li><a href="https://app.notion.com/p/3ffe639fc7a480b0b19cf56f597ddba9">로그인 QA 원문</a>은 <code>비회원으로 시작하기</code>를 제거하는 것이 맞다고 명시한다. Figma 로그인 전체 프레임에 해당 버튼이 있어도 현재 로그인 화면에 다시 추가할 근거로 삼지 않는다. Google·Apple·Kakao 순서와 안내 문구 등 나머지 UI는 해당 Figma 프레임을 기준으로 본다.</li>
+  <li>10번 Share는 Figma에서 <strong>둥근 미리보기 카드</strong>를 보여주지만 Notion 댓글은 <strong>저장·공유된 이미지의 각진 모서리</strong>를 요구한다. 두 결과물을 구분한 기존 구현·QA 범위가 맞다.</li>
+  <li><a href="https://app.notion.com/p/3ffe639fc7a48056b876d1ab3e28f520">필사 결과 QA와 기획</a>은 초기 3종 요구 이후 <strong>오늘 완료 연속, 오늘 완료 후 과거 완료 일반, 오늘 미완료 상태의 과거 완료 안내, 선택 문장 미완료</strong>의 4종 분기로 정리됐다. 초기 3종만 기준으로 되돌리지 않는다.</li>
+</ul>
+
+<h2 id="section-2">이슈별 재판정</h2>
+
+<div class="table-wrap"><table>
+  <thead>
+    <tr>
+      <th>번호</th>
+      <th>Notion 요구와 Figma 확인</th>
+      <th>현재 판정과 남은 증거</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>아이콘 아래 <code>Fillsa</code>; 로고 <code>2929:3725</code>의 철자와 일치</td>
+      <td>번들·App Library·홈 아이콘 기능 통과. 데이터 보존은 사용자 결정으로 완료 조건 제외. Springboard 전체 Figma 프레임이 없어 전체 시각 수용 Blocked</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Apple 로그인 후 My Page 프로필 정보</td>
+      <td>Notion은 서버의 빈 nickname 덮어쓰기 수정을 기록. 실제 Apple 요청·응답과 배포 확인이 없어 iOS 원인·수정 검증 Blocked. <a href="2026-11-06-mypage-profile-40ee639f-research.md">조사</a></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>당일 완료 날짜의 불꽃; Figma 주간 줄은 완료와 선택을 별도 예시로 표시</td>
+      <td>승인된 선택+완료 조합 UI 테스트 통과. 원 제보 계정의 완료 응답·전체 Figma 상태는 미확인</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>탈퇴 팝업 때 하단까지 딤; Light/Dark <code>2936:20033</code>/<code>2936:20153</code></td>
+      <td>현재 회원 3탭에서 팝업·딤 부분 통과. Figma 배경의 비회원 4탭과 status bar 차이로 전체 화면 Blocked</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>다른 기기에서 탈퇴한 계정의 로그인 이동</td>
+      <td>모의 404/1002와 앱 이동 검증 통과. 같은 계정의 실제 두 기기·서버 응답 미확인</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>My Page 테마 아이콘 크기·상단 로고 선명도; <code>2929:11031</code></td>
+      <td>표적 UI 검증 기록 유지. 전체 프레임은 데이터·기기 크기·광고 범위가 달라 Blocked</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Home 한/A 터치 영역; <code>2929:13556</code>/<code>3039:26518</code></td>
+      <td>현 소스 17e·SE 경계 탭 통과. 재제보된 배포 빌드의 원인/재현은 미확인</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Calendar 입력 카드 위 캐릭터; <code>2985:21952</code>/<code>3039:24906</code></td>
+      <td>Light/Dark 캐릭터 겹침과 카드 상단 5pt Home 이동을 후속 QA 13/13에서 확인. 전체 프레임 수용은 남음</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Share 헤더·3개 아이콘·저장/카카오 이미지 모서리; <code>2929:18543</code>/<code>2929:10850</code></td>
+      <td>앱 내 아이콘·직사각형 출력 검증 기록 유지. 실제 카카오톡 수신 및 전체 화면 미확인</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>필사 결과 4종·제목 굵기·캐릭터 선명도; <code>3566:2674</code>/<code>2988:23962</code>/<code>2929:9844</code></td>
+      <td>표적 UI/TCA 검증 기록 유지. 새 일반 완료 Dark 기준과 실서버 결과 분기·전체 프레임 미확인</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Google 로그인 버튼·안내문 중앙 정렬; <code>2438:4854</code>/<code>2438:6471</code></td>
+      <td>현 소스 17e·SE Light/Dark 통과. 재제보 배포 빌드·실계정 OAuth 미확인</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="screenshots">Figma 기준과 수정 후 실행 화면</h2>
+<p>이미지를 누르면 원본 크기로 열린다. Figma는 이번 재점검에서 다시 확인한 노드의 보관 PNG이며, 실행 이미지는 각 이슈의 수정·재검증 당시 캡처다. 화면 크기와 예시 데이터가 다르므로 나란히 보이는 것만으로 전체 화면 수용을 뜻하지 않는다.</p>
+<section class="compare"><h3>1번 · 앱 표시 이름 · 로고 철자</h3><p>Figma에는 iOS 홈 화면 프레임이 없어 철자만 비교한다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-06-app-name-410e639f/figma-logo-2929-3725.png"><img loading="lazy" src="assets/2026-11-06-app-name-410e639f/figma-logo-2929-3725.png" alt="앱 표시 이름 · 로고 철자 Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma 로고 180×150 · Fillsa · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-3725">노드 2929:3725</a></figcaption></figure>
+<figure><a href="assets/2026-11-06-app-name-410e639f/runtime-tobe-home-icon.png"><img loading="lazy" src="assets/2026-11-06-app-name-410e639f/runtime-tobe-home-icon.png" alt="앱 표시 이름 · 로고 철자 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 Springboard 전체 · 아이콘 아래 Fillsa</figcaption></figure>
+</div></section>
+<section class="compare"><h3>4번 · Home 날짜 불꽃 · Light</h3><p>Figma에는 선택+완료 조합이 없다. 실행 화면은 승인된 조합이다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-06-home-streak-40de639f/figma-home-light.png"><img loading="lazy" src="assets/2026-11-06-home-streak-40de639f/figma-home-light.png" alt="Home 날짜 불꽃 · Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Light 360×821 · 10·11일 완료, 16일 선택 · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13556">노드 2929:13556</a></figcaption></figure>
+<figure><a href="assets/2026-11-06-home-streak-40de639f/green-attachments/704B0395-FBA2-4537-90EA-82DF1A1F3263.png"><img loading="lazy" src="assets/2026-11-06-home-streak-40de639f/green-attachments/704B0395-FBA2-4537-90EA-82DF1A1F3263.png" alt="Home 날짜 불꽃 · Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 Light · 선택+완료 16일 위 불꽃</figcaption></figure>
+</div></section>
+<section class="compare"><h3>4번 · Home 날짜 불꽃 · Dark</h3><p>같은 완료 fixture로 Light/Dark를 검증했다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-06-home-streak-40de639f/figma-home-dark.png"><img loading="lazy" src="assets/2026-11-06-home-streak-40de639f/figma-home-dark.png" alt="Home 날짜 불꽃 · Dark Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Dark 전체 · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3039-26518">노드 3039:26518</a></figcaption></figure>
+<figure><a href="assets/2026-11-06-home-streak-40de639f/green-attachments/069DACF7-05C6-49AE-9B22-AF75D7A1F202.png"><img loading="lazy" src="assets/2026-11-06-home-streak-40de639f/green-attachments/069DACF7-05C6-49AE-9B22-AF75D7A1F202.png" alt="Home 날짜 불꽃 · Dark 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 Dark · 선택+완료 불꽃</figcaption></figure>
+</div></section>
+<section class="compare"><h3>5번 · 탈퇴 팝업과 전체 딤 · Light</h3><p>Figma 배경의 비회원·4탭과 현재 제품의 회원·3탭은 상태가 다르다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-mypage-resign-40ce639f/figma-light-2936-20033.png"><img loading="lazy" src="assets/2026-11-03-mypage-resign-40ce639f/figma-light-2936-20033.png" alt="탈퇴 팝업과 전체 딤 · Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Light 팝업 · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20033">노드 2936:20033</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-mypage-resign-40ce639f/runtime-tobe-light-popup-17e-full.png"><img loading="lazy" src="assets/2026-11-03-mypage-resign-40ce639f/runtime-tobe-light-popup-17e-full.png" alt="탈퇴 팝업과 전체 딤 · Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 Light · 하단 3탭까지 딤</figcaption></figure>
+</div></section>
+<section class="compare"><h3>5번 · 탈퇴 팝업과 전체 딤 · Dark</h3><p>팝업 카드와 딤 범위에 대한 부분 비교다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-mypage-resign-40ce639f/figma-dark-2936-20153.png"><img loading="lazy" src="assets/2026-11-03-mypage-resign-40ce639f/figma-dark-2936-20153.png" alt="탈퇴 팝업과 전체 딤 · Dark Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Dark 팝업 · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2936-20153">노드 2936:20153</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-mypage-resign-40ce639f/runtime-tobe-dark-popup-17e-full.png"><img loading="lazy" src="assets/2026-11-03-mypage-resign-40ce639f/runtime-tobe-dark-popup-17e-full.png" alt="탈퇴 팝업과 전체 딤 · Dark 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 Dark · 하단 3탭까지 딤</figcaption></figure>
+</div></section>
+<section class="compare"><h3>7번 · My Page 로고·테마 아이콘 · Light</h3><p>아이콘과 로고 대상 비교다. 전체 화면 데이터·광고 상태는 다르다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-mypage-icons-40ce639f/figma-2929-11031.png"><img loading="lazy" src="assets/2026-11-03-mypage-icons-40ce639f/figma-2929-11031.png" alt="My Page 로고·테마 아이콘 · Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma My Page Light · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-11031">노드 2929:11031</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-mypage-icons-40ce639f/runtime-tobe-light-full.png"><img loading="lazy" src="assets/2026-11-03-mypage-icons-40ce639f/runtime-tobe-light-full.png" alt="My Page 로고·테마 아이콘 · Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 My Page Light</figcaption></figure>
+</div></section>
+<section class="compare"><h3>8번 · Home 한/A 터치 영역 · Light</h3><p>터치 범위는 스크린샷만으로 판정할 수 없어 좌표 UI 테스트를 별도로 사용했다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-home-locale-40ce639f/figma-home-light-2929-13556.png"><img loading="lazy" src="assets/2026-11-03-home-locale-40ce639f/figma-home-light-2929-13556.png" alt="Home 한/A 터치 영역 · Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Home Light · 스위치 60×28 · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13556">노드 2929:13556</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-home-locale-40ce639f/runtime-tobe-light-full.png"><img loading="lazy" src="assets/2026-11-03-home-locale-40ce639f/runtime-tobe-light-full.png" alt="Home 한/A 터치 영역 · Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>기존 수정 후 Light · 캡슐 모양 유지</figcaption></figure>
+</div></section>
+<section class="compare"><h3>8번 · Home 한/A 터치 영역 · Dark</h3><p>현 소스 경계 탭 테스트가 통과했으며 제보 배포본은 미확인이다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-06-home-streak-40de639f/figma-home-dark.png"><img loading="lazy" src="assets/2026-11-06-home-streak-40de639f/figma-home-dark.png" alt="Home 한/A 터치 영역 · Dark Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Home Dark · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3039-26518">노드 3039:26518</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-home-locale-40ce639f/runtime-tobe-dark-full.png"><img loading="lazy" src="assets/2026-11-03-home-locale-40ce639f/runtime-tobe-dark-full.png" alt="Home 한/A 터치 영역 · Dark 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>기존 수정 후 Dark</figcaption></figure>
+</div></section>
+<section class="compare"><h3>9번 · Calendar 캐릭터와 카드 · Light</h3><p>캐릭터 발의 앞뒤 순서와 16pt 겹침을 확인한다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-calendar-character-408e639f/figma-light-2985-21952.png"><img loading="lazy" src="assets/2026-11-03-calendar-character-408e639f/figma-light-2985-21952.png" alt="Calendar 캐릭터와 카드 · Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Calendar 미필사 Light · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2985-21952">노드 2985:21952</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-calendar-character-408e639f/runtime-tobe-light-full.png"><img loading="lazy" src="assets/2026-11-03-calendar-character-408e639f/runtime-tobe-light-full.png" alt="Calendar 캐릭터와 카드 · Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 Light · 발이 카드 위</figcaption></figure>
+</div></section>
+<section class="compare"><h3>9번 · Calendar 캐릭터와 카드 · Dark</h3><p>카드 상단 터치는 별도 후속 UI 테스트에서 확인했다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-calendar-character-408e639f/figma-dark-3039-24906.png"><img loading="lazy" src="assets/2026-11-03-calendar-character-408e639f/figma-dark-3039-24906.png" alt="Calendar 캐릭터와 카드 · Dark Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Calendar 미필사 Dark · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3039-24906">노드 3039:24906</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-calendar-character-408e639f/runtime-tobe-dark-full.png"><img loading="lazy" src="assets/2026-11-03-calendar-character-408e639f/runtime-tobe-dark-full.png" alt="Calendar 캐릭터와 카드 · Dark 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 Dark · 발이 카드 위</figcaption></figure>
+</div></section>
+<section class="compare"><h3>10번 · Share 화면 · Light</h3><p>Figma의 둥근 미리보기와 내보낸 이미지의 각진 모서리는 서로 다른 결과물이다.</p><div class="compare-grid">
+<figure><a href="assets/qa-share-408e639f-20261101/figma-share-light.png"><img loading="lazy" src="assets/qa-share-408e639f-20261101/figma-share-light.png" alt="Share 화면 · Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Share Light · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-18543">노드 2929:18543</a></figcaption></figure>
+<figure><a href="assets/qa-share-408e639f-20261101/to-be-share-light.png"><img loading="lazy" src="assets/qa-share-408e639f-20261101/to-be-share-light.png" alt="Share 화면 · Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 Share Light</figcaption></figure>
+</div></section>
+<section class="compare"><h3>10번 · Share 화면 · Dark</h3><p>실제 카카오톡 앱에서 받은 이미지는 미확인이다.</p><div class="compare-grid">
+<figure><a href="assets/qa-share-408e639f-20261101/figma-share-dark.png"><img loading="lazy" src="assets/qa-share-408e639f-20261101/figma-share-dark.png" alt="Share 화면 · Dark Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Share Dark · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-10850">노드 2929:10850</a></figcaption></figure>
+<figure><a href="assets/qa-share-408e639f-20261101/recheck-20261103-share-dark-stable.png"><img loading="lazy" src="assets/qa-share-408e639f-20261101/recheck-20261103-share-dark-stable.png" alt="Share 화면 · Dark 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 재검증 Dark · 카드 글자 표시</figcaption></figure>
+</div></section>
+<section class="compare"><h3>11번 · 필사 결과 · 연속 완료 Light</h3><p>연속 완료 캐릭터를 Figma 벡터로 교체한 실행 화면이다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-typing-result-3ffe639f/figma-streak-light-2988-23962.png"><img loading="lazy" src="assets/2026-11-03-typing-result-3ffe639f/figma-streak-light-2988-23962.png" alt="필사 결과 · 연속 완료 Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma 연속 완료 Light · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2988-23962">노드 2988:23962</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-typing-result-3ffe639f/runtime-tobe-streak-light.png"><img loading="lazy" src="assets/2026-11-03-typing-result-3ffe639f/runtime-tobe-streak-light.png" alt="필사 결과 · 연속 완료 Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 연속 완료 Light</figcaption></figure>
+</div></section>
+<section class="compare"><h3>11번 · 필사 결과 · 연속 완료 Dark</h3><p>캐릭터 선명도·제목 굵기의 대상 비교다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-typing-result-3ffe639f/figma-streak-dark-2929-9844.png"><img loading="lazy" src="assets/2026-11-03-typing-result-3ffe639f/figma-streak-dark-2929-9844.png" alt="필사 결과 · 연속 완료 Dark Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma 연속 완료 Dark · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-9844">노드 2929:9844</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-typing-result-3ffe639f/runtime-tobe-streak-dark.png"><img loading="lazy" src="assets/2026-11-03-typing-result-3ffe639f/runtime-tobe-streak-dark.png" alt="필사 결과 · 연속 완료 Dark 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 연속 완료 Dark</figcaption></figure>
+</div></section>
+<section class="compare"><h3>11번 · 필사 결과 · 일반 완료 Light</h3><p>새 일반 완료 Dark 목표 프레임은 확인되지 않았다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-typing-result-3ffe639f/figma-completed-new-light-3566-2674.png"><img loading="lazy" src="assets/2026-11-03-typing-result-3ffe639f/figma-completed-new-light-3566-2674.png" alt="필사 결과 · 일반 완료 Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma 일반 완료 Light · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3566-2674">노드 3566:2674</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-typing-result-3ffe639f/runtime-tobe-completed-light.png"><img loading="lazy" src="assets/2026-11-03-typing-result-3ffe639f/runtime-tobe-completed-light.png" alt="필사 결과 · 일반 완료 Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>수정 후 일반 완료 Light</figcaption></figure>
+</div></section>
+<section class="compare"><h3>12번 · 로그인 · Light</h3><p>이번 재점검의 production 변경은 없다. 이전 수정이 남은 현 소스 실행 화면이다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-login-google-3ffe639f/figma-light-2438-4854.png"><img loading="lazy" src="assets/2026-11-03-login-google-3ffe639f/figma-light-2438-4854.png" alt="로그인 · Light Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Login Light · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-4854">노드 2438:4854</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-login-google-3ffe639f/runtime-light-current.png"><img loading="lazy" src="assets/2026-11-03-login-google-3ffe639f/runtime-light-current.png" alt="로그인 · Light 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>현 소스 Login Light · 안내 중앙 정렬</figcaption></figure>
+</div></section>
+<section class="compare"><h3>12번 · 로그인 · Dark</h3><p>Notion의 회원 전용 정책에 따라 비회원 시작 버튼은 표시하지 않는다.</p><div class="compare-grid">
+<figure><a href="assets/2026-11-03-login-google-3ffe639f/figma-dark-2438-6471.png"><img loading="lazy" src="assets/2026-11-03-login-google-3ffe639f/figma-dark-2438-6471.png" alt="로그인 · Dark Figma 기준 화면"></a><figcaption><strong>Figma 기준</strong>Figma Login Dark · <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2438-6471">노드 2438:6471</a></figcaption></figure>
+<figure><a href="assets/2026-11-03-login-google-3ffe639f/runtime-dark-current.png"><img loading="lazy" src="assets/2026-11-03-login-google-3ffe639f/runtime-dark-current.png" alt="로그인 · Dark 수정 후 또는 현 소스 실행 화면"></a><figcaption><strong>iOS 실행 화면</strong>현 소스 Login Dark</figcaption></figure>
+</div></section>
+<p>3번 Apple 프로필은 조사 단계이며 수정 후 실행 화면이 없다. 6번 탈퇴 계정 이동은 서버 응답에 따른 기능 이슈라 이 보고서에 화면 비교를 추가하지 않았다. 두 이슈의 근거는 위 표의 개별 보고서에서 확인할 수 있다.</p>
+<h2 id="section-3">다음 검증의 우선순위</h2>
+
+<ol>
+  <li>3번: 시험 Apple 계정에서 인증 응답의 이름 제공 여부, 로그인 요청의 nickname, 서버 응답, My Page 표시값을 같은 세션으로 연결해 확인한다. 사용자의 실제 계정/토큰은 문서에 기록하지 않는다.</li>
+  <li>6번·10번: 실제 두 기기 탈퇴 응답과 카카오톡 수신 이미지를 각각 검증한다. 모의 API·앱 내부 렌더 결과를 실제 통합 결과로 대체하지 않는다.</li>
+  <li>8번·12번: 재제보가 나온 배포 빌드/기기 조건을 확보해 현 소스 통과 결과와 차이를 재현한다.</li>
+  <li>UI 전체 화면: 현재 승인된 3탭·광고 미노출을 반영한 동일 상태·크기의 Figma 기준 또는 해당 차이에 대한 명시적 디자인 결정이 필요하다. 없는 상태를 임의로 추가하거나 현재 제품 구성을 되돌리지 않는다.</li>
+</ol>
+
+<p>이번 재점검에서 새 production 코드는 변경하지 않았다. 기존 이슈별 UI 수정의 통과 범위를 전체 완료로 확대하지 않는다.</p>
+    </article>
+  </main>
+  </body>
+  </html>

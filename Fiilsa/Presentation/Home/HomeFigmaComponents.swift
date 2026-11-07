@@ -331,12 +331,13 @@ struct HomeWeekStrip: View {
                         .clipShape(Circle())
                         .overlay(Circle().stroke(border(for: day), lineWidth: 1))
                         .overlay(alignment: .top) {
-                            if dayState(for: day) == .completed {
+                            if isComplete(day) {
                                 Image("home_completed_streak")
                                     .resizable()
                                     .scaledToFit()
                                     .frame(width: 18, height: 18)
                                     .offset(y: -10)
+                                    .accessibilityIdentifier("home.weekFlame.\(HomeCompletionDateKey.make(for: day, calendar: calendar))")
                             }
                         }
                 }
@@ -369,7 +370,7 @@ struct HomeWeekStrip: View {
     private func foreground(for date: Date) -> Color {
         switch dayState(for: date) {
         case .selected:
-            palette.primaryText.color
+            FillsaColor.gray700
         case .completed:
             FillsaColor.white
         case .default:
@@ -380,7 +381,7 @@ struct HomeWeekStrip: View {
     private func background(for date: Date) -> Color {
         switch dayState(for: date) {
         case .selected:
-            palette.cardBackground.color
+            FillsaColor.white
         case .completed:
             FillsaColor.purple01
         case .default:

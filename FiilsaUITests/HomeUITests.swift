@@ -2,6 +2,27 @@ import XCTest
 
 final class HomeUITests: XCTestCase {
     @MainActor
+    func testSelectedDayShowsFlameOnlyWhenTodayCompleted() throws {
+        for isCompleted in [false, true] {
+            for isDark in [false, true] {
+                let app = XCUIApplication()
+                app.launchArguments = ["-ui-testing-home"]
+                    + (isCompleted ? ["-ui-testing-home-selected-completed"] : [])
+                    + (isDark ? ["ui-testing-theme-dark"] : [])
+                app.launch()
+
+                XCTAssertTrue(app.buttons["home.quoteCard"].waitForExistence(timeout: 3))
+                let attachment = XCTAttachment(screenshot: app.screenshot())
+                attachment.name = "home-selected-\(isCompleted ? "completed" : "incomplete")-\(isDark ? "dark" : "light")-full-frame"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+                XCTAssertEqual(app.images["home.weekFlame.2026-08-16"].exists, isCompleted)
+                app.terminate()
+            }
+        }
+    }
+
+    @MainActor
     func testLocaleSwitchEdgeHitAreaDoesNotOpenTyping() throws {
         for isDark in [false, true] {
             let app = XCUIApplication()

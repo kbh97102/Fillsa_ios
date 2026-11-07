@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>선택된 iOS Notion QA 11건 · 진행 색인</title>
+  <style>
+    :root { color-scheme: light; --bg:#f4f6f8; --paper:#fff; --ink:#1b2731; --muted:#53636f; --line:#d9e2e8; --accent:#425ce0; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1320px; margin:auto; padding:36px 20px 72px; }
+    header,article { background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    header { padding:28px 32px; margin-bottom:16px; }
+    article { padding:10px 28px 28px; }
+    .eyebrow { margin:0; color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.09em; }
+    h1 { margin:4px 0 14px; font-size:clamp(25px,3vw,38px); line-height:1.25; }
+    p,li,td { overflow-wrap:anywhere; }
+    p,ul { margin:12px 0; }
+    ul { padding-left:22px; }
+    a { color:#2459a9; text-underline-offset:2px; }
+    a:hover { color:#153b82; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:3px; }
+    code { padding:2px 5px; border-radius:5px; background:#eef2f6; font-size:.89em; }
+    .meta { color:var(--muted); }
+    .table-wrap { overflow-x:auto; margin:20px 0; border:1px solid var(--line); border-radius:12px; }
+    table { width:100%; border-collapse:collapse; min-width:980px; }
+    th { position:sticky; top:0; background:#eaf0f8; color:#273d57; text-align:left; font-size:13px; letter-spacing:.02em; }
+    th,td { padding:14px 15px; border-bottom:1px solid var(--line); vertical-align:top; }
+    tbody tr:last-child td { border-bottom:0; }
+    tbody tr:nth-child(even) { background:#fafbfd; }
+    tbody tr:hover { background:#f3f6ff; }
+    td:first-child { width:56px; font-weight:800; color:var(--accent); }
+    td:nth-child(2) { width:31%; font-weight:650; }
+    td:nth-child(3) { width:34%; }
+    td:nth-child(4) { width:30%; }
+    td:nth-child(4) a { white-space:nowrap; }
+    footer { margin-top:14px; color:var(--muted); font-size:13px; }
+    @media (max-width:760px) {
+      main { padding:14px 10px 40px; }
+      header,article { padding:18px; }
+      .table-wrap { border:0; overflow:visible; }
+      table,tbody,tr,td { display:block; min-width:0; width:100%; }
+      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+      tbody tr { margin:0 0 12px; padding:13px 15px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+      tbody tr:nth-child(even) { background:#fff; }
+      td { padding:4px 0; border:0; }
+      td:first-child,td:nth-child(2),td:nth-child(3),td:nth-child(4) { width:100%; }
+      td:first-child::before { content:'이슈 '; }
+      td:nth-child(3)::before { content:'상태 · '; font-weight:700; color:var(--muted); }
+      td:nth-child(4)::before { content:'문서 · '; font-weight:700; color:var(--muted); }
+    }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header,article { border:0; padding:0; } .table-wrap { overflow:visible; } th { position:static; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">NOTION QA · iOS · 2026-11-06 SNAPSHOT</p>
+    <h1>열린 iOS QA 진행 색인</h1>
+    <p class="meta">2번을 제외한 11건의 현재 판단과 이슈별 계획·검증·보고서 링크</p>
+    <p><a href="2026-11-06-open-ios-qa-index.md">Markdown 원본</a> · <a href="2026-11-07-notion-figma-recheck.html">Notion 기획·Figma 재점검 HTML</a></p>
+  </header>
+  <article>
+<ul>
+  <li>기준: <code>QA Checklist</code> 데이터 소스 <code>20fe639f-c7a4-81a4-b822-000b5d57112e</code>, 2026-11-06 재조회. <code>Completed</code>가 아닌 14건 중 <code>Device</code>에 iOS가 명시된 12건에서 사용자가 2번 오전 9시 알림을 제외한 <strong>11건</strong>. 원래 번호는 Notion page ID 매핑을 위해 유지한다. 기존 보고서의 통과는 해당 컴포넌트·기능 범위이며 전체 Figma 화면 수용이나 실제 계정/서버 검증을 뜻하지 않는다.</li>
+  <li>현재 코드 기준: <code>c11ac42</code>. 이 색인은 이슈별 승인·설계·보고를 대체하지 않는다. Notion 상태는 변경하지 않았다.</li>
+  <li>2026-11-07 사용자가 “2번의 이슈는 들어오면 안 돼”라고 정정해 2번을 이 실행 색인에서 제거했다. 나머지 계획·QA·보고는 이슈별로 연결한다.</li>
+  <li>2026-11-07 Notion 실제 기획과 Figma 화면 14개·컴포넌트 5개를 다시 확인했다. 기존 기준 이미지가 있는 16개는 바이트 단위로 모두 일치했다. 사용자가 기존 데이터 폐기를 허용해 1번 데이터 보존은 완료 조건에서 제외했다.</li>
+</ul>
+
+<div class="table-wrap"><table>
+  <thead>
+    <tr>
+      <th>번호</th>
+      <th>Notion 이슈</th>
+      <th>현재 판단</th>
+      <th>이슈별 문서</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><a href="https://app.notion.com/p/Fiilsa-Fillsa-410e639fc7a48069be54f0fd36673026">Fiilsa → Fillsa</a> <code>410e639f-c7a4-8069-be54-f0fd36673026</code></td>
+      <td>번들·App Library·홈 아이콘 표시 통과; 데이터 보존은 사용자 결정으로 완료 조건 제외; Figma 전체 Blocked</td>
+      <td><a href="../screens/2026-11-06-app-name-410e639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-06-app-name-410e639f-plan.md">MD</a> · <a href="2026-11-06-app-name-410e639f-qa.md">QA</a> · <a href="2026-11-07-app-name-410e639f-report.html">AS-IS/TO-BE</a></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><a href="https://app.notion.com/p/40ee639fc7a480edbe72d76f93a2885f">Apple 로그인 후 My Page 프로필</a> <code>40ee639f-c7a4-80ed-be72-d76f93a2885f</code></td>
+      <td>조사 완료; 실제 Apple 계정·서버 응답 부재로 코드 원인 및 수정 Blocked</td>
+      <td><a href="../screens/2026-11-06-mypage-profile-40ee639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-06-mypage-profile-40ee639f-plan.md">MD</a> · <a href="2026-11-06-mypage-profile-40ee639f-research.html">조사 HTML</a></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><a href="https://app.notion.com/p/Home-40de639fc7a4803ca620ed225eba2a24">Home 연속필사 불꽃</a> <code>40de639f-c7a4-803c-a620-ed225eba2a24</code></td>
+      <td>v2 월간 todayCompleted 연결·Dark 선택 원 수정, 4상태 UI 1/1 통과; 전체 Figma 화면 Blocked</td>
+      <td><a href="../screens/2026-11-06-home-streak-40de639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-06-home-streak-40de639f-plan.md">MD</a> · <a href="2026-11-06-home-streak-40de639f-qa.md">QA</a> · <a href="2026-11-07-home-streak-40de639f-report.html">AS-IS/TO-BE</a></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><a href="https://app.notion.com/p/40ce639fc7a480d98604e6eb63559b74">My Page 탈퇴 팝업 딤</a> <code>40ce639f-c7a4-80d9-8604-e6eb63559b74</code></td>
+      <td>기존 수정·컴포넌트 검증 기록; 전체 화면 Blocked</td>
+      <td><a href="../screens/2026-11-03-mypage-resign-40ce639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-03-mypage-resign-40ce639f-plan.md">MD</a> · <a href="2026-11-03-mypage-resign-40ce639f-report.html">보고 HTML</a> · <a href="2026-11-03-mypage-resign-40ce639f-qa.md">QA</a></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><a href="https://app.notion.com/p/40ce639fc7a4808295c5e5d7a2fffaf2">탈퇴 계정 로그인 이동</a> <code>40ce639f-c7a4-8082-95c5-e5d7a2fffaf2</code></td>
+      <td>기존 가짜 HTTP 검증; 실제 두 기기·서버 Blocked</td>
+      <td><a href="../screens/2026-11-03-login-withdrawn-40ce639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-03-login-withdrawn-40ce639f-plan.md">MD</a> · <a href="2026-11-03-login-withdrawn-40ce639f-report.html">보고 HTML</a> · <a href="2026-11-03-login-withdrawn-40ce639f-qa.md">QA</a></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><a href="https://app.notion.com/p/40ce639fc7a4804a9d3cd4597ff8c6f2">My Page 아이콘·로고</a> <code>40ce639f-c7a4-804a-9d3c-d4597ff8c6f2</code></td>
+      <td>기존 표적 UI 검증; 전체 화면 Blocked</td>
+      <td><a href="../screens/2026-11-03-mypage-icons-40ce639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-03-mypage-icons-40ce639f-plan.md">MD</a> · <a href="2026-11-03-mypage-icons-40ce639f-report.html">보고 HTML</a> · <a href="2026-11-03-mypage-icons-40ce639f-qa.md">QA</a></td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><a href="https://app.notion.com/p/Home-40ce639fc7a4804981e2f4b81e2c775d">Home 한/A 터치 영역</a> <code>40ce639f-c7a4-8049-81e2-f4b81e2c775d</code></td>
+      <td>11월 4일 재제보 후 17e·SE 경계 탭 재검증 통과; 제보 배포본 미확인</td>
+      <td><a href="../screens/2026-11-03-home-locale-40ce639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-03-home-locale-40ce639f-plan.md">MD</a> · <a href="2026-11-03-home-locale-40ce639f-report.html">보고 HTML</a> · <a href="2026-11-03-home-locale-40ce639f-qa.md">QA</a></td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><a href="https://app.notion.com/p/textbox-408e639fc7a4804dbcacd70a077de99f">Calendar 캐릭터·카드</a> <code>408e639f-c7a4-804d-bcac-d70a077de99f</code></td>
+      <td>기존 표적 UI 검증; 전체 화면 Blocked</td>
+      <td><a href="../screens/2026-11-03-calendar-character-408e639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-03-calendar-character-408e639f-plan.md">MD</a> · <a href="2026-11-03-calendar-character-408e639f-report.html">보고 HTML</a> · <a href="2026-11-03-calendar-character-408e639f-qa.md">QA</a></td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td><a href="https://app.notion.com/p/408e639fc7a480d2a244f2918f3e034c">공유 화면</a> <code>408e639f-c7a4-80d2-a244-f2918f3e034c</code></td>
+      <td>기존 아이콘·내보내기 검증; 전체 화면·카카오톡 수신 Blocked</td>
+      <td><a href="../screens/2026-11-01-share-408e639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-01-share-408e639f-plan.md">MD</a> · <a href="2026-11-02-share-408e639f-report.html">보고 HTML</a> · <a href="2026-11-01-share-408e639f-qa.md">QA</a></td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td><a href="https://app.notion.com/p/3ffe639fc7a48056b876d1ab3e28f520">필사 결과 팝업</a> <code>3ffe639f-c7a4-8056-b876-d1ab3e28f520</code></td>
+      <td>기존 UI+TCA 검증; 실서버·전체 화면 Blocked</td>
+      <td><a href="../screens/2026-11-03-typing-result-3ffe639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-03-typing-result-3ffe639f-plan.md">MD</a> · <a href="2026-11-03-typing-result-3ffe639f-report.html">보고 HTML</a> · <a href="2026-11-03-typing-result-3ffe639f-qa.md">QA</a></td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td><a href="https://app.notion.com/p/3ffe639fc7a480b0b19cf56f597ddba9">로그인 Google·안내 정렬</a> <code>3ffe639f-c7a4-80b0-b19c-f56f597ddba9</code></td>
+      <td>11월 4일 재제보 후 17e·SE Light/Dark 중앙 정렬 재검증 통과; 제보 배포본 미확인</td>
+      <td><a href="../screens/2026-11-03-login-google-3ffe639f-plan.html">계획 HTML</a> · <a href="../screens/2026-11-03-login-google-3ffe639f-plan.md">MD</a> · <a href="2026-11-03-login-google-3ffe639f-report.html">보고 HTML</a> · <a href="2026-11-03-login-google-3ffe639f-qa.md">QA</a></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><code>Device</code>가 비어 있는 <a href="https://app.notion.com/p/26be639fc7a48046b4afe4cfb5bf0d98">로그인 시간 만료 팝업</a>은 본문·기존 수정 기록이 Android 경로를 가리킨다. <a href="https://app.notion.com/p/25de639fc7a480d48d47ea7d07663793">공지사항 화면 광고 배경색</a>은 본문·댓글이 비어 있고 iOS 플랫폼과 대상 Figma 노드가 없다. 둘 다 이번 “iOS 전부” 범위의 수정 대상으로 포함하지 않았다.</p>
+
+  </article>
+  <footer>이 문서는 2026-11-06 조회·검증 결과의 정적 기록입니다.</footer>
+</main>
+</body>
+</html>

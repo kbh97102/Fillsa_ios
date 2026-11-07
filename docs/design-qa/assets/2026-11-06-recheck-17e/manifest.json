@@ -1,0 +1,56 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "DA5CD954-EDED-49F7-9687-C81417E6E142.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "login-dark-full-frame_0_4046ACE9-B0F3-48A2-AB86-0274EE7E6857.png",
+        "timestamp" : 1793971169.68
+      }
+    ],
+    "testIdentifier" : "LoginDarkModeUITests/testDarkLoginShowsMemberButtonsWithoutGuestButton()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/LoginDarkModeUITests/testDarkLoginShowsMemberButtonsWithoutGuestButton"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "E485C62C-A638-45A0-BDBB-C440AE69531A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "login-light-full-frame_0_073BF082-49F7-4148-BD70-A3ADFEA23AD9.png",
+        "timestamp" : 1793971174.785
+      }
+    ],
+    "testIdentifier" : "LoginDarkModeUITests/testLightLoginShowsThreeProvidersAndLinkedTerms()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/LoginDarkModeUITests/testLightLoginShowsThreeProvidersAndLinkedTerms"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "E17E38D5-D2AD-4D6A-8D8F-F2D055CF660E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Home locale expanded hit area Dark full screen_0_10148BD5-3733-414F-B384-AB4DF37FD639.png",
+        "timestamp" : 1793971191.029
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "31DC34E5-F433-4D17-AAC1-27B60E413291.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Home locale expanded hit area Light full screen_0_C1DE6936-7C19-4385-9A2E-853EA55FB3DD.png",
+        "timestamp" : 1793971181.981
+      }
+    ],
+    "testIdentifier" : "HomeUITests/testLocaleSwitchEdgeHitAreaDoesNotOpenTyping()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/HomeUITests/testLocaleSwitchEdgeHitAreaDoesNotOpenTyping"
+  }
+]

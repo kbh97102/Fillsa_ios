@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1번 앱 표시 이름 · AS-IS/TO-BE</title>
+  <style>
+    :root { color-scheme: light; --ink:#182331; --muted:#526174; --line:#dce2e9; --paper:#fff; --accent:#165b50; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#f3f5f7; font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1280px; margin:auto; padding:48px 24px 80px; }
+    header { margin-bottom:28px; }
+    h1 { margin:8px 0 16px; font-size:clamp(28px,4vw,44px); line-height:1.25; }
+    h2 { margin:0 0 16px; font-size:25px; } h3 { margin-top:28px; }
+    a { color:#165caa; overflow-wrap:anywhere; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.1em; }
+    .meta, figcaption { color:var(--muted); font-size:14px; }
+    .notice { padding:16px 20px; border-left:4px solid #a96613; background:#fff6e4; }
+    .panel, article { margin-top:24px; padding:28px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    .comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .overview section { padding:16px; border:1px solid var(--line); border-radius:10px; }
+    .overview h3 { margin:0 0 8px; font-size:17px; }
+    .overview p { margin:0; }
+    figure { margin:0; padding:16px; border:1px solid var(--line); border-radius:10px; }
+    figure h3 { font-size:16px; margin:0 0 12px; }
+    img { display:block; max-width:100%; height:auto; margin:0 auto 12px; }
+    .table-wrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; text-align:left; }
+    th,td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; }
+    th { background:#f3f6f8; }
+    code { overflow-wrap:anywhere; } pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; background:#f3f6f8; }
+    .status { display:inline-block; border:1px solid var(--line); border-radius:6px; padding:3px 10px; font-weight:600; }
+    @media(max-width:800px) { main { padding:24px 16px 48px; } .comparison, .overview { grid-template-columns:1fr; } .panel, article { padding:20px; } }
+    @media print { body { background:white; } main { padding:0; } .panel,article { border-radius:0; } figure, tr { break-inside:avoid; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">NOTION QA 01 / AS-IS → TO-BE</div>
+    <h1>iOS 앱 표시 이름 Fiilsa → Fillsa</h1>
+    <p>Notion 제보의 앱 이름 철자를 iOS 설치 앱의 표시 이름에 반영했다.</p>
+    <p class="meta">2026-11-07 · Xcode 26.6 · iOS 26.4 QA 시뮬레이터 · 시작 HEAD <code>c11ac42</code></p>
+    <div class="notice"><strong>결과: 표시 이름 기능 통과, Figma 전체 화면 수용은 미완료.</strong> Debug·Release 번들, App Library, 홈 화면 아이콘 아래에서 <code>Fillsa</code>를 확인했다. 사용자가 기존 데이터 폐기를 허용해 데이터 연속성은 완료 조건에서 제외했다. 실제 데이터 삭제는 하지 않았다. Notion 상태는 변경하지 않았다.</div>
+  </header>
+  <section class="panel" aria-label="이슈 한눈에 보기">
+    <h2>이슈 한눈에 보기</h2>
+    <div class="overview">
+      <section><h3><a href="#notion-source">원본 이슈</a></h3><p>앱 아이콘 아래 이름이 <code>Fiilsa</code>.</p><p class="meta"><a href="#notion-comments">댓글 없음 확인</a></p></section>
+      <section><h3><a href="#issue-cause">이슈 원인</a></h3><p>표시 이름이 Xcode 타깃 이름 <code>Fiilsa</code>를 따라감.</p></section>
+      <section><h3><a href="#issue-solution">해결방법</a></h3><p>번들의 표시 이름 한 값만 <code>Fillsa</code>로 고정.</p><p class="meta"><a href="#code-changes">코드 변경 상세</a></p></section>
+      <section><h3><a href="#issue-comparison">AS-IS → TO-BE</a></h3><p>시스템 App Library 검색 결과 <code>Fiilsa</code> → <code>Fillsa</code>.</p></section>
+    </div>
+  </section>
+  <section class="panel" aria-label="선택 이슈와 승인 범위">
+    <h2>선택 이슈와 승인 범위</h2>
+    <p>Notion page ID <code>410e639f-c7a4-8069-be54-f0fd36673026</code>. [<a href="../screens/2026-11-06-app-name-410e639f-plan.html">계획 v1 HTML</a> / <a href="../screens/2026-11-06-app-name-410e639f-plan.md">Markdown</a>] 제시 후 사용자의 2026-11-07 “진행” 발언으로 iOS 표시 이름 한 값과 계획된 검증 한계를 승인받았다. Android 변경은 이 보고 범위에 없다.</p>
+    <div class="table-wrap"><table><thead><tr><th>이슈</th><th>구현</th><th>기능 검증</th><th>UI 검증</th><th>최종 상태</th></tr></thead><tbody><tr><td>1번 앱 표시 이름</td><td>한 값 수정</td><td>번들·App Library·홈 아이콘 통과</td><td>Figma 전체 Blocked</td><td>기능 통과, 전체 미완료</td></tr></tbody></table></div>
+  </section>
+  <article id="issue-410e639f">
+    <span class="status">표시 이름 통과 · 전체 미완료</span>
+    <h2>1번 · 앱 표시 이름</h2>
+    <p><a href="https://app.notion.com/p/Fiilsa-Fillsa-410e639fc7a48069be54f0fd36673026">Notion QA 원문</a></p>
+    <section id="notion-source">
+      <h3>Notion 원본 이슈</h3>
+      <p class="meta">생성 2026-11-06 09:06 UTC · 마지막 수정 2026-11-06 09:09 UTC · 재조회 2026-11-07 05:09 UTC. 본문 2블록, 추가 페이지 없음.</p>
+      <p>제목: “앱 이름 Fiilsa → Fillsa 변경”. 상태 <code>Not started</code>, 원문 우선순위 <code>높음</code>, Device <code>iOS, Android</code>, 화면·Category 미기재.</p>
+      <p>본문 첫 블록은 빈 문단이다. 둘째 블록은 캡션 없는 홈 화면 크롭 이미지다. 이미지에서 앱 아이콘 아래 <code>Fiilsa</code> 라벨이 보인다. 원문에 별도 재현 절차나 다른 텍스트는 없다.</p>
+      <figure><img src="assets/2026-11-06-app-name-410e639f/notion-attachment.png" alt="Notion 제보 당시 앱 아이콘 아래 Fiilsa 라벨"><figcaption>Notion 제보 당시 첨부 · 262×294px 크롭 · 이번 실행 AS-IS가 아님</figcaption></figure>
+    </section>
+    <section id="notion-comments"><h3>Notion 댓글</h3><p>2026-11-07 05:09 UTC에 페이지 및 본문 2블록의 댓글을 조회했다. <strong>댓글 없음</strong>을 확인했다.</p></section>
+    <h3>문제와 재현 조건</h3>
+    <p>iOS 26.4 QA 시뮬레이터의 설치 앱 번들에서 <code>CFBundleDisplayName=Fiilsa</code>를 확인했다. App Library에서 <code>Fiilsa</code>를 검색하면 같은 이름의 앱 결과가 표시됐다. 제보 첨부는 신고 당시 홈 화면 크롭이며 이번 AS-IS 캡처와 구분한다.</p>
+    <h3 id="issue-cause">이슈 원인</h3>
+    <p><code>Fiilsa/Info.plist</code>의 <code>CFBundleDisplayName</code>이 <code>$(PRODUCT_NAME)</code>이고 Debug·Release의 <code>PRODUCT_NAME</code>은 <code>$(TARGET_NAME)</code>이다. 타깃 이름 <code>Fiilsa</code>가 시스템 표시 이름으로 전달됐다. 이는 SwiftUI View/TCA 상태가 아닌 iOS 앱 번들 메타데이터이며 Android의 앱 표시 이름 리소스와 역할이 비슷하다.</p>
+    <h3 id="issue-solution">해결방법과 실제 수정</h3>
+    <p><a href="../../Fiilsa/Info.plist">Info.plist</a>에서 <code>CFBundleDisplayName</code>만 <code>Fillsa</code>로 지정했다. 번들 ID <code>kbhdev.Fiilsa</code>, 실행 파일 <code>Fiilsa</code>, 로그인 식별자와 앱 아이콘은 그대로다. 타깃·bundle ID까지 이름 바꾸는 대안은 설치 업데이트와 인증 경로에 영향을 주므로 선택하지 않았다. 새 아키텍처나 TCA action/effect는 필요하지 않았다.</p>
+    <h3 id="code-changes">코드 수준 변경 내역</h3>
+    <div class="table-wrap"><table><thead><tr><th>파일·심볼</th><th>수정 전 동작</th><th>수정 후 동작과 이유</th><th>호출자·계약·오류 처리 영향</th><th>코드·검증 증거</th></tr></thead><tbody><tr><td><a href="../../Fiilsa/Info.plist">Fiilsa/Info.plist</a> · <code>CFBundleDisplayName</code></td><td><code>$(PRODUCT_NAME)</code>을 해석해 시스템에 <code>Fiilsa</code> 제공</td><td>리터럴 <code>Fillsa</code> 제공. Figma 로고 철자와 Notion 목표에 맞춤</td><td>iOS가 설치 번들의 이름을 읽는다. Swift 호출자, 상태·이벤트, 데이터/API 계약, 오류 분기 변경 없음. 번들 ID 유지</td><td>Debug·Release 생성 Info.plist, App Library 전후 전체 캡처, <a href="2026-11-06-app-name-410e639f-qa.md">QA 기록</a></td></tr></tbody></table></div>
+    <p>처리 흐름: Xcode가 <code>Info.plist</code>를 번들에 포함 → iOS가 표시 이름을 읽음 → 시스템 앱 검색에 <code>Fillsa</code> 표시. 계획한 한 값 외의 제품 코드 변경은 없다.</p>
+    <h3 id="issue-comparison">수정 전 · 목표 기준 · 수정 후</h3>
+    <div class="comparison">
+      <figure><h3>AS-IS · 수정 전 실제 결과</h3><img src="assets/2026-11-06-app-name-410e639f/runtime-asis-app-library.png" alt="수정 전 App Library 검색 결과 Fiilsa"><figcaption>2026-11-07 · 설치 전 iOS 26.4 시뮬레이터 · 1170×2532px 전체 화면, 크롭 없음. 검색어와 결과가 <code>Fiilsa</code>.</figcaption></figure>
+      <figure><h3>Figma · 목표 기준</h3><img src="assets/2026-11-06-app-name-410e639f/figma-logo-2929-3725.png" alt="Figma 로고의 Fillsa 철자"><figcaption><a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-3725">로고 노드 2929:3725</a> · 180×150px. 이름 철자 근거이며 iOS Springboard 전체 프레임이 아니다.</figcaption></figure>
+      <figure><h3>TO-BE · 수정 후 실제 결과</h3><img src="assets/2026-11-06-app-name-410e639f/runtime-tobe-app-library.png" alt="수정 후 App Library 검색 결과 Fillsa"><figcaption>2026-11-07 · 업데이트 설치 후 같은 시뮬레이터 · 1170×2532px 전체 화면, 크롭 없음. 검색어와 결과가 <code>Fillsa</code>.</figcaption></figure>
+    </div>
+    <figure><h3>TO-BE · 홈 화면 아이콘 아래 실제 라벨</h3><img src="assets/2026-11-06-app-name-410e639f/runtime-tobe-home-icon.png" alt="iOS 홈 화면 앱 아이콘 아래 Fillsa 라벨"><figcaption>2026-11-07 06:00 UTC · 같은 iOS 26.4 시뮬레이터의 Springboard 전체 1170×2532px, 크롭 없음. 접근성 아이콘 이름도 <code>Fillsa</code>. 수정 전 홈 화면 전체 캡처는 없고 제보 크롭을 별도 원본으로 보존했다.</figcaption></figure>
+    <h3>검증 결과</h3>
+    <div class="table-wrap"><table><thead><tr><th>검증 항목</th><th>절차</th><th>실제 결과</th><th>증거·한계</th></tr></thead><tbody>
+      <tr><td>설정 문법</td><td><code>plutil -lint Fiilsa/Info.plist</code>, <code>git diff --check</code></td><td>Pass</td><td>문법·공백 검사</td></tr>
+      <tr><td>Debug·Release 빌드</td><td>시뮬레이터 destination 지정, 전역 <code>-sdk</code> 없이 <code>xcodebuild build</code></td><td>둘 다 종료 코드 0</td><td>기존 Swift 경고는 출력. 초반 <code>-sdk iphonesimulator</code> 빌드 3회는 SwiftSyntax 호스트 모듈 해석 실패; SDK 지정 제거 후 성공</td></tr>
+      <tr><td>생성 번들</td><td>두 빌드의 Info.plist를 <code>plutil -extract</code>로 확인</td><td>이름 <code>Fillsa</code>, ID <code>kbhdev.Fiilsa</code>, 실행 파일 <code>Fiilsa</code></td><td>실제 배포 서명 빌드는 미실행</td></tr>
+      <tr><td>시스템 표시·실행</td><td>같은 bundle ID로 설치, App Library 검색, Springboard 홈 캡처, <code>simctl launch</code></td><td><code>Fillsa</code> 표시·앱 시작 성공</td><td>App Library 전후 전체 캡처, 설치 후 홈 화면 전체 캡처·접근성 이름 확인</td></tr>
+      <tr><td>데이터 연속성</td><td>설치 전후 컨테이너 경로 확인</td><td>미검증 · 완료 조건 제외</td><td>경로가 달라졌고 설치 전 내용 스냅샷이 없어 보존 여부 판정 불가. 2026-11-07 사용자 결정에 따라 데이터 보존은 필수 조건이 아님</td></tr>
+    </tbody></table></div>
+    <p>UI 1차: 로고 철자와 시스템 검색 결과를 확인했고, 추가 홈 캡처에서 아이콘 아래 라벨도 통과했다. 전체 배경·status bar·시스템 surface를 같은 경계의 Figma 프레임과 비교할 수 없어 최종 assembled-screen은 <strong>Blocked</strong>. 추가 수정 라운드는 없었다.</p>
+    <h3>남은 항목과 다음 행동</h3>
+    <p>Figma 전체 화면 수용은 해당 시스템 화면 기준 프레임이 있어야 한다. 기존 데이터 보존은 사용자 결정으로 완료 조건에서 제외했다. Notion 상태·본문·댓글은 수정하지 않았다.</p>
+  </article>
+  <footer class="meta"><p><a href="../screens/2026-11-06-app-name-410e639f-plan.html">계획 HTML</a> · <a href="2026-11-06-app-name-410e639f-qa.md">QA 기록</a> · <a href="2026-11-06-open-ios-qa-index.html">선택된 11건 색인</a></p></footer>
+</main></body></html>

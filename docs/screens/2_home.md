@@ -1,5 +1,19 @@
 # [Home] `2.home`
 
+## 2026-11-07 · 4번 연속필사 데이터·Dark 선택 원 보정
+
+- Figma 파일: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X. Light 전체 [`2929:13556`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13556), Dark 전체 [`3039:26518`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3039-26518), 각각 360×821. 날짜 컴포넌트 [`3204:2435`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3204-2435). [Light 기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-home-light.png) · [Dark 기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-home-dark.png) · [날짜 기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-week-strip.png).
+- 컴포넌트/상태: 선택 날짜 `3204:2439`는 두 모드 모두 흰 원·보라 테두리·짙은 숫자, 비선택 연속필사 날짜 `3204:2445`는 보라 원·흰 숫자·불꽃, 미완료 날짜는 투명 원. 선택+완료는 Figma에 없으며 사용자가 승인한 흰 선택 원+불꽃으로 표시한다. 날짜 컴포넌트 후 전체 Home을 검증한다.
+- 데이터/상호작용: [Notion 연속필사 기획](https://www.notion.so/293e639fc7a480089621fa884d2d00c0)의 당일 완료 정의에 따라 [월간 API](https://www.notion.so/28de639fc7a4808c894bdfbf80b77f39)의 `todayCompleted`로 날짜별 원·불꽃을 결정한다. 주간 `completed`/`state`는 일반 필사 완료 및 명언 조회에만 쓴다. 월 경계 주간은 두 달 조회. 선택·주간 이동·조회 실패 상태도 확인한다.
+- [변경 계획](2026-11-06-home-streak-40de639f-plan.md) · [QA 기록](../design-qa/2026-11-06-home-streak-40de639f-qa.md) · [HTML 보고서](../design-qa/2026-11-07-home-streak-40de639f-report.html). 현재 검증 상태: 날짜 컴포넌트 부분 통과, Light/Dark 4상태 캡처 확인, 전체 화면 Blocked. 구체적 차이는 QA에 기록.
+
+## 2026-11-07 · 선택 날짜 연속필사 불꽃 QA · 이전 v1 기록
+
+- [Notion 40de639f 이슈](https://app.notion.com/p/Home-40de639fc7a4803ca620ed225eba2a24) · [계획 v1 Markdown](2026-11-06-home-streak-40de639f-plan.md) · [HTML](2026-11-06-home-streak-40de639f-plan.html) · [QA 기록](../design-qa/2026-11-06-home-streak-40de639f-qa.md) · [AS-IS/TO-BE 보고서](../design-qa/2026-11-07-home-streak-40de639f-report.html).
+- Figma 파일: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X. Light 전체 `2929:13556` / Dark 전체 `3039:26518`, 각 360×821. [Light 기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-home-light.png) · [Dark 기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-home-dark.png)은 시스템·하단 영역 포함. 날짜 줄 `3204:2435` [기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-week-strip.png).
+- 컴포넌트: 주간 완료 날짜 `2929:17161`/`3204:2445`는 보라 원+불꽃, 선택된 오늘 `3204:2439`는 흰 원+보라 테두리. 선택+완료 조합은 이 Figma 프레임에 없어 계획에서 사용자 결정을 요청한다. 표시 데이터는 회원 주간 응답의 `completed`/`state`와 선택 날짜다.
+- 대상 상태: Light/Dark의 선택+완료, 선택+미완료, 비선택+완료, 주간 조회 실패. 사용자 “진행”으로 승인한 선택+완료 조합의 불꽃 조건만 완료 데이터로 분리했다. Light/Dark 전체 캡처에서 선택 16일 위 18pt 불꽃을 확인했고 UI 테스트 1/1 통과. Home 회귀 55/56, 기존 툴팁 위치 실패 1건. 전체 Figma 기준과 런타임 크기·광고 영역 차이 및 Figma 조합 상태 부재로 최종 화면 수용은 Blocked.
+
 ## 2026-11-03 한영 전환 터치 영역 QA · 4번 진행 중
 
 - Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X

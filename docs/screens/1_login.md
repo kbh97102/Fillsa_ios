@@ -123,6 +123,8 @@ POST /api/v1/auth/login
 
 #### Apple 로그인 요청값
 
+- [2026-11-06 My Page 프로필 조사](../design-qa/2026-11-06-mypage-profile-40ee639f-research.md)에서 Apple 최초 승인 시점과 로그인 응답·표시 경로를 확인했다. 실제 계정·서버 재현은 하지 않았다.
+
 - `loginData.userData.oAuthProvider`: `"APPLE"`
 - `loginData.userData.oAuthId`: `ASAuthorizationAppleIDCredential.user` (`sub`)
 - `loginData.deviceData.osType`: `"IOS"`

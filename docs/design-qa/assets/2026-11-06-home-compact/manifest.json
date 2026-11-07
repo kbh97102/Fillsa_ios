@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9F28BE3B-66DD-4461-BE87-9525560CB329",
+        "deviceName" : "Fiilsa QA compact",
+        "exportedFileName" : "80345BC2-552A-4032-BFCD-37B1E351A2BC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Home locale expanded hit area Dark full screen_0_40876C47-6E68-4FEE-B586-9DEC80BA66C4.png",
+        "timestamp" : 1793971356.899
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9F28BE3B-66DD-4461-BE87-9525560CB329",
+        "deviceName" : "Fiilsa QA compact",
+        "exportedFileName" : "22F72B71-500E-497B-94E4-53D09BF53745.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Home locale expanded hit area Light full screen_0_5D557796-6C74-4919-83F9-7B1743AE476B.png",
+        "timestamp" : 1793971348.524
+      }
+    ],
+    "testIdentifier" : "HomeUITests/testLocaleSwitchEdgeHitAreaDoesNotOpenTyping()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/HomeUITests/testLocaleSwitchEdgeHitAreaDoesNotOpenTyping"
+  }
+]

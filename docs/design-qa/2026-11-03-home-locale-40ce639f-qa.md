@@ -56,3 +56,12 @@
 - 현재 `stage` 병합 커밋 `9a59c73`에서 Home UI 전체 20건 중 19건 통과, 1건 실패. 실패한 스트릭 tooltip 화살표 테스트는 [2026-10-11 기록](2026-10-11-member-only-qa.md)에 같은 82pt 대 90.33pt 차이로 이미 남아 있다. 스위치의 기존 좌·하단·카드 내부 테스트는 통과했다.
 - 경계 테스트에 오른쪽 6pt와 상단 좌표를 추가했다. 첫 상단 좌표는 `home.quoteCard`의 접근성 프레임 시작점을 보이는 카드 상단으로 오인해 스위치 상단보다 약 20pt 위를 눌렀다. 실제 카드 그림은 접근성 프레임보다 약 14pt 아래에서 시작한다. 따라서 첫 실패(`/tmp/Fiilsa-Reverify-04-edges.xcresult`)는 제품 결함의 증거가 아니다.
 - `home.localeSwitch`의 접근성 프레임 `(304.33, 141, 73.67, 45)`와 카드 프레임 `(20, 173.33, 350, 176)`을 확인했다. 보이는 스위치 상단은 약 153pt다. 상단 좌표를 카드 접근성 프레임 상단 -25pt, 곧 보이는 스위치 상단 -6pt로 고쳤다. 원래 제품 코드에서 Light/Dark 모두 좌·우·상·하단 전환, 카드 안쪽 필사 이동을 통과했다(`/tmp/Fiilsa-Reverify-04-original-corrected.xcresult`). 임시 제품 레이아웃 수정은 되돌렸다.
+
+## 2026-11-06 · 11월 4일 재제보 확인
+
+- Notion 페이지·댓글을 2026-11-06 13:22 UTC 재조회했다. SooJi가 2026-11-04 13:41 UTC “아직 iOS 에 적용되지 않은 것으로 보여 확인 부탁드립니다!”라고 적었다. 14:04 UTC의 두 번째 댓글은 Android에서 터치 반경은 반영됐고 “한영변환 토글 컬러가 디자인과 달라용”이라고 적는다. 본문 3문단·이미지 1개, 댓글 2건, `has_more=false`다. 두 댓글은 기존 11월 3일 보고 이후의 요구다.
+- 현재 HEAD `c11ac42`에서 Home은 `HomeLocaleSwitch(selected: $selectedLocale, expandsHomeHitArea: true)`를 사용한다. 버튼 라벨의 투명 padding은 왼쪽·오른쪽 8pt, 위 12pt, 아래 4pt이고 외부 음수 padding이 보이는 배치를 보존한다. 동일 컴포넌트를 쓰는 필사·문장 상세의 기본 호출에는 확장 옵션을 전달하지 않는다. 이번 재검증에서 제품 코드는 바꾸지 않았다.
+- iPhone 17e / iOS 26.4.1: `HomeUITests.testLocaleSwitchEdgeHitAreaDoesNotOpenTyping` 1건 통과. 테스트 내부의 Light/Dark 좌·우·상·하단 탭은 언어를 바꾸고 Home을 유지했으며 카드 안쪽 탭은 필사 입력으로 이동했다. [Light 전체](assets/2026-11-06-recheck-17e/31DC34E5-F433-4D17-AAC1-27B60E413291.png)·[Dark 전체](assets/2026-11-06-recheck-17e/E17E38D5-D2AD-4D6A-8D8F-F2D055CF660E.png), [manifest](assets/2026-11-06-recheck-17e/manifest.json), `/tmp/Fiilsa-QA-20261106-recheck-17e.xcresult`.
+- iPhone SE 3세대 / iOS 26.4.1: 같은 테스트 1건 통과, Light/Dark 경계·카드 탭을 확인했다. [Light 전체](assets/2026-11-06-home-compact/22F72B71-500E-497B-94E4-53D09BF53745.png)·[Dark 전체](assets/2026-11-06-home-compact/80345BC2-552A-4032-BFCD-37B1E351A2BC.png), [manifest](assets/2026-11-06-home-compact/manifest.json), `/tmp/Fiilsa-QA-20261106-home-compact.xcresult`.
+- 현재 Figma Home 스위치 `2929:13611`을 11월 6일 다시 추출했다. PNG SHA-256은 저장된 11월 3일 [기준 이미지](assets/2026-11-03-home-locale-40ce639f/figma-locale-2929-13611.png)와 동일하고, 둘 다 노란 캡슐이다. 현재 Home 런타임 캡슐도 노란색이다. 따라서 이 Home 노드와 현재 iOS 화면 사이의 색 차이는 확인되지 않았다. 색 댓글은 Android를 직접 언급하므로 이번 iOS Home 수정 범위로 확대하지 않는다.
+- 제보 기기의 실제 빌드 번호·기종·탭 좌표는 제공되지 않아 “iOS에 아직 미적용”의 배포본 원인은 확정하지 못했다. 기능 좌표는 현재 소스의 두 기기에서 통과했지만 Figma 전체 화면 360×821과 실행 화면 크기·데이터 차이로 조립 화면 최종 수용은 계속 `Blocked`다. Notion 상태·본문·댓글은 변경하지 않았다.

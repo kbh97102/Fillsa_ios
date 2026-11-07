@@ -32,6 +32,8 @@ struct HomeFeatureTests {
 
     @Test
     func weeklyRepositoryOmitsInitialEndDateAndUsesItOnOlderWindow() async throws {
+        // Xcode can repeat the suite; discard buffered requests from its previous run.
+        WeeklyRequestURLProtocol.requests = AsyncStream<URLComponents>.makeStream()
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [WeeklyRequestURLProtocol.self]
         let repository = DefaultHomeRepository(apiClient: APIClient(session: Session(configuration: configuration)))
@@ -77,6 +79,7 @@ struct HomeFeatureTests {
         state.isLoggedIn = true
         state.hasLoaded = true
         state.serverToday = "2026-08-12"
+        state.loadedStreakMonths = ["2026-08"]
         state.weeklyWindows[week.endDate] = week
         let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
             $0.homeUseCases.loadFeed = { _ in
@@ -108,6 +111,7 @@ struct HomeFeatureTests {
         state.isLoggedIn = true
         state.hasLoaded = true
         state.serverToday = current.endDate
+        state.loadedStreakMonths = ["2026-07", "2026-08"]
         state.weeklyWindows[current.endDate] = current
         let calls = AsyncStream<String>.makeStream()
         let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
@@ -130,7 +134,6 @@ struct HomeFeatureTests {
         await store.receive(.feedLoaded(1, .success(.member(older)))) {
             $0.feedRequestID = nil
             $0.weeklyWindows[older.endDate] = older
-            $0.completedWritingDates = ["2026-08-05"]
             $0.quote = older.day("2026-08-05")!.asDailyQuote
             $0.hasLoaded = true
             $0.isLoading = false
@@ -198,6 +201,7 @@ struct HomeFeatureTests {
         let streakGate = AsyncStream<Void>.makeStream()
         var state = HomeFeature.State()
         state.date = FillsaCalendarDateSupport.calendar.date(from: DateComponents(year: 2026, month: 8, day: 12))!
+        state.loadedStreakMonths = ["2026-08"]
         let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
             $0.homeUseCases.loadFeed = { endDate in
                 calls.continuation.yield(endDate ?? "omitted")
@@ -246,6 +250,7 @@ struct HomeFeatureTests {
         state.isLoading = true
         state.feedRequestID = 1
         state.nextFeedRequestID = 1
+        state.loadedStreakMonths = ["2026-08"]
         let selectedDate = FillsaCalendarDateSupport.calendar.date(byAdding: .day, value: -1, to: state.date)!
         let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
             $0.homeUseCases.loadDailyQuote = { _ in
@@ -314,7 +319,11 @@ struct HomeFeatureTests {
         let response = try! JSONDecoder().decode(MemberWeeklyQuoteResponse.self, from: Data("""
         {"startDate":"\(quoteDate)","endDate":"\(quoteDate)","days":[{"date":"\(quoteDate)","dayOfWeek":"TODAY","state":"today","dailyQuoteSeq":3}]}
         """.utf8))
-        let store = TestStore(initialState: HomeFeature.State()) {
+        var initialState = HomeFeature.State()
+        initialState.loadedStreakMonths = Set((-6...0).compactMap { offset in
+            FillsaCalendarDateSupport.calendar.date(byAdding: .day, value: offset, to: initialState.date)
+        }.map { String(FillsaCalendarDateSupport.quoteDateString(for: $0).prefix(7)) })
+        let store = TestStore(initialState: initialState) {
             HomeFeature()
         } withDependencies: {
             $0.loadingClient = loadingTestClient(registry)
@@ -462,6 +471,92 @@ struct HomeFeatureTests {
     @Test
     func selectedCompletedDayUsesSelectedAppearanceInsteadOfCompletedAppearance() {
         #expect(HomeWeekStripDayState.resolve(isSelected: true, isCompleted: true) == .selected)
+    }
+
+    @Test @MainActor
+    func homeFlamesFollowMonthlyTodayCompletedInsteadOfWeeklyCompleted() async throws {
+        let week = try JSONDecoder().decode(MemberWeeklyQuoteResponse.self, from: Data("""
+        {"startDate":"2026-08-10","endDate":"2026-08-16","days":[
+          {"date":"2026-08-10","dayOfWeek":"MONDAY","state":"done","completed":true,"dailyQuoteSeq":10},
+          {"date":"2026-08-11","dayOfWeek":"TUESDAY","state":"none","completed":false,"dailyQuoteSeq":11},
+          {"date":"2026-08-16","dayOfWeek":"SUNDAY","state":"today","dailyQuoteSeq":16}
+        ]}
+        """.utf8))
+        let month = try JSONDecoder().decode(MemberMonthlyQuoteResponse.self, from: Data("""
+        {"memberQuotes":[
+          {"dailyQuoteSeq":10,"quoteDate":"2026-08-10","quote":"A","author":"A","completed":true,"likeYn":"N","todayCompleted":false},
+          {"dailyQuoteSeq":11,"quoteDate":"2026-08-11","quote":"B","author":"B","completed":true,"likeYn":"N","todayCompleted":true}
+        ],"monthlySummary":{"typingCount":2,"likeCount":0,"streakCount":1}}
+        """.utf8))
+        var state = HomeFeature.State()
+        state.date = FillsaCalendarDateSupport.calendar.date(from: DateComponents(year: 2026, month: 8, day: 16))!
+        state.feedRequestID = 1
+        let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+            $0.calendarUseCases.loadMonth = { yearMonth in
+                #expect(yearMonth == "2026-08")
+                return month
+            }
+        }
+
+        await store.send(.feedLoaded(1, .success(.member(week)))) {
+            $0.feedRequestID = nil
+            $0.isLoggedIn = true
+            $0.serverToday = week.endDate
+            $0.weeklyWindows[week.endDate] = week
+            $0.quote = week.day("2026-08-16")!.asDailyQuote
+            $0.hasLoaded = true
+            $0.pendingStreakMonths = ["2026-08"]
+        }
+        await store.receive(.streakMonthLoaded("2026-08", .success(month))) {
+            $0.pendingStreakMonths = []
+            $0.loadedStreakMonths = ["2026-08"]
+            $0.completedWritingDates = ["2026-08-11"]
+        }
+        await store.finish()
+    }
+
+    @Test @MainActor
+    func visibleWeekAcrossMonthBoundaryLoadsBothMonths() async throws {
+        let week = try JSONDecoder().decode(MemberWeeklyQuoteResponse.self, from: Data("""
+        {"startDate":"2026-08-28","endDate":"2026-09-03","days":[
+          {"date":"2026-09-03","dayOfWeek":"THURSDAY","state":"today","dailyQuoteSeq":3}
+        ]}
+        """.utf8))
+        let emptyMonth = MemberMonthlyQuoteResponse(
+            memberQuotes: [], monthlySummary: MonthlySummaryData(typingCount: 0, likeCount: 0, streakCount: 0)
+        )
+        let septemberGate = AsyncStream<Void>.makeStream()
+        var state = HomeFeature.State()
+        state.date = FillsaCalendarDateSupport.calendar.date(from: DateComponents(year: 2026, month: 9, day: 3))!
+        state.feedRequestID = 1
+        let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+            $0.calendarUseCases.loadMonth = { yearMonth in
+                if yearMonth == "2026-09" {
+                    for await _ in septemberGate.stream {}
+                }
+                return emptyMonth
+            }
+        }
+
+        await store.send(.feedLoaded(1, .success(.member(week)))) {
+            $0.feedRequestID = nil
+            $0.isLoggedIn = true
+            $0.serverToday = week.endDate
+            $0.weeklyWindows[week.endDate] = week
+            $0.quote = week.day("2026-09-03")!.asDailyQuote
+            $0.hasLoaded = true
+            $0.pendingStreakMonths = ["2026-08", "2026-09"]
+        }
+        await store.receive(.streakMonthLoaded("2026-08", .success(emptyMonth))) {
+            $0.pendingStreakMonths = ["2026-09"]
+            $0.loadedStreakMonths = ["2026-08"]
+        }
+        septemberGate.continuation.finish()
+        await store.receive(.streakMonthLoaded("2026-09", .success(emptyMonth))) {
+            $0.pendingStreakMonths = []
+            $0.loadedStreakMonths = ["2026-08", "2026-09"]
+        }
+        await store.finish()
     }
 
     @Test
@@ -734,7 +829,7 @@ struct HomeFeatureTests {
     }
 
     @Test @MainActor
-    func weekSwipeLoadsCompletionDataOnceWithoutReplacingQuote() async throws {
+    func weekSwipeLoadsWeeklyQuoteDataOnceWithoutReplacingQuote() async throws {
         let calendar = FillsaCalendarDateSupport.calendar
         let selected = calendar.date(from: DateComponents(year: 2026, month: 8, day: 12))!
         let olderEnd = calendar.date(from: DateComponents(year: 2026, month: 8, day: 5))!
@@ -750,6 +845,7 @@ struct HomeFeatureTests {
         state.isLoggedIn = true
         state.hasLoaded = true
         state.serverToday = current.endDate
+        state.loadedStreakMonths = ["2026-07", "2026-08"]
         state.weeklyWindows[current.endDate] = current
         let calls = AsyncStream<String>.makeStream()
         let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
@@ -768,7 +864,6 @@ struct HomeFeatureTests {
         await store.receive(.visibleWeekLoaded(older.endDate, .success(.member(older)))) {
             $0.pendingWeekEndDates = []
             $0.weeklyWindows[older.endDate] = older
-            $0.completedWritingDates = ["2026-08-05"]
         }
         #expect(store.state.quote.dailyQuoteSeq == 12)
         await store.send(.weekSwipedToNewer) { $0.visibleWeekEndDate = selected }
@@ -778,7 +873,7 @@ struct HomeFeatureTests {
 }
 
 private final class WeeklyRequestURLProtocol: URLProtocol {
-    static let requests = AsyncStream<URLComponents>.makeStream()
+    static var requests = AsyncStream<URLComponents>.makeStream()
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }

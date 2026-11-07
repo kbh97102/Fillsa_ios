@@ -1,0 +1,44 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "0AB49419-CB71-4301-A016-A0441DF2B136.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "home-selected-completed-dark-full-frame_0_53B1F37A-0587-4B29-8838-301058A6C81F.png",
+        "timestamp" : 1794041602.621
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "4ED52045-2557-4FA1-B587-11BA24BE46F1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "home-selected-completed-light-full-frame_0_0641A43A-9BE5-4CAA-BD93-F4742717CAFC.png",
+        "timestamp" : 1794041597.779
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "B4A6ABCD-3C8C-4CDB-A09E-B0EC885DFA4F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "home-selected-incomplete-dark-full-frame_0_B1EDCF5B-D1C7-4BF7-9D50-9816FC00C4EA.png",
+        "timestamp" : 1794041593.031
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "3BBDA885-9104-47EA-8400-94D1C702903D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "home-selected-incomplete-light-full-frame_0_EA355666-1996-41BE-9FF0-C106B2CDD6FE.png",
+        "timestamp" : 1794041588.257
+      }
+    ],
+    "testIdentifier" : "HomeUITests/testSelectedDayShowsFlameOnlyWhenTodayCompleted()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/HomeUITests/testSelectedDayShowsFlameOnlyWhenTodayCompleted"
+  }
+]

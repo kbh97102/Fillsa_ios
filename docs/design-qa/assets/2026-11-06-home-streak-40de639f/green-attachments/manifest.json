@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "069DACF7-05C6-49AE-9B22-AF75D7A1F202.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "home-selected-completed-dark-full-frame_0_2BBA9918-47B8-45FC-95F7-32CFB14CB1A4.png",
+        "timestamp" : 1794030467.755
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9B78ECEC-FE02-4E25-982B-B323D537030C",
+        "deviceName" : "Fiilsa QA 20261103 fresh",
+        "exportedFileName" : "704B0395-FBA2-4537-90EA-82DF1A1F3263.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "home-selected-completed-light-full-frame_0_2EFC0CF6-83EE-4269-ABB4-257B9B080E6B.png",
+        "timestamp" : 1794030463.051
+      }
+    ],
+    "testIdentifier" : "HomeUITests/testSelectedCompletedDayShowsFlame()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/HomeUITests/testSelectedCompletedDayShowsFlame"
+  }
+]

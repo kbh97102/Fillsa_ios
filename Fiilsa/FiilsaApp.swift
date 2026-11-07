@@ -114,6 +114,9 @@ struct FiilsaApp: App {
             state.home.isStreakStateLoaded = true
             state.home.streakCount = 100
             state.home.completedWritingDates = ["2026-08-10", "2026-08-11"]
+            if arguments.contains("-ui-testing-home-selected-completed") {
+                state.home.completedWritingDates.insert("2026-08-16")
+            }
             if arguments.contains("-ui-testing-home-weekly-cache") {
                 let week = Self.homeUITestWeek
                 state.home.serverToday = week.endDate

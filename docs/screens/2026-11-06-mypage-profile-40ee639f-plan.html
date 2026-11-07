@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3번 · My Page 프로필 · 조사 계획 v2</title>
+  <style>
+    :root { color-scheme:light; --bg:#f5f7f8; --paper:#fff; --ink:#17242b; --muted:#51616b; --line:#dbe2e5; --accent:#2c645b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:40px 20px 72px; }
+    header,.panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:18px; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em; }
+    h1 { font-size:clamp(27px,4vw,42px); line-height:1.25; margin:10px 0; }
+    h2 { font-size:23px; line-height:1.3; margin:32px 0 12px; }
+    h3 { font-size:19px; }
+    p,li { overflow-wrap:anywhere; }
+    a { color:#1760a5; }
+    code { background:#eef2f4; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    .meta,figcaption { color:var(--muted); font-size:14px; }
+    .status { display:inline-block; background:#fff3d6; color:#634607; border:1px solid #f0d182; padding:5px 10px; border-radius:8px; font-weight:700; }
+    .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .proof figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fafcfc; }
+    .proof img { display:block; width:auto; max-width:100%; max-height:420px; margin:auto; object-fit:contain; }
+    .proof figcaption { margin-top:10px; }
+    .body h2 { border-top:1px solid var(--line); padding-top:25px; margin-top:38px; }
+    .body ul,.body ol { padding-left:25px; }
+    .body li { margin:8px 0; }
+    @media(max-width:760px) { main { padding:16px 10px 48px; } header,.panel { padding:18px; } .proof { grid-template-columns:1fr; } .proof img { max-height:360px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header,.panel { border:0; border-radius:0; } .proof img { max-height:220px; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">NOTION QA 03 · iOS · 조사만</div>
+    <h1>3번 · My Page 프로필 · 조사 계획 v2</h1>
+    <p>사용자 요청에 따라 Apple 이름 제공 시점과 서버·앱 데이터 경로를 읽기 전용으로 조사했습니다.</p>
+    <p><span class="status">v2 · 조사 완료 · 코드 수정 없음</span></p>
+    <p class="meta"><a href="https://app.notion.com/p/40ee639fc7a480edbe72d76f93a2885f">Notion 원본</a> · <a href="2026-11-06-mypage-profile-40ee639f-plan.md">Markdown 계획</a></p>
+  </header>
+  <section class="panel">
+    <h2>검토할 기준과 현재 증거</h2>
+    <div class="proof"><figure><img src="../design-qa/assets/2026-11-06-mypage-profile-40ee639f/notion-comment-attachment.png" alt="Notion 제보 당시 Dark My Page 전체 화면"><figcaption>Notion 제보 첨부 · 1170×2532px · 이름 영역은 노란 표시로 가려짐</figcaption></figure></div>
+  </section>
+  <nav class="panel" aria-label="계획 목차">
+    <h2>계획 목차</h2>
+    <ul><li><a href="#선택승인-기록">범위</a></li><li><a href="#문제as-isfigma-기준">근거</a></li><li><a href="#원인과-해결-설계--to-be">설계</a></li><li><a href="#검증완료-조건">검증</a></li></ul>
+  </nav>
+  <article class="panel body"><h1 id="3번--apple-로그인-후-my-page-프로필-정보--조사-계획-v2">3번 · Apple 로그인 후 My Page 프로필 정보 · 조사 계획 v2</h1>
+
+<h2 id="선택범위-기록">선택·범위 기록</h2>
+
+<ul>
+  <li>Notion: <a href="https://app.notion.com/p/40ee639fc7a480edbe72d76f93a2885f">마이페이지 &gt; 프로필</a>, page ID <code>40ee639f-c7a4-80ed-be72-d76f93a2885f</code>; 마지막 수정 2026-11-06 09:48 UTC. <code>In progress</code> / <code>높음</code> / iOS / 기능 / My page.</li>
+  <li>선택: 사용자 “ios wjsqn”(iOS 전부). v1 계획 제시 후 사용자 답변: “이건 자료조사만해서 올려줘 …”. <strong>v2 범위는 읽기·조사·보고만</strong>이며, 코드·계정 연결·Notion 상태는 변경하지 않는다. 코드 수정 승인 없음. 단계: 조사 보고 완료. 다음 행동: <a href="../design-qa/2026-11-06-mypage-profile-40ee639f-research.md">독립 조사 보고</a> 제공. 실제 원인 확정은 시험 계정·서버 응답 증거가 생기면 별도 요청으로 재개한다.</li>
+  <li>2026-11-07 후속: 사용자가 2번을 제외한 수정 완료를 요청했다. Notion 본문·댓글·마지막 수정 시각은 그대로다. 서버의 빈 nickname 덮어쓰기 수정은 기록돼 있으나 실제 배포·제보 계정 요청/응답이 없다. iOS 코드 원인을 특정할 증거가 없어 추측 수정은 하지 않는다. 실제 값이 확보되면 독립 수정 계획 v3를 만든다.</li>
+  <li><a href="2026-11-06-mypage-profile-40ee639f-plan.html">검토용 HTML</a> · <a href="../design-qa/assets/2026-11-06-mypage-profile-40ee639f/notion-comment-attachment.png">제보 첨부</a>.</li>
+</ul>
+
+<h2 id="원문문제">원문·문제</h2>
+
+<ul>
+  <li>SooJi의 2026-11-04 04:19 UTC 댓글: “[iOS] - 마이페이지\n애플계정으로 로그인했을 때, 프로필에 정보가 나오지 않고 있습니다”. 첨부 Dark My Page 전체 화면(1170×2532px)은 이름 영역을 노란 표시로 가려 실제 표시 문자열을 판독할 수 없다.</li>
+  <li>Notion 본문은 iOS가 Apple 프로필 이미지를 받지 않고 nickname만 보낸다고 하며, Apple이 이름을 최초 승인 시 한 번만 주기 때문에 서버가 재로그인의 빈 nickname으로 기존 이름을 덮어쓰던 부분을 수정했다고 기록한다. 이 서버 변경의 배포·실행 결과는 미확인이다.</li>
+  <li>확인할 질문: Apple의 이름 제공 시점, Android Google 선로그인과 Apple 로그인 계정 관계, iOS 요청·응답·로컬 저장·화면 표시 중 빈 값이 처음 생기는 지점.</li>
+</ul>
+
+<h2 id="조사-설계와-근거">조사 설계와 근거</h2>
+
+<ol>
+  <li>Apple 공식 인증 문서로 최초 승인/후속 로그인 이름 제공 조건을 확인한다. Apple 연결 삭제·재승인은 사용자 계정 상태를 바꾸므로 실행하지 않는다.</li>
+  <li>현재 리비전 <code>c11ac42568cc82d24a60bfbd6be2428ba1263870</code>의 Apple/Google SDK 결과 → <code>POST /api/v1/auth/login</code> 요청 → <code>LoginResponse</code> → 로컬 저장 → <code>MyPageFeature</code> → <code>MyPageLoginSection</code> 경로를 읽고 계약을 정리한다.</li>
+  <li>Android Google 선로그인 가설은 iOS 요청에 공통 계정 키·이메일·연동 토큰이 있는지 확인한다. 서버의 계정 병합 정책·실제 응답은 백엔드 코드/로그가 없으면 추론으로 구분한다. Android UI나 자산은 iOS UI 판단에 사용하지 않는다.</li>
+  <li>제보 첨부와 Notion 본문/댓글, 코드·공식 문서 근거를 독립 조사 보고서 Markdown·HTML에 남긴다. 실제 계정 이름·이메일·토큰·Apple ID는 기록하지 않는다.</li>
+</ol>
+
+<h2 id="완료-조건과-제한">완료 조건과 제한</h2>
+
+<ul>
+  <li>세 가설(Apple 미제공, 서버 빈 응답/계정 분리, 앱 저장·표시 실패)을 구분할 최소 증거를 명시한다. 확정 사실·가능성·미검증을 나눈다.</li>
+  <li>읽기 전용 조사이므로 AS-IS/TO-BE 수정 보고나 Figma UI Pass를 만들지 않는다. 실제 Apple 계정·서버 트래픽을 실행하지 않으므로 제보 원인 확정은 하지 않는다.</li>
+  <li>추후 코드/UI 수정 요청이 오면 독립 v3 계획과 필요한 Figma 상태를 검토한다. 현재 <a href="5_mypage.md">My Page 화면 계획</a>의 회원 카드 구조와 <a href="1_login.md">로그인 계획</a>의 요청 계약을 참조한다.</li>
+</ul>
+</article>
+  <footer class="meta">2026-11-07 재검토: 실제 Apple 계정·서버 응답 증거 부재로 코드 수정 Blocked. 앱 코드·계정·Notion 상태는 변경하지 않았습니다.</footer>
+</main></body>
+</html>
