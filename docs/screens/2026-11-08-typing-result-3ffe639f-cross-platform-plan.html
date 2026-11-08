@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11번 필사 결과 팝업 · 수정 계획 v2</title>
+  <style>
+    :root { color-scheme:light; --bg:#f5f7f8; --paper:#fff; --ink:#17242b; --muted:#51616b; --line:#dbe2e5; --accent:#2c645b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:40px 20px 72px; }
+    header,.panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:18px; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em; }
+    h1 { font-size:clamp(27px,4vw,42px); line-height:1.25; margin:10px 0; }
+    h2 { font-size:23px; line-height:1.3; margin:32px 0 12px; }
+    h3 { font-size:19px; }
+    p,li { overflow-wrap:anywhere; }
+    a { color:#1760a5; }
+    code { background:#eef2f4; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    .meta,figcaption { color:var(--muted); font-size:14px; }
+    .status { display:inline-block; background:#fff3d6; color:#634607; border:1px solid #f0d182; padding:5px 10px; border-radius:8px; font-weight:700; }
+    .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .proof figure { margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fafcfc; }
+    .proof img { display:block; width:auto; max-width:100%; max-height:420px; margin:auto; object-fit:contain; }
+    .proof figcaption { margin-top:10px; }
+    .body h2 { border-top:1px solid var(--line); padding-top:25px; margin-top:38px; }
+    .body ul,.body ol { padding-left:25px; }
+    .body li { margin:8px 0; }
+    @media(max-width:760px) { main { padding:16px 10px 48px; } header,.panel { padding:18px; } .proof { grid-template-columns:1fr; } .proof img { max-height:360px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } header,.panel { border:0; border-radius:0; } .proof img { max-height:220px; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">NOTION QA 11 · Android 저장 결과</div>
+    <h1>11번 필사 결과 팝업 · 수정 계획 v2</h1>
+    <p><strong>원인:</strong> <code>TypingViewModel.kt:213-252</code>가 날짜 대신 진입 시 읽은 <code>currentStreak</code>로 분기하며 ‘필사 완료!’ 종류가 없음. <strong>수정:</strong> <code>POST /typing</code> 성공 → <code>GET /daily.completed</code> → 과거 날짜면 <code>GET /member-streaks.isTodayWritten</code>으로 네 팝업 결정.</p>
+    <p><span class="status">v2 · 사용자 진행 승인 · 부분 검증 완료, 최종 UI Blocked</span></p>
+    <p class="meta"><a href="https://app.notion.com/p/3ffe639fc7a48056b876d1ab3e28f520">Notion 원본</a> · <a href="2026-11-08-typing-result-3ffe639f-cross-platform-plan.md">Markdown 계획</a></p>
+  </header>
+  <section class="panel">
+    <h2>검토할 기준과 현재 증거</h2>
+    <div class="proof"><figure><img src="../design-qa/assets/2026-11-08-cross-platform-typing-result/android-incomplete-live-device.png" alt="Android 실기기 · 미완료 저장"><figcaption>Android 실기기 · 미완료 저장</figcaption></figure><figure><img src="../design-qa/assets/2026-11-03-typing-result-3ffe639f/figma-completed-new-light-3566-2674.png" alt="Figma 목표 · 일반 완료 Light"><figcaption>Figma 목표 · 일반 완료 Light</figcaption></figure><figure><img src="../design-qa/assets/2026-11-08-cross-platform-typing-result/figma-completed-dark-3566-2808.png" alt="Figma 목표 · 일반 완료 Dark"><figcaption>Figma 목표 · 일반 완료 Dark</figcaption></figure></div>
+  </section>
+  <nav class="panel" aria-label="계획 목차">
+    <h2>계획 목차</h2>
+    <ul><li><a href="#section-1">어떤 API 응답을 볼까</a></li><li><a href="#section-2">바꿀 코드와 검증</a></li></ul>
+  </nav>
+  <article class="panel body"><p><strong>승인 기록:</strong> 사용자가 8번·11번 계획을 함께 본 후 “진행”이라고 답했다. 11번은 아래 Android 저장 결과 분기·네 번째 팝업 범위를 승인한 것으로 기록한다. 실제 회원 계정 경로는 사용자가 제외했다. 8번과 구현·QA·보고는 독립적으로 관리한다.</p><p><strong>원인:</strong> Android <code>TypingViewModel.kt:213-252</code>는 저장한 문장의 날짜를 보지 않고, 화면 진입 때 읽은 <code>currentStreak &gt; 0</code>으로 팝업을 고른다. 그래서 과거 날짜에 ‘연속 필사 완료!’가 나오고 오늘 날짜에 ‘오늘도 이어서…’가 나올 수 있다. <code>TypingResultKind</code>에는 ‘필사 완료!’ 종류도 없다.</p><p><strong>수정:</strong> 저장 성공 뒤 <strong>서버가 확정한 해당 날짜의 <code>completed</code></strong>와 <strong>오늘 작성 여부 <code>isTodayWritten</code></strong>를 새로 읽어 네 팝업 중 하나를 고른다. <code>currentStreak</code>는 팝업 분기에 쓰지 않는다.</p><h2 id="section-1">어떤 API 응답을 볼까</h2><p>1. <code>POST /api/v2/member-quotes/{dailyQuoteSeq}/typing</code>에 입력 <code>typingKorQuote</code>·<code>typingEngQuote</code>를 보낸다. 성공 응답 <code>TypingSaveResponse(memberQuoteSeq, completedChanged, todayCompletedChanged)</code>는 저장 성공 확인에 사용한다. <code>*Changed</code>는 <strong>상태가 바뀌었는지</strong>라서 재저장 때 <code>false</code>일 수 있다. 완료 상태 자체로 해석하지 않는다.</p><p>2. POST 성공 후 <code>GET /api/v2/member-quotes/daily?quoteDate=YYYY-MM-DD</code>를 호출한다. 응답 <code>MemberQuoteDay.dailyQuoteSeq</code>가 저장한 문장과 같은지 확인하고 <strong><code>completed</code></strong>를 읽는다. <code>completed=false</code>면 ‘필사가 완료되지 않았어요.’다.</p><p>3. 화면의 <code>DailyQuoteDto.quoteDate</code>를 기기 로컬 오늘 날짜(<code>LocalDate.now()</code>)와 비교한다. <code>completed=true</code>이고 <code>quoteDate</code>가 오늘이면 ‘연속 필사 완료!’다. 과거 날짜면 <code>GET /api/v1/member-streaks</code>의 <strong><code>isTodayWritten</code></strong>를 새로 읽는다. <code>true</code>는 ‘필사 완료!’, <code>false</code>는 ‘오늘도 이어서 필사를 해주세요!’다.</p><p>4. POST 또는 후속 GET이 실패하거나 문장 ID가 다르면 <strong>성공 팝업을 띄우지 않고</strong> 현재 공통 오류 처리로 보낸다. 결과 확인 전에 <code>currentStreak</code> 캐시로 추정하지 않는다.</p><pre><code>getResponse(postTypingUseCase(seq, request)) ?: return@launch // 저장 성공 확인
+val day = getResponse(getMemberQuoteDayUseCase(quoteDate)) ?: return@launch
+if (day.dailyQuoteSeq != seq) { emitError(CommonError.DefaultError); return@launch }
+val todayWritten = if (day.completed &amp;&amp; quoteDate != today) {
+    getMemberStreakResponse()?.isTodayWritten
+        ?: run { emitError(CommonError.DefaultError); return@launch }
+} else false
+val result = when {
+    !day.completed -&gt; Incomplete
+    quoteDate == today -&gt; Streak
+    todayWritten -&gt; Completed
+    else -&gt; Continue
+}
+emitEffect(ShowDialog(result))</code></pre><p><strong>비회원:</strong> POST API가 없으므로 기존 로컬 저장과 입력 문장 일치 여부를 쓴다. 오늘 문장을 완성했을 때만 로컬 <code>setTodayTypingComplete()</code>를 호출한다. 과거 문장 완료에는 오늘 기록을 새로 만들지 않고, 저장 후 로컬 오늘 작성 상태를 다시 읽고 오늘 기록이 없으면 <code>false</code>로 보아 같은 네 분기로 결정한다.</p><h2 id="section-2">바꿀 코드와 검증</h2><p>• <code>TypingViewModel.kt</code>: <code>GetMemberQuoteDayUseCase</code> 주입, POST→GET daily→필요 시 GET streaks 순서, 날짜 기반 분기, 비회원 과거 날짜의 오늘 streak 오기록 수정. <code>GetMemberStreaksUseCase</code>는 현재 화면 진입 시 읽은 캐시가 아니라 저장 후 새 응답을 사용한다.</p><p>• <code>DialogData.kt</code>·<code>TypingResultDialog.kt</code>·debug Preview: <code>Completed</code> 결과, ‘필사 완료!’ 제목과 Figma 인사 캐릭터 추가. Light <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3566-2674">Figma <code>3566:2674</code></a>, Dark <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3566-2808">Figma <code>3566:2808</code></a>. 기존 세 팝업은 유지한다.</p><p>• <code>TypingSaveOutcomeTest.kt</code>: 오늘 완료, 과거 완료+오늘 작성, 과거 완료+오늘 미작성, 미완료, 재저장(<code>*Changed=false</code>), POST/GET 실패, 중복 탭, 비회원 과거 날짜를 고정 날짜로 검증한다. Android CLI Preview Light/Dark를 Figma와 비교하고 Galaxy 실기기 미완료 경로를 재검증한다. iOS 시뮬레이터 네 결과 UI XCTest는 현재 통과했다.</p><p>• <a href="https://app.notion.com/p/3ffe639fc7a48056b876d1ab3e28f520">Notion 원문·댓글</a> · <a href="../design-qa/2026-11-08-typing-result-cross-platform-report.html">이번 테스트와 화면 증거</a>. iOS 기존 <code>TypingFeature.swift:157-165</code>도 POST 저장 후 서버의 해당 날짜 <code>completed</code>를 확인하고 과거 날짜에 오늘 작성 상태를 조회한다.</p><p><strong>상태:</strong> 계획 v2 승인 범위의 Android 수정·단위 11/11·Galaxy 비회원 미완료/오늘 완료·일반 완료 Light/Dark Preview 검증 완료. 실제 회원 계정 저장은 사용자 요청으로 제외했고, 일반 완료 조립 런타임 및 전체 Figma 화면 수용은 Blocked. <a href="../design-qa/2026-11-08-typing-result-cross-platform-report.html">사후 보고서</a>에 실제 증거와 한계를 기록했다. API 계약은 기존 <code>FillsaApi.kt:95-106</code>, <code>TypingSaveResponse.kt:7-11</code>, <code>MemberQuoteDay.kt:8-45</code>, <code>MemberStreakResponse.kt:6-9</code>로 확인했다. Notion은 <code>In progress</code>다.</p></article>
+  <footer class="meta">2026-11-08 · 사용자의 진행 승인 후 8번·11번 코드 수정. 11번 단위·비회원 실기기·Preview 검증, 회원 실서버·전체 Figma Blocked · Notion In progress.</footer>
+</main></body>
+</html>

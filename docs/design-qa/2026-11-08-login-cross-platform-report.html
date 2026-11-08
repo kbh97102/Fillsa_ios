@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12번 로그인 Google·안내 정렬 · 2026-11-08 교차 플랫폼 QA</title><style>body{margin:0;background:#f5f7f8;color:#19252b;font:16px/1.65 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:1150px;margin:auto;padding:25px 16px 50px}header,section{background:white;border:1px solid #dce3e6;border-radius:13px;padding:20px;margin:0 0 14px}h1{font-size:29px;margin:.2em 0}h2{font-size:20px;margin:.2em 0 10px}a{color:#165b9a}code{background:#eef2f4;padding:2px 4px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.summary div,.shot{background:#f9fbfb;border:1px solid #dce3e6;border-radius:9px;padding:12px}.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.shot img{width:100%;max-height:560px;object-fit:contain}.shot figcaption{font-size:14px}figure{margin:0}th,td{border:1px solid #dce3e6;padding:8px;vertical-align:top}table{border-collapse:collapse;width:100%}small{color:#52636b}@media(max-width:750px){.summary,.shots{grid-template-columns:1fr}main{padding:10px}}</style></head><body><main><header><small>Notion QA 12 · 3ffe639f-c7a4-80b0-b19c-f56f597ddba9 · 2026-11-08 재조회 · In progress</small><h1>로그인 Google·안내 정렬</h1><p><a href="https://app.notion.com/p/3ffe639fc7a480b0b19cf56f597ddba9">Notion 원본</a> · <a href="2026-11-03-login-google-3ffe639f-report.html">이전 상세 보고서</a></p><p>iOS: iPhone 17e / iOS 26.5 시뮬레이터, 현재 소스 Debug 빌드. Android: Galaxy S25 Ultra / Android 17 연결 실기기, 1.0.35(29) Debug APK. 계정 경로는 사용자 요청으로 제외. 이번 재검증에서 제품 코드 변경 없음.</p><div class="summary"><div><b>1. 이슈 원문</b><p>‘구글 계정으로 시작하기’ 누락, Fillsa 로고 TO-BE 교체, 이용약관·개인정보 처리방침 링크 미적용. 후속 댓글은 iOS와 Android의 ‘로그인 후, 나만의 필사를…’ 안내 중앙 정렬 오류를 제보했습니다.</p></div><div><b>2. 원인</b><p>기존 iOS Google 버튼 제외 정책과 안내 문구가 왼쪽 확장 프레임에 놓인 문제가 이전 수정에서 해결됐습니다. 재제보 당시의 정확한 배포 빌드·기기는 기록되지 않아 그 원인은 확정할 수 없습니다.</p></div><div><b>3. 해결</b><p>이번 회차 코드 변경 없음. 현재 iOS 시뮬레이터 Light/Dark 로그인 UI XCTest 2건과 Android 실기기 로그인 화면을 확인했습니다.</p></div><div><b>4. 실행 증거</b><p>아래 기기/시뮬레이터 전체 화면 캡처 참조. 사용자 요청에 따라 실제 Google/Apple/Kakao 로그인·약관 URL 외부 브라우저 도달은 실행하지 않았습니다.</p></div></div></header><section><h2>원문과 이번 판정</h2><p><b>Notion 원문·댓글 발췌</b> (본문이 비어 있으면 첫 댓글):</p><blockquote style="white-space:pre-line;border-left:3px solid #5365ff;padding:8px 13px;background:#f7f8ff">‘구글 계정으로 시작하기’ 누락됨
+Fillsa 로고 이미지 ‘TO-BE’ 이미지로 변경필요!
+이용약관, 개인정보 처리방침 → 링크 기능 미적용</blockquote><p>원문·댓글 핵심: ‘구글 계정으로 시작하기’ 누락, Fillsa 로고 TO-BE 교체, 이용약관·개인정보 처리방침 링크 미적용. 후속 댓글은 iOS와 Android의 ‘로그인 후, 나만의 필사를…’ 안내 중앙 정렬 오류를 제보했습니다. Notion 페이지와 이전 상세 보고서에 제보 첨부·작성 시각·댓글 전문을 연결했습니다. 이번 재조회 결과는 원문과 대조했으며 Notion 본문·댓글·상태는 변경하지 않았습니다.</p><table><tr><th>플랫폼</th><th>결과</th></tr><tr><td>iOS 시뮬레이터</td><td>부분 통과 · Light/Dark Google 버튼·안내·링크 요소 XCTest 2건 통과</td></tr><tr><td>Android 실기기</td><td>부분 통과 · 실기기 로그인 화면 Google 버튼·안내 시각 확인</td></tr></table><p><b>완료 제한:</b> 사용자 요청에 따라 실제 Google/Apple/Kakao 로그인·약관 URL 외부 브라우저 도달은 실행하지 않았습니다.</p></section><section><h2>변경 사항과 코드 수준 근거</h2><ul><li>이번 2026-11-08 회차에 제품 코드 변경 없음. 아래는 현재 실행한 빌드의 기존 구현 또는 확인된 미해결 지점입니다.</li><li><code>Fiilsa/Presentation/Login/LoginView.swift:54-60 → multilineTextAlignment(.center), 최대 너비 중앙 frame</code></li><li><code>Fiilsa/Presentation/Login/LoginView.swift:76-79 → Google 버튼</code></li><li><code>Fiilsa/Presentation/Login/LoginAgreementText.swift:14-15 → 약관·개인정보 링크</code></li></ul><p><a href="assets/2026-11-08-ios-simulator/test-summary.txt">iOS XCTest 원본 로그 발췌</a>. iOS 빌드 <code>xcodebuild ... CODE_SIGNING_ALLOWED=NO build</code> 성공. 표적 XCUITest 11건 중 최초 Calendar 1건은 시스템 알림 권한 팝업 간섭으로 실패했고, 팝업을 닫은 동일 Calendar 재실행은 1/1 통과했습니다. Android 캡처는 <code>adb exec-out screencap -p</code>로 연결 실기기에서 얻었습니다. Fixture 화면은 실제 서버 저장 증거로 취급하지 않습니다.</p></section><section><h2>AS-IS · Figma · TO-BE 실행 화면</h2><p>AS-IS는 제보 당시 화면 또는 이전 보고서의 수정 전 실행 화면입니다. 이번 이미지는 현재 빌드 재검증입니다. 해당 화면의 Figma 노드와 목표 캡처는 <a href="2026-11-03-login-google-3ffe639f-report.html">이전 상세 보고서</a>에 있습니다. 서로 다른 기기 크기·데이터의 전체 화면을 픽셀 단위 동일 판정하지 않았습니다.</p><div class="shots"><figure class="shot"><img src="assets/2026-11-08-ios-simulator/screenshots/login-light-full-frame.png" alt="iOS Light"><figcaption>iOS Light · 기존 수정 증거와 2026-11-08 재검증 화면은 캡션으로 구분</figcaption></figure><figure class="shot"><img src="assets/2026-11-08-ios-simulator/screenshots/login-dark-full-frame.png" alt="iOS Dark"><figcaption>iOS Dark · 기존 수정 증거와 2026-11-08 재검증 화면은 캡션으로 구분</figcaption></figure><figure class="shot"><img src="assets/2026-11-08-cross-platform-login/android-login-device.png" alt="Android 실기기"><figcaption>Android 실기기 · 기존 수정 증거와 2026-11-08 재검증 화면은 캡션으로 구분</figcaption></figure></div></section><section><h2>현재 소스 발췌</h2><p>아래 줄은 2026-11-08 재검증 당시 소스입니다. 이번 회차의 diff가 아니라 기존 구현 또는 미해결 분기의 근거입니다.</p><h3>iOS · <code>Fiilsa/Presentation/Login/LoginView.swift:52-81</code></h3><pre style="overflow:auto;background:#f2f5f7;padding:12px;border-radius:8px;font:12px/1.5 ui-monospace,monospace">  52                         .padding(.top, max(0, 162 - proxy.safeAreaInsets.top))
+  53
+  54                     Text(&quot;로그인 후, 나만의 필사를 안전하게 저장할 수 있습니다.&quot;)
+  55                         .font(FillsaTypography.body2)
+  56                         .foregroundStyle(FillsaColor.onBackground1)
+  57                         .multilineTextAlignment(.center)
+  58                         .lineSpacing(5)
+  59                         .frame(minHeight: 48)
+  60                         .frame(maxWidth: .infinity, alignment: .center)
+  61                         .fixedSize(horizontal: false, vertical: true)
+  62                         .padding(.top, 10)
+  63
+  64                     VStack(spacing: 12) {
+  65                         LoginButton(icon: .apple, text: &quot;애플 계정으로 시작하기&quot;,
+  66                                     backgroundColor: colorScheme == .dark ? .white : FillsaColor.gray700,
+  67                                     textColor: colorScheme == .dark ? FillsaColor.gray700 : .white,
+  68                                     isDarkMode: colorScheme == .dark, accessibilityIdentifier: &quot;login.apple&quot;) {
+  69                             viewStore.send(.appleTapped)
+  70                         }
+  71                         LoginButton(icon: .kakao, text: &quot;카카오 계정으로 시작하기&quot;,
+  72                                     backgroundColor: Color(hex: 0xFFE600), textColor: Color(hex: 0x371D1E),
+  73                                     isDarkMode: colorScheme == .dark, accessibilityIdentifier: &quot;login.kakao&quot;) {
+  74                             viewStore.send(.kakaoTapped)
+  75                         }
+  76                         LoginButton(icon: .google, text: &quot;구글 계정으로 시작하기&quot;,
+  77                                     backgroundColor: Color(hex: 0xEEEEEF), textColor: FillsaColor.gray700,
+  78                                     isDarkMode: colorScheme == .dark, accessibilityIdentifier: &quot;login.google&quot;) {
+  79                             viewStore.send(.googleTapped)
+  80                         }
+  81                     }</pre><h3>iOS · <code>Fiilsa/Presentation/Login/LoginAgreementText.swift:12-20</code></h3><pre style="overflow:auto;background:#f2f5f7;padding:12px;border-radius:8px;font:12px/1.5 ui-monospace,monospace">  12     private var agreement: AttributedString {
+  13         var text = AttributedString(&quot;로그인 시, 이용약관 및 개인정보 처리방침에 동의하는 것으로 간주됩니다.&quot;)
+  14         for (title, url) in [(&quot;이용약관&quot;, &quot;https://www.fillsa.com/terms/&quot;),
+  15                              (&quot;개인정보 처리방침&quot;, &quot;https://www.fillsa.com/privacy/&quot;)] {
+  16             if let range = text.range(of: title) {
+  17                 text[range].link = URL(string: url)
+  18                 text[range].underlineStyle = .single
+  19                 text[range].font = FillsaTypography.subtitle2
+  20             }</pre></section></main></body></html>

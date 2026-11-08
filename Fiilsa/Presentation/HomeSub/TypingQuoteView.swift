@@ -88,7 +88,7 @@ struct TypingQuoteView: View {
 
             Spacer()
 
-            HomeLocaleSwitch(selected: $selectedLocale)
+            HomeLocaleSwitch(selected: $selectedLocale, expandsHitArea: true)
                 .accessibilityIdentifier("typing.locale")
         }
         .frame(maxWidth: .infinity)

@@ -18,7 +18,7 @@ enum HomeLocaleType {
 
 struct HomeLocaleSwitch: View {
     @Binding var selected: HomeLocaleType
-    var expandsHomeHitArea = false
+    var expandsHitArea = false
 
     var body: some View {
         Button {
@@ -31,17 +31,17 @@ struct HomeLocaleSwitch: View {
             .padding(.horizontal, 3)
             .padding(.vertical, 4)
             .background(Capsule().fill(FillsaColor.yellow02))
-            .padding(EdgeInsets(top: expandsHomeHitArea ? 12 : 0,
-                                leading: expandsHomeHitArea ? 8 : 0,
-                                bottom: expandsHomeHitArea ? 4 : 0,
-                                trailing: expandsHomeHitArea ? 8 : 0))
+            .padding(EdgeInsets(top: expandsHitArea ? 12 : 0,
+                                leading: expandsHitArea ? 8 : 0,
+                                bottom: expandsHitArea ? 4 : 0,
+                                trailing: expandsHitArea ? 8 : 0))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .padding(EdgeInsets(top: expandsHomeHitArea ? -12 : 0,
-                            leading: expandsHomeHitArea ? -8 : 0,
-                            bottom: expandsHomeHitArea ? -4 : 0,
-                            trailing: expandsHomeHitArea ? -8 : 0))
+        .padding(EdgeInsets(top: expandsHitArea ? -12 : 0,
+                            leading: expandsHitArea ? -8 : 0,
+                            bottom: expandsHitArea ? -4 : 0,
+                            trailing: expandsHitArea ? -8 : 0))
         .accessibilityIdentifier("home.localeSwitch")
         .accessibilityValue(selected == .kor ? "kor" : "eng")
     }

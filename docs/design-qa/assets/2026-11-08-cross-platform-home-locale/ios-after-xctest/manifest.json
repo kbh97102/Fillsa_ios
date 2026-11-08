@@ -1,0 +1,50 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C575CAE5-1D12-48CD-B435-0433FE3786E6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-locale-edges-dark-full-frame_0_D527C0DE-2596-44EC-92AB-7BEBF8A53AD3.png",
+        "timestamp" : 1794138724.91
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "F274C9A5-89B3-4540-9CC8-4B8D8849B73D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-locale-edges-light-full-frame_0_14645859-71AF-4018-B774-6BE2BC22ECDB.png",
+        "timestamp" : 1794138716.541
+      }
+    ],
+    "testIdentifier" : "TypingLayoutUITests/testLocaleSwitchVisibleEdgesStayOnTypingScreen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingLayoutUITests/testLocaleSwitchVisibleEdgesStayOnTypingScreen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B621305B-EE48-496D-B458-8ED5A6A4FF9A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Home locale expanded hit area Dark full screen_0_3E150AC0-86CF-4CA1-A79D-3244FA09EA81.png",
+        "timestamp" : 1794138761.446
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "37478CBC-F858-4D67-88CA-7B713EAA9308.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Home locale expanded hit area Light full screen_0_0F6C13B8-148C-4FA6-9F22-921AC0613308.png",
+        "timestamp" : 1794138753.155
+      }
+    ],
+    "testIdentifier" : "HomeUITests/testLocaleSwitchEdgeHitAreaDoesNotOpenTyping()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/HomeUITests/testLocaleSwitchEdgeHitAreaDoesNotOpenTyping"
+  }
+]

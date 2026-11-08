@@ -1,0 +1,73 @@
+
+> Configure project :presentation
+The google-services Gradle plugin needs to be applied on a project with com.android.application or com.android.dynamic-feature.
+
+> Task :compose-util:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compose-util:preBuild UP-TO-DATE
+> Task :compose-util:preDebugBuild UP-TO-DATE
+> Task :compose-util:generateDebugResValues UP-TO-DATE
+> Task :compose-util:generateDebugResources UP-TO-DATE
+> Task :compose-util:packageDebugResources UP-TO-DATE
+> Task :compose-util:parseDebugLocalResources UP-TO-DATE
+> Task :compose-util:generateDebugRFile UP-TO-DATE
+> Task :compose-util:compileDebugKotlin UP-TO-DATE
+> Task :compose-util:javaPreCompileDebug UP-TO-DATE
+> Task :compose-util:compileDebugJavaWithJavac NO-SOURCE
+> Task :compose-util:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :compose-util:processDebugJavaRes UP-TO-DATE
+> Task :domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :domain:preBuild UP-TO-DATE
+> Task :domain:preDebugBuild UP-TO-DATE
+> Task :domain:generateDebugBuildConfig UP-TO-DATE
+> Task :domain:generateDebugResValues UP-TO-DATE
+> Task :domain:generateDebugResources UP-TO-DATE
+> Task :domain:packageDebugResources UP-TO-DATE
+> Task :domain:parseDebugLocalResources UP-TO-DATE
+> Task :domain:generateDebugRFile UP-TO-DATE
+> Task :domain:compileDebugKotlin UP-TO-DATE
+> Task :domain:javaPreCompileDebug UP-TO-DATE
+> Task :domain:compileDebugJavaWithJavac UP-TO-DATE
+> Task :domain:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :domain:processDebugJavaRes UP-TO-DATE
+> Task :presentation:preBuild UP-TO-DATE
+> Task :presentation:preDebugBuild UP-TO-DATE
+> Task :compose-util:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :domain:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :presentation:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :presentation:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :presentation:generateDebugResValues UP-TO-DATE
+> Task :presentation:generateDebugResources UP-TO-DATE
+> Task :presentation:packageDebugResources UP-TO-DATE
+> Task :presentation:parseDebugLocalResources UP-TO-DATE
+> Task :presentation:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :presentation:generateDebugBuildConfig UP-TO-DATE
+> Task :presentation:generateDebugRFile UP-TO-DATE
+> Task :presentation:javaPreCompileDebug UP-TO-DATE
+> Task :presentation:preDebugUnitTestBuild UP-TO-DATE
+> Task :presentation:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :presentation:generateDebugUnitTestStubRFile
+> Task :presentation:kspDebugKotlin
+> Task :presentation:kaptGenerateStubsDebugKotlin
+> Task :presentation:kaptDebugKotlin SKIPPED
+
+> Task :presentation:compileDebugKotlin
+w: file:///Users/gangbohun/AndroidStudioProjects/Fillsa/presentation/src/main/java/com/arakene/presentation/viewmodel/TypingViewModel.kt:102:13 'when' is exhaustive so 'else' is redundant here.
+
+> Task :presentation:compileDebugJavaWithJavac UP-TO-DATE
+> Task :presentation:processDebugJavaRes UP-TO-DATE
+> Task :presentation:transformDebugClassesWithAsm
+> Task :presentation:bundleLibCompileToJarDebug
+> Task :presentation:bundleLibRuntimeToJarDebug
+> Task :presentation:kspDebugUnitTestKotlin
+> Task :presentation:kaptGenerateStubsDebugUnitTestKotlin
+> Task :presentation:kaptDebugUnitTestKotlin SKIPPED
+> Task :presentation:compileDebugUnitTestKotlin
+> Task :presentation:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :presentation:hiltAggregateDepsDebugUnitTest UP-TO-DATE
+> Task :presentation:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :presentation:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :presentation:transformDebugUnitTestClassesWithAsm
+> Task :presentation:testDebugUnitTest
+
+BUILD SUCCESSFUL in 6s
+48 actionable tasks: 12 executed, 36 up-to-date

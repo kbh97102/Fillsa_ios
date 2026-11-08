@@ -30,6 +30,14 @@
 | 명언 카드 | `2929:13642` | 카드 내부 필사 이동과 스위치 경계 | `HomeView` 스위치 아래 | Light/Dark 기능 통과, 시각 부분 통과 |
 | 전체 Home | `2929:13556`, `3039:26518` | 본문·시스템/하단 영역 조립 | `AppView` | 기기·데이터 차이로 Blocked |
 
+### 2026-11-08 후속 범위 · 홈/필사 한/A 터치 영역
+
+- [승인·수정 계획 v6](2026-11-08-home-locale-40ce639f-cross-platform-plan.md) · [iOS QA](../design-qa/2026-11-08-home-locale-40ce639f-qa.md) · [교차 플랫폼 보고](../design-qa/2026-11-08-home-locale-cross-platform-report.html). iOS/Android 터치 코드를 수정하고 표적 실행 검증을 마쳤다. 전체 Figma 화면 수용과 Notion 상태는 `In progress`.
+- Figma 파일: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X. 홈 Light/Dark `2929:13556`/`3039:26518`, 홈 토글 `2929:13611` 60×28pt. 필사 Light/Dark [`2929:17920`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-17920)/[`3087:28815`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3087-28815), 필사 토글 [`2929:18075`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-18075)/[`3087:28821`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3087-28821) 70×36pt. [필사 Light 토글 기준](../design-qa/assets/2026-11-08-cross-platform-home-locale/figma-typing-toggle-light-2929-18075.png) · [Dark 토글 기준](../design-qa/assets/2026-11-08-cross-platform-home-locale/figma-typing-toggle-dark-3087-28821.png).
+- 사용자 승인 Figma 예외: “필사화면 토글 디자인을 홈화면과 동일하게 하자 지금보니 색상이 다르네.” 필사 토글은 Figma 원본의 연보라 70×36pt 대신 홈과 동일한 노란 60×28pt 디자인을 적용한다. 현재 실행 화면은 이미 홈 스타일이므로 표시 변경은 하지 않는다.
+- 컴포넌트 책임: `HomeLocaleSwitch`는 한/A 선택·터치, `HomeView`는 노란 토글과 카드 경계, `TypingQuoteView.topSection`은 같은 노란 토글과 뒤로가기·입력 영역을 조립한다. 대상 상태는 한/영 선택 × Light/Dark, 필사 키보드 표시/숨김, 각 화면의 가장자리 탭이다.
+- 수정 후 `HomeView`와 `TypingQuoteView`가 모두 `expandsHitArea: true`를 전달한다. 필사 경계 탭 XCTest를 Light/Dark에 추가해 2/2 표적 테스트가 통과했다. 수정 전 같은 좌표도 전환됐으므로 제보 오탭 재현은 미확정이다. 승인된 스타일 예외를 제외한 전체 화면 Figma 최종 수용은 Blocked다.
+
 ## 2026-11-01 · 주간 날짜 좌우 스크롤 QA
 
 - Notion [Home 날짜 영역 좌우 스크롤](https://app.notion.com/p/Home-407e639fc7a48023a54fece5aa7bb156), ID `407e639f-c7a4-8023-a54f-ece5aa7bb156`.
@@ -421,6 +429,10 @@ GET /api/v1/member-quotes/{dailyQuoteSeq}/typing
 - QA: [2026-10-25 기록](../design-qa/2026-10-25-ios-qa.md). 팝업 4종 연결 및 Light/Dark 동작 검증 완료. 전체 프레임·폰트 차이로 최종 시각 수용은 Blocked.
 
 ### 저장 팝업 구현 및 검증 · 2026-10-25
+
+#### 2026-11-08 후속 QA 11 · Android 날짜별 결과 분기
+
+- [승인 계획 v2 HTML](2026-11-08-typing-result-3ffe639f-cross-platform-plan.html) · [Markdown](2026-11-08-typing-result-3ffe639f-cross-platform-plan.md) · [AS-IS/TO-BE 보고서](../design-qa/2026-11-08-typing-result-cross-platform-report.html). Android는 저장 성공 뒤 해당 날짜 완료와 오늘 작성 여부를 새로 읽어 네 결과로 분기한다. iOS는 기존 TCA 분기와 Light/Dark 4종 시뮬레이터 UI fixture를 확인했다. 회원 실서버와 전체 Figma 화면 수용은 Blocked.
 
 #### 2026-11-03 후속 QA 7 · 제목과 연속 완료 캐릭터
 

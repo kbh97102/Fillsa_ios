@@ -1,5 +1,18 @@
 # Development Progress
 
+## 2026-11-08 · Notion 11번 필사 결과 팝업 교차 플랫폼 수정
+
+- [계획 v2](screens/2026-11-08-typing-result-3ffe639f-cross-platform-plan.md) 승인 후 Android 저장 결과 분기를 POST 성공→해당 날짜 GET daily.completed→과거 완료 때 GET member-streaks.isTodayWritten으로 변경하고 일반 완료 팝업/Figma 인사 캐릭터를 추가했다. Android 단위 11/11, Galaxy 비회원 미완료·오늘 영어 문장 연속 완료·확인 후 홈 복귀 통과. 일반 완료 Light/Dark 카드 Preview와 iOS 시뮬레이터 4종 UI fixture를 확인했다. [AS-IS/TO-BE 보고서](design-qa/2026-11-08-typing-result-cross-platform-report.html) · [Android QA](../../../AndroidStudioProjects/Fillsa/docs/design-qa/2026-11-08-typing-result-3ffe639f-qa.md). 회원 실서버와 일반 완료 조립 화면/전체 Figma는 사용자 계정 경로 제외 및 fixture 차이로 Blocked. Notion In progress 유지.
+
+## 2026-11-08 · Notion 8번 한/A 토글 교차 플랫폼 수정
+
+- 사용자 “필사화면 토글 디자인을 홈화면과 동일하게 하자”와 “진행” 승인 후 [계획 v6](screens/2026-11-08-home-locale-40ce639f-cross-platform-plan.md)에 따라 iOS 필사에도 기존 홈의 투명 터치 패딩을 적용하고, Android `LocaleSwitch`의 클릭 modifier를 내부 패딩 앞으로 옮겼다. Android 필사 토글은 홈의 노란 색·글꼴·패딩을 사용한다. iOS iPhone 17e 시뮬레이터 Home·Typing Light/Dark 경계 XCTest 2/2 통과, Android Galaxy S25 Ultra 실기기 Home·Typing Light 네 방향 탭 및 카드 진입 통과. [iOS QA](design-qa/2026-11-08-home-locale-40ce639f-qa.md) · [AS-IS/TO-BE HTML](design-qa/2026-11-08-home-locale-cross-platform-report.html). iOS 수정 전 같은 좌표는 전환돼 간헐적 제보 오탭은 미재현이며, 전체 Figma 화면 수용·Android Dark 실기기·문장 상세 실화면은 Blocked. Notion 상태는 변경하지 않았다.
+
+## 2026-11-08 · Notion 잔여 11건 교차 플랫폼 재검증
+
+- 사용자가 iOS 검증을 시뮬레이터로 전환하고 계정 경로를 이번 범위에서 제외했다. iPhone 17e/iOS 26.5 시뮬레이터 현재 소스 빌드 성공, 표적 XCTest 11건 중 10건 통과·1건은 첫 실행 알림 팝업 간섭으로 실패한 뒤 같은 Calendar 테스트 1/1 재실행 통과. 공유 사진 저장 테스트는 최초 Photos 권한 팝업 직후 성공 문구 단언 실패, 권한 허용 후 1/1 재실행 통과. 두 실행 모두 Photos JPEG가 생성되고 해시가 일치하며 모서리는 사각형임을 확인했다. Android Galaxy S25 Ultra/Android 17 연결 실기기에서 현재 1.0.35 APK를 실행해 홈·달력·공유·로그인·미완료 저장 팝업 등을 캡처했다.
+- 1번 앱 이름은 Android 앱 정보와 iOS 시뮬레이터 Springboard 아이콘 라벨 모두 `Fillsa`로 확인했다. 8번 Android 한/A 캡슐 가장자리 터치 실패, 11번 Android 완료 날짜 분기 결함은 남아 있다. 3·6번 계정 경로와 5·7번 Android 회원 부분은 사용자 제외 범위다. [11건 결과 색인](design-qa/2026-11-06-open-ios-qa-index.md) · [1번 교차 플랫폼 QA](design-qa/2026-11-08-app-name-cross-platform-qa.md). 이번 재검증에서 제품 코드와 Notion 상태는 변경하지 않았다.
+
 ## 2026-11-07 · Home 연속필사 날짜 데이터·Dark 선택 원 v2
 
 - [Notion 당일 연속필사 기획](https://www.notion.so/293e639fc7a480089621fa884d2d00c0)에 맞춰 Home 불꽃 날짜를 주간 일반 완료에서 월간 `todayCompleted`로 바꿨다. 보이는 7일의 월 경계 두 달 조회와 월별 캐시를 추가했고, Figma Dark `3039:26518`의 선택 날짜 원을 흰색·보라 테두리·짙은 숫자로 고쳤다. 당일/일반 완료 불일치와 월 경계 등 Home 단위 테스트 최종 실행 통과, 선택 미완료/완료 × Light/Dark UI 테스트 1/1 통과 및 전체 캡처 4개 확보. 반복 실행에서 주간 API 테스트가 이전 요청을 읽던 문제는 스트림 초기화로 해결했다. 2026-11-07 실제 iPhone에서 오늘 필사를 저장해 완료 팝업·Home 불꽃을 확인했고, 월간 API 200에서 `todayCompleted`가 false→true로 바뀐 것을 확인했다. [독립 QA](design-qa/2026-11-06-home-streak-40de639f-qa.md) · [AS-IS/TO-BE HTML](design-qa/2026-11-07-home-streak-40de639f-report.html). 전체 화면은 Figma와 기기 크기·광고 영역 차이로 Blocked, 원 제보 당시 서버 값은 미확정.

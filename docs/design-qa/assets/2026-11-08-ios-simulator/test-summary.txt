@@ -1,0 +1,45 @@
+2026-11-08 iPhone 17e / iOS 26.5 simulator · current source Debug · Xcode 26.6
+테스트 결과는 Xcode 원본 로그에서 Test Case / Executed / TEST 줄만 발췌. 최초 실패도 보존.
+
+## 표적 UI 11건 최초 실행
+Test Case '-[FiilsaUITests.CalendarUITests testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances]' failed (16.223 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 16.223 (16.224) seconds
+Test Case '-[FiilsaUITests.HomeUITests testLocaleSwitchEdgeHitAreaDoesNotOpenTyping]' passed (15.813 seconds).
+Test Case '-[FiilsaUITests.HomeUITests testSelectedDayShowsFlameOnlyWhenTodayCompleted]' passed (18.260 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 34.074 (34.076) seconds
+Test Case '-[FiilsaUITests.LoginDarkModeUITests testDarkLoginShowsMemberButtonsWithoutGuestButton]' passed (3.890 seconds).
+Test Case '-[FiilsaUITests.LoginDarkModeUITests testLightLoginShowsThreeProvidersAndLinkedTerms]' passed (4.726 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 8.616 (8.618) seconds
+Test Case '-[FiilsaUITests.MyPageUITests test_memberAccountDeletionDimsBottomNavigationInBothAppearances]' passed (15.186 seconds).
+Test Case '-[FiilsaUITests.MyPageUITests test_memberDarkFramePresence]' passed (5.691 seconds).
+Test Case '-[FiilsaUITests.MyPageUITests test_memberLightFramePresence]' passed (5.698 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 26.576 (26.578) seconds
+Test Case '-[FiilsaUITests.ShareUITests testShareFullFrameLightAndDark]' passed (17.018 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 17.018 (17.019) seconds
+Test Case '-[FiilsaUITests.TypingResultUITests testDarkResultsAndConfirmation]' passed (40.224 seconds).
+Test Case '-[FiilsaUITests.TypingResultUITests testLightResultsAndConfirmation]' passed (40.210 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 80.435 (80.437) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 182.942 (182.957) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 182.942 (182.958) seconds
+** TEST FAILED **
+
+## Calendar 알림 권한 창 제거 후 재실행
+Test Case '-[FiilsaUITests.CalendarUITests testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances]' passed (13.978 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.978 (13.980) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.978 (13.981) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.978 (13.982) seconds
+** TEST SUCCEEDED **
+
+## Share Photos 권한 최초 실행
+Test Case '-[FiilsaUITests.ShareUITests testSavingImageToPhotos]' failed (16.051 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 16.051 (16.053) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 16.051 (16.054) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 16.051 (16.055) seconds
+** TEST FAILED **
+
+## Share Photos 권한 허용 후 재실행
+Test Case '-[FiilsaUITests.ShareUITests testSavingImageToPhotos]' passed (6.020 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 6.020 (6.021) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 6.020 (6.022) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 6.020 (6.023) seconds
+** TEST SUCCEEDED **

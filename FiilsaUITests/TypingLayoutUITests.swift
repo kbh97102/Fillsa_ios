@@ -2,6 +2,43 @@ import XCTest
 
 final class TypingLayoutUITests: XCTestCase {
     @MainActor
+    func testLocaleSwitchVisibleEdgesStayOnTypingScreen() throws {
+        for theme in ["light", "dark"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-ui-testing-home", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+                + (theme == "dark" ? ["ui-testing-theme-dark"] : [])
+            app.launch()
+            let card = app.buttons["home.quoteCard"]
+            XCTAssertTrue(card.waitForExistence(timeout: 5))
+            card.tap()
+
+            let toggle = app.buttons["typing.locale"]
+            XCTAssertTrue(toggle.waitForExistence(timeout: 3))
+            XCTAssertEqual(toggle.value as? String, "kor")
+            let bounds = toggle.frame
+            let visibleLeft = bounds.minX + (bounds.width > 65 ? 8 : 0)
+            let visibleTop = bounds.minY + (bounds.height > 30 ? 12 : 0)
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            let points: [(String, CGFloat, CGFloat)] = [
+                ("left", visibleLeft - 5, visibleTop + 14),
+                ("right", visibleLeft + 65, visibleTop + 14),
+                ("top", visibleLeft + 30, visibleTop - 6),
+                ("bottom", visibleLeft + 30, visibleTop + 30),
+            ]
+            for (index, point) in points.enumerated() {
+                origin.withOffset(CGVector(dx: point.1, dy: point.2)).tap()
+                XCTAssertEqual(toggle.value as? String, index.isMultiple(of: 2) ? "eng" : "kor", "\(theme) \(point.0) edge")
+                XCTAssertTrue(app.staticTexts["오늘의 문장을 따라 써주세요."].exists)
+            }
+
+            capture(app, "typing-locale-edges-\(theme)-full-frame")
+            XCTAssertTrue(app.buttons["뒤로가기"].isHittable)
+            XCTAssertTrue(app.keyboards.firstMatch.exists)
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testCopyButtonCanBeTappedOnTypingScreen() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-home", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]

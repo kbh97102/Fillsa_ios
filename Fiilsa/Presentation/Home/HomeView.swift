@@ -111,7 +111,7 @@ struct HomeView: View {
                     .font(FillsaTypography.body3)
                     .foregroundStyle(palette.primaryText.color)
                 Spacer()
-                HomeLocaleSwitch(selected: $selectedLocale, expandsHomeHitArea: true)
+                HomeLocaleSwitch(selected: $selectedLocale, expandsHitArea: true)
             }
             .padding(.top, 16)
             .padding(.horizontal, 20)

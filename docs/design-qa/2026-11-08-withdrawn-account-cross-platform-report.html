@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6번 탈퇴 계정 로그인 화면 이동 · 2026-11-08 교차 플랫폼 QA</title><style>body{margin:0;background:#f5f7f8;color:#19252b;font:16px/1.65 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:1150px;margin:auto;padding:25px 16px 50px}header,section{background:white;border:1px solid #dce3e6;border-radius:13px;padding:20px;margin:0 0 14px}h1{font-size:29px;margin:.2em 0}h2{font-size:20px;margin:.2em 0 10px}a{color:#165b9a}code{background:#eef2f4;padding:2px 4px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.summary div,.shot{background:#f9fbfb;border:1px solid #dce3e6;border-radius:9px;padding:12px}.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.shot img{width:100%;max-height:560px;object-fit:contain}.shot figcaption{font-size:14px}figure{margin:0}th,td{border:1px solid #dce3e6;padding:8px;vertical-align:top}table{border-collapse:collapse;width:100%}small{color:#52636b}@media(max-width:750px){.summary,.shots{grid-template-columns:1fr}main{padding:10px}}</style></head><body><main><header><small>Notion QA 6 · 40ce639f-c7a4-8082-95c5-e5d7a2fffaf2 · 2026-11-08 재조회 · In progress</small><h1>탈퇴 계정 로그인 화면 이동</h1><p><a href="https://app.notion.com/p/40ce639fc7a4808295c5e5d7a2fffaf2">Notion 원본</a> · <a href="2026-11-03-login-withdrawn-40ce639f-report.html">이전 상세 보고서</a></p><p>iOS: iPhone 17e / iOS 26.5 시뮬레이터, 현재 소스 Debug 빌드. Android: Galaxy S25 Ultra / Android 17 연결 실기기, 1.0.35(29) Debug APK. 계정 경로는 사용자 요청으로 제외. 이번 재검증에서 제품 코드 변경 없음.</p><div class="summary"><div><b>1. 이슈 원문</b><p>AOS에서 탈퇴하고 iOS 사용했을때, 로그인화면 으로 이동되지 않음. (AOS는 로그인 화면으로 정상적으로 이동시킴). 후속 댓글은 동일 계정의 탈퇴응답을 iOS에 전달한다고 설명합니다.</p></div><div><b>2. 원인</b><p>기존 iOS 세션 만료 감지는 탈퇴 사용자 HTTP 404 / errorCode 1002 응답을 처리하지 않았습니다. 이전 승인 수정의 모의 응답 테스트는 통과했지만 실서버 원인은 재확인하지 않았습니다.</p></div><div><b>3. 해결</b><p>이전 승인 수정에서 API 응답의 탈퇴 코드가 현재 토큰과 일치하면 세션 만료 이벤트를 내고 AppFeature가 로그인으로 전환하도록 연결했습니다. 이번 회차는 계정 경로 제외로 재실행하지 않았습니다.</p></div><div><b>4. 실행 증거</b><p>아래 기기/시뮬레이터 전체 화면 캡처 참조. 실제 양 기기 동일 계정의 탈퇴 후 이동은 검증하지 않았습니다. In progress 유지.</p></div></div></header><section><h2>원문과 이번 판정</h2><p><b>Notion 원문·댓글 발췌</b> (본문이 비어 있으면 첫 댓글):</p><blockquote style="white-space:pre-line;border-left:3px solid #5365ff;padding:8px 13px;background:#f7f8ff">AOS에서 탈퇴하고 iOS 사용했을때, 로그인화면 으로 이동되지 않음.
+(AOS는 로그인 화면으로 정상적으로 이동시킴)</blockquote><p>원문·댓글 핵심: AOS에서 탈퇴하고 iOS 사용했을때, 로그인화면 으로 이동되지 않음. (AOS는 로그인 화면으로 정상적으로 이동시킴). 후속 댓글은 동일 계정의 탈퇴응답을 iOS에 전달한다고 설명합니다. Notion 페이지와 이전 상세 보고서에 제보 첨부·작성 시각·댓글 전문을 연결했습니다. 이번 재조회 결과는 원문과 대조했으며 Notion 본문·댓글·상태는 변경하지 않았습니다.</p><table><tr><th>플랫폼</th><th>결과</th></tr><tr><td>iOS 시뮬레이터</td><td>제외 · 실서버 탈퇴 응답 미실행</td></tr><tr><td>Android 실기기</td><td>제외 · 실제 계정 탈퇴 미실행</td></tr></table><p><b>완료 제한:</b> 실제 양 기기 동일 계정의 탈퇴 후 이동은 검증하지 않았습니다. In progress 유지.</p></section><section><h2>변경 사항과 코드 수준 근거</h2><ul><li>이번 2026-11-08 회차에 제품 코드 변경 없음. 아래는 현재 실행한 빌드의 기존 구현 또는 확인된 미해결 지점입니다.</li><li><code>Fiilsa/Data/API/APIClient.swift:205-211 → 인증 응답의 HTTP 404/errorCode 1002 분기</code></li><li><code>Fiilsa/App/AppFeature.swift:463-485 → 세션 만료 이벤트에서 로그인 화면 전환</code></li></ul><p><a href="assets/2026-11-08-ios-simulator/test-summary.txt">iOS XCTest 원본 로그 발췌</a>. iOS 빌드 <code>xcodebuild ... CODE_SIGNING_ALLOWED=NO build</code> 성공. 표적 XCUITest 11건 중 최초 Calendar 1건은 시스템 알림 권한 팝업 간섭으로 실패했고, 팝업을 닫은 동일 Calendar 재실행은 1/1 통과했습니다. Android 캡처는 <code>adb exec-out screencap -p</code>로 연결 실기기에서 얻었습니다. Fixture 화면은 실제 서버 저장 증거로 취급하지 않습니다.</p></section><section><h2>AS-IS · Figma · TO-BE 실행 화면</h2><p>AS-IS는 제보 당시 화면 또는 이전 보고서의 수정 전 실행 화면입니다. 이번 이미지는 현재 빌드 재검증입니다. 해당 화면의 Figma 노드와 목표 캡처는 <a href="2026-11-03-login-withdrawn-40ce639f-report.html">이전 상세 보고서</a>에 있습니다. 서로 다른 기기 크기·데이터의 전체 화면을 픽셀 단위 동일 판정하지 않았습니다.</p><div class="shots"><figure class="shot"><img src="assets/2026-11-08-ios-simulator/screenshots/login-light-full-frame.png" alt="iOS 로그인 화면 fixture"><figcaption>iOS 로그인 화면 fixture · 기존 수정 증거와 2026-11-08 재검증 화면은 캡션으로 구분</figcaption></figure><figure class="shot"><img src="assets/2026-11-08-cross-platform-profile/android-login-state.png" alt="Android 비회원 로그인 화면"><figcaption>Android 비회원 로그인 화면 · 기존 수정 증거와 2026-11-08 재검증 화면은 캡션으로 구분</figcaption></figure></div></section><section><h2>현재 소스 발췌</h2><p>아래 줄은 2026-11-08 재검증 당시 소스입니다. 이번 회차의 diff가 아니라 기존 구현 또는 미해결 분기의 근거입니다.</p><h3>iOS · <code>Fiilsa/Data/API/APIClient.swift:202-216</code></h3><pre style="overflow:auto;background:#f2f5f7;padding:12px;border-radius:8px;font:12px/1.5 ui-monospace,monospace"> 202
+ 203     private func apiError(from response: AFDataResponse&lt;Data&gt;, fallback: AFError) -&gt; Error {
+ 204         if let data = response.data, let error = try? decoder.decode(ErrorResponse.self, from: data) {
+ 205             if response.response?.statusCode == 404,
+ 206                error.httpStatus == 404,
+ 207                error.errorCode == 1002,
+ 208                error.message == &quot;Withdrawal user&quot;,
+ 209                let authorization = response.request?.value(forHTTPHeaderField: &quot;Authorization&quot;),
+ 210                authorization.hasPrefix(&quot;Bearer &quot;),
+ 211                let onSessionExpired {
+ 212                 let token = String(authorization.dropFirst(&quot;Bearer &quot;.count))
+ 213                 if !token.isEmpty {
+ 214                     onSessionExpired(SessionExpirationEvent(
+ 215                         statusCode: 404,
+ 216                         reason: .withdrawnAccount,</pre><h3>iOS · <code>Fiilsa/App/AppFeature.swift:463-486</code></h3><pre style="overflow:auto;background:#f2f5f7;padding:12px;border-radius:8px;font:12px/1.5 ui-monospace,monospace"> 463             case let .sessionExpired(event):
+ 464                 guard state.memberAccess == .member, !state.isHandlingSessionExpiration else {
+ 465                     return .none
+ 466                 }
+ 467                 state.isHandlingSessionExpiration = true
+ 468                 return .run { send in
+ 469                     if let currentToken = try? await sessionClient.getAccessToken(), !currentToken.isEmpty {
+ 470                         guard event.failedAccessTokenFingerprint == SessionExpirationEvent.fingerprint(of: currentToken) else {
+ 471                             await send(.sessionExpirationIgnored)
+ 472                             return
+ 473                         }
+ 474                     }
+ 475                     try? await sessionClient.logout()
+ 476                     await send(.sessionExpiredHandled)
+ 477                 }
+ 478
+ 479             case .sessionExpirationIgnored:
+ 480                 state.isHandlingSessionExpiration = false
+ 481                 return .none
+ 482
+ 483             case .sessionExpiredHandled:
+ 484                 state.isHandlingSessionExpiration = false
+ 485                 state.routeToLoginAndClearMemberState()
+ 486                 return .none</pre></section></main></body></html>

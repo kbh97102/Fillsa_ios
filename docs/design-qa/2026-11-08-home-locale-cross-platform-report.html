@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8번 · 한/A 토글 터치 영역과 필사 디자인</title>
+  <style>
+    :root { color-scheme: light; --ink:#182331; --muted:#526174; --line:#dce2e9; --paper:#fff; --accent:#165b50; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#f3f5f7; font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1280px; margin:auto; padding:48px 24px 80px; }
+    header { margin-bottom:28px; }
+    h1 { margin:8px 0 16px; font-size:clamp(28px,4vw,44px); line-height:1.25; }
+    h2 { margin:0 0 16px; font-size:25px; } h3 { margin-top:28px; }
+    a { color:#165caa; overflow-wrap:anywhere; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.1em; }
+    .meta, figcaption { color:var(--muted); font-size:14px; }
+    .notice { padding:16px 20px; border-left:4px solid #a96613; background:#fff6e4; }
+    .panel, article { margin-top:24px; padding:28px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    .comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .overview section { padding:16px; border:1px solid var(--line); border-radius:10px; }
+    .overview h3 { margin:0 0 8px; font-size:17px; }
+    .overview p { margin:0; }
+    .source-body, .comments { overflow-wrap:anywhere; }
+    figure { margin:0; padding:16px; border:1px solid var(--line); border-radius:10px; }
+    figure h3 { font-size:16px; margin:0 0 12px; }
+    img { display:block; max-width:100%; height:auto; margin:0 auto 12px; }
+    .missing { border:1px dashed #bac4d0; padding:24px 12px; color:var(--muted); }
+    .table-wrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; text-align:left; }
+    th,td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; }
+    th { background:#f3f6f8; }
+    code { overflow-wrap:anywhere; } pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; background:#f3f6f8; }
+    .status { display:inline-block; border:1px solid var(--line); border-radius:6px; padding:3px 10px; font-weight:600; }
+    @media(max-width:800px) { main { padding:24px 16px 48px; } .comparison, .overview { grid-template-columns:1fr; } .panel, article { padding:20px; } }
+    @media print { body { background:white; } main { padding:0; } .panel,article { border-radius:0; } figure, tr { break-inside:avoid; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">QA / AS-IS → TO-BE</div>
+    <h1>8번 · 한/A 토글 터치 영역과 필사 디자인</h1>
+    <p>Home 카드 경계의 언어 전환과 필사 화면 토글을 iOS 시뮬레이터·Android 연결 실기기에서 검증했습니다. 필사 토글은 사용자 결정대로 홈과 같은 노란 디자인을 사용합니다.</p>
+    <p class="meta">2026-11-08 21:00 KST · iPhone 17e/iOS 26.5 시뮬레이터 · Galaxy S25 Ultra/Android 17 연결 실기기 · iOS HEAD 766a0ac 기반 수정 · Android Debug 1.0.35(29)</p>
+    <div class="notice"><strong>기능 결과: iOS 2/2 표적 XCTest Pass, Android 홈·필사 Light 가장자리 실기기 Pass.</strong> iOS 제보 오탭은 수정 전 샘플 좌표로 재현되지 않았습니다. 전체 화면 Figma 최종 승인은 fixture·키보드·시스템 영역 차이와 Android Dark 실기기 미검증으로 Blocked입니다. Notion 상태는 In progress이며 변경하지 않았습니다.</div>
+  </header>
+  <section class="panel" aria-label="이슈 한눈에 보기">
+    <h2>이슈 한눈에 보기</h2>
+    <div class="overview">
+      <section><h3><a href="#notion-source">원본 이슈</a></h3><p>iOS 한/A 버튼을 누르면 필사 입력 화면으로 들어가는 일이 잦아 터치 반경 확대를 요청했습니다. 후속 댓글에서 Android 토글 색도 지적했습니다.</p><p class="meta"><a href="#notion-comments">2026-11-08 페이지 댓글 2건 전부 재조회</a></p></section>
+      <section><h3><a href="#issue-cause">이슈 원인</a></h3><p>iOS 필사 호출은 확대 옵션을 전달하지 않았습니다. Android 공유 토글은 내부 패딩 뒤에 클릭 modifier가 있어 보이는 왼쪽 끝이 빠졌습니다. Android 필사는 홈과 다른 보라색·큰 패딩을 사용했습니다.</p></section>
+      <section><h3><a href="#issue-solution">해결방법</a></h3><p>iOS 필사에 기존 홈의 투명 터치 패딩을 적용했습니다. Android는 클릭 modifier를 내부 패딩 앞으로 옮기고 필사 토글을 홈 파라미터로 맞췄습니다.</p><p class="meta"><a href="#code-changes">코드 변경 상세</a></p></section>
+      <section><h3><a href="#issue-comparison">AS-IS → TO-BE</a></h3><p>Android 홈의 실패 좌표 (865,460)가 한→A로 전환되고 필사 네 방향 경계도 전환됐습니다. iOS 홈·필사 Light/Dark 네 방향 XCTest가 통과했습니다. 화면 캡처와 코드 근거를 아래에 연결했습니다.</p></section>
+    </div>
+  </section>
+  <section class="panel" aria-label="선택 이슈와 승인 범위">
+    <h2>선택 이슈와 승인 범위</h2>
+    <p>사용자는 “필사화면 토글 디자인을 홈화면과 동일하게 하자”라고 결정하고 이어 “진행”이라고 승인했습니다. <a href="../screens/2026-11-08-home-locale-40ce639f-cross-platform-plan.html">승인 범위 계획 v6 HTML</a> · <a href="../screens/2026-11-08-home-locale-40ce639f-cross-platform-plan.md">Markdown</a></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>이슈</th><th>구현</th><th>기능 검증</th><th>UI 검증</th><th>최종 상태</th></tr></thead>
+      <tbody><tr><td>Notion 8 · 40ce639f-c7a4-8049-81e2-f4b81e2c775d</td><td>iOS·Android 코드 수정</td><td>iOS 2/2, Android Light 기기 탭 Pass</td><td>컴포넌트 Preview/런타임 확인, 전체 Figma Blocked</td><td>기능 Pass · Notion In progress</td></tr></tbody>
+    </table></div>
+  </section>
+  <!-- One issue per report. Copy this template for each issue and replace every token with verified content. -->
+  <article id="qa-8-home-locale">
+    <span class="status">기능 Pass · 전체 Figma Blocked</span>
+    <h2>Home > 한영변환 버튼 클릭반경 확대요청</h2>
+    <p><a href="https://app.notion.com/p/Home-40ce639fc7a4804981e2f4b81e2c775d">Notion QA 원문</a></p>
+    <section id="notion-source">
+      <h3>Notion 원본 이슈</h3>
+      <p class="meta">Notion page ID 40ce639f-c7a4-8049-81e2-f4b81e2c775d · 생성 2026-11-02 07:53 UTC · 최종 수정 2026-11-04 14:04 UTC · 2026-11-08 21:00 KST 재조회 · 본문 3문단·이미지 1개, 댓글 2개·이미지 1개, 더보기 없음</p>
+      <p>제목: Home &gt; 한영변환 버튼 클릭반경 확대요청 · 화면: Home · Device: iOS · Priority: 낮음 · Category: UI · Status: In progress</p>
+      <div class="source-body"><blockquote><p>AOS 에 비해 iOS 변환 버튼 클릭 시, 입력화면으로 적용되는 경우가 빈번한것 같아</p><p>혹시 AOS 와 동일하게 터치반경이 적용되었는지 확인가능할까요?</p><p>가능하다면 터치반경을 확대시키고 싶습니다!</p></blockquote></div>
+      <img src="assets/2026-11-03-home-locale-40ce639f/notion-attachment.png" alt="Notion 원문 첨부 · 제보 당시 이미지"><p class="meta">Notion 원문 첨부 · 제보 당시 이미지</p>
+    </section>
+    <section id="notion-comments">
+      <h3>Notion 댓글</h3>
+      <p class="meta">페이지 댓글 2건 전부 조회, 블록은 하위 없음. 작성자는 Notion 표시 이름, 시간은 원본 UTC. 상태·댓글은 수정하지 않았습니다.</p>
+      <div class="comments"><ol><li><b>SooJi · 2026-11-04 13:41 UTC</b><p>아직 iOS 에 적용되지 않은 것으로 보여 확인 부탁드립니다!</p></li><li><b>SooJi · 2026-11-04 14:04 UTC</b><p>Android에 버튼 클릭반경 요청은 반영되었으나, 아래와 같은 추가 QA가 발견 되어 확인 부탁드립니다<br><br>한영변환 토글 컬러가 디자인과 달라용</p><img src="assets/2026-11-08-cross-platform-home-locale/notion-comment-2026-11-04.png" alt="Notion 댓글 첨부 · 원본 HEIC에서 PNG로 변환, 보라색 필사 토글 제보"><p class="meta">Notion 댓글 첨부 · 원본 HEIC에서 PNG로 변환, 보라색 필사 토글 제보</p></li></ol></div>
+    </section>
+    <h3>문제와 재현 조건</h3>
+    <ul><li>iOS: Home에서 토글 경계 탭은 언어만 바꾸고 명언 카드 내부 탭만 필사로 이동해야 합니다. 필사 화면 토글도 인접 영역과 분리돼야 합니다.</li><li>Android: Galaxy의 Home 보이는 캡슐 왼쪽 `(865,460)`은 수정 전 전환되지 않았습니다. 필사 토글은 홈과 같은 디자인을 사용해야 합니다.</li><li>iOS 검증은 사용자 지시에 따라 실기기 대신 iPhone 17e 시뮬레이터로 실행했습니다. 계정 경로는 이번 범위에서 제외했습니다.</li></ul>
+    <h3 id="issue-cause">이슈 원인</h3>
+    <ul><li><b>확인:</b> <code>HomeView.swift:114</code>만 확대 옵션을 켰고 <code>TypingQuoteView.swift:91</code>은 기본값 false였습니다. iOS 필사의 바깥 터치 실패 자체는 시뮬레이터에서 재현되지 않았습니다.</li><li><b>확인:</b> Android <code>LocaleSwitch.kt:38-43</code>의 background → padding → clickable 순서에서 보이는 왼쪽 끝 x=865가 클릭 시작 x=871 바깥이었습니다. 연결 Galaxy에서 실패를 재현했습니다.</li><li><b>확인:</b> Android 필사는 보라색 기본 스타일과 큰 패딩, 홈은 노란 스타일을 전달했습니다. 사용자가 홈 스타일 통일을 승인했습니다. Figma 필사 원본 연보라 70×36pt와의 차이는 승인 예외입니다.</li></ul>
+    <h3 id="issue-solution">해결방법과 실제 수정</h3>
+    <ul><li>iOS 공유 <code>HomeLocaleSwitch</code>의 옵션 이름을 <code>expandsHitArea</code>로 바꾸고 Home·Typing에서 모두 true를 전달했습니다. 보이는 노란 캡슐은 유지하고 버튼 레이블에 투명 패딩과 <code>contentShape(Rectangle())</code>를 적용합니다.</li><li>Android 공유 <code>LocaleSwitch</code>에서 <code>noEffectClickable</code>을 내부 패딩 앞으로 이동했습니다. <code>TypingQuoteTopSection</code>은 홈의 기본 글꼴·패딩과 노란/흰/검정 색 값을 사용합니다. Preview의 이전 토글 제외 분기를 제거했습니다.</li><li>언어 선택 state만 바뀌며 API·저장·TCA reducer·ViewModel·domain/data 계약은 변경하지 않았습니다.</li></ul>
+    <h3 id="code-changes">코드 수준 변경 내역</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>파일·심볼</th><th>수정 전 동작</th><th>수정 후 동작과 이유</th><th>호출자·계약·오류 처리 영향</th><th>코드·검증 증거</th></tr></thead>
+      <tbody><tr><td><a href="../../Fiilsa/Presentation/Home/HomeLocaleSwitch.swift">iOS HomeLocaleSwitch.swift:19-47</a></td><td><code>expandsHomeHitArea=false</code>와 홈 전용 이름</td><td><code>expandsHitArea</code>로 이름을 바꾸고 기존 8pt 좌우·12pt 위·4pt 아래 투명 패딩을 두 화면에서 사용</td><td>시각 스타일·언어 토글 로직 동일; QuoteDetail 기본 호출 영향 없음</td><td><a href="assets/2026-11-08-cross-platform-home-locale/ios-after-test-summary.json">XCTest 2/2 요약</a></td></tr><tr><td><a href="../../Fiilsa/Presentation/Home/HomeView.swift">iOS HomeView.swift:114</a> / <a href="../../Fiilsa/Presentation/HomeSub/TypingQuoteView.swift">TypingQuoteView.swift:91</a></td><td>Home만 확대 true, Typing은 기본 false</td><td>Home·Typing 모두 <code>expandsHitArea: true</code> 전달</td><td>Typing 버튼 바깥 히트 영역이 추가되고 화면 이동 action은 유지</td><td><a href="../design-qa/2026-11-08-home-locale-40ce639f-qa.md">iOS QA</a></td></tr><tr><td><a href="../../../../AndroidStudioProjects/Fillsa/presentation/src/main/java/com/arakene/presentation/ui/home/LocaleSwitch.kt">Android LocaleSwitch.kt:38-53</a></td><td>배경 → 내부 패딩 → 클릭</td><td>배경 → 클릭 → 내부 패딩; 보이는 캡슐 전체 클릭</td><td>Home·Typing·QuoteDetail 공유. 콜백 값·API 변경 없음</td><td><a href="assets/2026-11-08-cross-platform-home-locale/android-fixed-typing-top-tree.json">Preview component tree</a></td></tr><tr><td><a href="../../../../AndroidStudioProjects/Fillsa/presentation/src/main/java/com/arakene/presentation/ui/home/TypingQuoteView.kt">Android TypingQuoteView.kt:343-352</a></td><td>보라 기본색·큰 패딩·Preview에서 토글 제외</td><td>홈과 같은 기본 글꼴·패딩, <code>#FFCB5C</code>·white·<code>#212121</code>; 실제 토글 Preview에 표시</td><td>Home·QuoteDetail 호출은 그대로. 사용자 승인 Figma 예외</td><td><a href="assets/2026-11-08-cross-platform-home-locale/android-fixed-typing-light-preview.png">Light Preview</a></td></tr><tr><td><a href="../../FiilsaUITests/TypingLayoutUITests.swift">iOS TypingLayoutUITests.swift:5-40</a></td><td>중앙 탭만 검사</td><td>Light/Dark 네 방향 좌표, 화면 유지·뒤로가기 버튼·키보드 검사</td><td>저장 후 즉시 홈 이동은 이 버튼의 계약이 아니므로 테스트에서 요구하지 않음</td><td><a href="assets/2026-11-08-cross-platform-home-locale/ios-after-test-summary.json">XCTest 결과</a></td></tr></tbody>
+    </table></div>
+    <p><b>핵심 modifier 순서</b></p><pre>Android 전: .background(...).padding(rootPadding).noEffectClickable { setSelected(...) }
+Android 후: .background(...).noEffectClickable { setSelected(...) }.padding(rootPadding)
+
+iOS 전: HomeLocaleSwitch(selected: $selectedLocale)  // Typing: 기본 확대 false
+iOS 후: HomeLocaleSwitch(selected: $selectedLocale, expandsHitArea: true)</pre>
+    <h3 id="issue-comparison">수정 전 · 목표 기준 · 수정 후</h3>
+    <div class="comparison">
+      <figure><h3>AS-IS · 수정 전 실제 결과</h3><img src="assets/2026-11-08-cross-platform-home-locale/android-before-ko.png" alt="Android Home · 수정 전 왼쪽 경계 탭 실패"><p class="meta">Android Home · 수정 전 왼쪽 경계 탭 실패</p><img src="assets/2026-11-08-cross-platform-home-locale/ios-typing-current-full-frame.png" alt="iOS Typing · 수정 전 전체 화면, 투명 히트 영역은 보이지 않음"><p class="meta">iOS Typing · 수정 전 전체 화면, 투명 히트 영역은 보이지 않음</p><img src="assets/2026-11-08-cross-platform-typing-result/android-incomplete-live-device.png" alt="Android Typing · 수정 전 실기기, 결과 팝업 아래 보라 토글"><p class="meta">Android Typing · 수정 전 실기기, 결과 팝업 아래 보라 토글</p><figcaption>Android Galaxy 실기기 기존 Debug APK와 iPhone 17e 수정 전 Debug 시뮬레이터. 세 화면은 서로 다른 상태이며 각 캡션대로만 해석합니다.</figcaption></figure>
+      <figure><h3>Figma · 목표 기준</h3><img src="assets/2026-11-03-home-locale-40ce639f/figma-home-light-2929-13556.png" alt="Figma Home Light 전체 2929:13556 · 노란 토글"><p class="meta">Figma Home Light 전체 2929:13556 · 노란 토글</p><img src="assets/2026-11-03-typing-prompt-3ffe639f/figma-light-2929-17920.png" alt="Figma Typing Light 전체 2929:17920 · 연보라 토글은 사용자 승인 예외"><p class="meta">Figma Typing Light 전체 2929:17920 · 연보라 토글은 사용자 승인 예외</p><figcaption>Figma VdFocqyqTgevMVCQxwAQ2X · Home 2929:13556/3039:26518 · Typing 2929:17920/3087:28815. 필사 토글 색·크기는 사용자 결정에 따라 Home 스타일을 적용합니다.</figcaption></figure>
+      <figure><h3>TO-BE · 수정 후 실제 결과</h3><img src="assets/2026-11-08-cross-platform-home-locale/android-fixed-home-left-edge-en.png" alt="Android Galaxy · 실패 좌표 (865,460) 탭 후 A 선택"><p class="meta">Android Galaxy · 실패 좌표 (865,460) 탭 후 A 선택</p><img src="assets/2026-11-08-cross-platform-home-locale/android-fixed-typing-left-edge-en.png" alt="Android Galaxy · 필사 왼쪽 경계 탭 후 A 선택, 노란 홈 스타일"><p class="meta">Android Galaxy · 필사 왼쪽 경계 탭 후 A 선택, 노란 홈 스타일</p><img src="assets/2026-11-08-cross-platform-home-locale/ios-after-xctest/F274C9A5-89B3-4540-9CC8-4B8D8849B73D.png" alt="iOS iPhone 17e · 필사 Light 경계 4회 테스트 후 전체 화면"><p class="meta">iOS iPhone 17e · 필사 Light 경계 4회 테스트 후 전체 화면</p><figcaption>2026-11-08 수정 후 Android 1080×2340px 실기기 screencap 및 iOS 1170×2532px 시뮬레이터 XCTest 첨부. Android Debug 캡처에는 광고 SDK 검사 팝오버가 보입니다. 수정 후 캡처는 Figma와 fixture·키보드가 달라 전체 픽셀 일치 증거가 아닙니다.</figcaption></figure>
+    </div>
+    <h3>검증 결과</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>검증 항목</th><th>실행 명령·절차·시각</th><th>실제 결과</th><th>증거</th></tr></thead>
+      <tbody><tr><td>iOS Home·Typing Light/Dark 네 방향</td><td>xcodebuild test · 2026-11-08 20:55 KST</td><td>2/2 Pass; 토글은 한↔A, Home 카드 내부는 Typing 이동, Typing 화면 유지</td><td><a href="assets/2026-11-08-cross-platform-home-locale/ios-after-test-summary.json">요약 JSON</a> · <a href="assets/2026-11-08-cross-platform-home-locale/ios-after-xctest/manifest.json">전체 화면 첨부 manifest</a></td></tr><tr><td>iOS 수정 전 같은 좌표</td><td>xcodebuild test · 2026-11-08 20:50 KST</td><td>경계 전환 자체는 통과. 테스트의 잘못된 즉시 홈 복귀 단정만 실패; 오탭 재현 아님</td><td><a href="assets/2026-11-08-cross-platform-home-locale/ios-before-test-details.json">수정 전 실패 줄</a></td></tr><tr><td>Android 토글 하위·전체 Preview</td><td>android preview render :presentation --fqn=TypingQuoteTopSectionPreview / TypingQuoteLightPreview / TypingQuoteDarkPreview</td><td>3종 렌더 성공. 노란 캡슐과 전체 Row OnClick 확인</td><td><a href="assets/2026-11-08-cross-platform-home-locale/android-fixed-typing-top-tree.json">tree</a> · <a href="assets/2026-11-08-cross-platform-home-locale/android-fixed-typing-dark-preview.png">Dark Preview</a></td></tr><tr><td>Android Debug APK·실기기</td><td>./gradlew :app:assembleDebug → adb install -r → adb shell input tap</td><td>빌드·설치 성공. Home (865,460) 및 Home/Typing 좌·우·상·하 순차 전환, 카드 내부 Typing 이동</td><td><a href="assets/2026-11-08-cross-platform-home-locale/android-fixed-home-left-edge-en.png">Home 결과</a> · <a href="assets/2026-11-08-cross-platform-home-locale/android-fixed-typing-left-edge-en.png">Typing 결과</a></td></tr><tr><td>Android QuoteDetail Preview</td><td>android preview render MemoViewPreview</td><td>Blocked: 기존 Preview의 ListViewModel 기본 생성자 부재. APK 컴파일은 성공</td><td><a href="../../../../AndroidStudioProjects/Fillsa/docs/design-qa/2026-11-08-home-locale-40ce639f-qa.md">Android QA</a></td></tr></tbody>
+    </table></div>
+    <h3>컴포넌트·전체 화면 UI QA</h3><p>iOS: Home/Typing의 기능 좌표는 Light/Dark 통과, 필사 토글은 승인된 홈 스타일을 유지합니다. Android: Typing 상단 컴포넌트와 Light/Dark 조립 Preview를 렌더하고 실제 Light 전체 프레임을 캡처했습니다. 양 플랫폼 모두 전체 Figma 화면은 예시 문장·키보드·시스템 영역/광고 상태가 달라 최종 시각 Pass로 표시하지 않습니다. 검증은 1차 수정 후 비교에서 멈췄고 5회 이내 규칙을 넘기지 않았습니다.</p>
+    <h3>남은 항목과 다음 행동</h3>
+    <ul><li>iOS 제보 배포본의 간헐적 홈 카드 오탭은 시뮬레이터 샘플 좌표에서 재현되지 않았습니다. 현재 코드의 확장 적용과 표적 테스트 결과를 구분합니다.</li><li>Android Dark 실기기와 QuoteDetail 실화면은 검증하지 못했습니다. Dark는 Preview만 확인했고 QuoteDetail Preview는 기존 ViewModel 생성 문제로 Blocked입니다.</li><li>Figma 전체 화면의 시스템/fixture 차이를 해소한 최종 시각 수용과 Notion 상태 변경은 별도 단계입니다. 이번 보고서 작성만으로 Notion을 Completed로 변경하지 않았습니다.</li></ul>
+  </article>
+  <footer class="meta"><p><a href="../screens/2026-11-08-home-locale-40ce639f-cross-platform-plan.html">계획 v6</a> · <a href="2026-11-08-home-locale-40ce639f-qa.md">iOS QA</a> · <a href="../../../../AndroidStudioProjects/Fillsa/docs/design-qa/2026-11-08-home-locale-40ce639f-qa.md">Android QA</a> · <a href="assets/2026-11-08-cross-platform-home-locale/ios-after-xctest/manifest.json">iOS 캡처 manifest</a></p></footer>
+</main></body>
+</html>
