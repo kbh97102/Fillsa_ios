@@ -1,0 +1,68 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A81FA2AB-7237-43E8-80A5-6DC09B9996AB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Kakao share sheet Dark attempt 2_0_94666E31-366F-4853-8A50-08AAF365D485.png",
+        "timestamp" : 1794723752.25
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "703AC386-0397-44DC-B242-7DA638EAA1D2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Kakao share sheet Dark attempt 1_0_BB719F6D-6F92-45C9-AB8C-B495CAA9B425.png",
+        "timestamp" : 1794723748.391
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "784FA921-9733-4F7C-9863-D8785ECB167C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Kakao share sheet Light attempt 2_0_D966E2A0-88A1-47EB-8CB9-8245481F1B2E.png",
+        "timestamp" : 1794723740.539
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "41F67580-48F4-4B67-AD16-0E8A2275D44C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Kakao share sheet Light attempt 1_0_9091A113-B2D5-439B-937B-994038100D8D.png",
+        "timestamp" : 1794723736.667
+      }
+    ],
+    "testIdentifier" : "ShareUITests/testFirstKakaoSharePresentation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/ShareUITests/testFirstKakaoSharePresentation"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C399816C-A31E-4837-A073-8518D8AC8133.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Share full frame Dark_0_516AC0C4-B028-4DF2-8F9F-714E0D78076D.png",
+        "timestamp" : 1794723775.106
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "CA01E2E7-D926-4963-B97B-5E9033ABC988.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Share full frame Light_0_556AC88D-14EB-4069-82D3-57E80B0E6A94.png",
+        "timestamp" : 1794723767.128
+      }
+    ],
+    "testIdentifier" : "ShareUITests/testShareFullFrameLightAndDark()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/ShareUITests/testShareFullFrameLightAndDark"
+  }
+]

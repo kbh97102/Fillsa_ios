@@ -1,5 +1,10 @@
 # Development Progress
 
+## 2026-11-15 · Notion QA 5·6번 후속 검증과 공유 첫 클릭 수정
+
+- [5번 계획 v2](screens/2026-11-15-calendar-character-408e639f-plan-v2.md) 승인 후 현 소스의 Calendar 미필사 캐릭터/카드 탭 Light·Dark 검사 2/2 통과를 확인했다. 기존 v1 코드가 동작해 새 제품 코드 변경 없음. [5번 독립 QA](design-qa/2026-11-15-calendar-character-408e639f-qa.md) · [코드 수준 보고서](design-qa/2026-11-15-calendar-character-408e639f-report.html). 테스터 빌드·전체 Figma 화면은 Blocked.
+- [6번 계획 v2](screens/2026-11-15-share-408e639f-plan-v2.md) 승인 후 카카오톡 버튼 첫 탭의 빈 흰 시트를 현재 iOS 시뮬레이터에서 재현했다. `ShareView`의 공유 이미지/표시 Boolean을 단일 이미지 item과 `.sheet(item:)`으로 교체해 Light/Dark 첫·재탭을 통과시켰다. 저장·복사·직사각형 이미지·Calendar 진입·Home 버튼을 포함한 관련 회귀 6/6, Home 첫 진입 후 공유 1/1 Pass. [6번 독립 QA](design-qa/2026-11-15-share-408e639f-qa.md) · [코드 수준 보고서](design-qa/2026-11-15-share-408e639f-report.html). 실제 카카오톡 앱 수신과 Share 전체 Figma 화면은 Blocked. 두 Notion 상태는 In progress 유지.
+
 ## 2026-11-08 · Notion 11번 필사 결과 팝업 교차 플랫폼 수정
 
 - [계획 v2](screens/2026-11-08-typing-result-3ffe639f-cross-platform-plan.md) 승인 후 Android 저장 결과 분기를 POST 성공→해당 날짜 GET daily.completed→과거 완료 때 GET member-streaks.isTodayWritten으로 변경하고 일반 완료 팝업/Figma 인사 캐릭터를 추가했다. Android 단위 11/11, Galaxy 비회원 미완료·오늘 영어 문장 연속 완료·확인 후 홈 복귀 통과. 일반 완료 Light/Dark 카드 Preview와 iOS 시뮬레이터 4종 UI fixture를 확인했다. [AS-IS/TO-BE 보고서](design-qa/2026-11-08-typing-result-cross-platform-report.html) · [Android QA](../../../AndroidStudioProjects/Fillsa/docs/design-qa/2026-11-08-typing-result-3ffe639f-qa.md). 회원 실서버와 일반 완료 조립 화면/전체 Figma는 사용자 계정 경로 제외 및 fixture 차이로 Blocked. Notion In progress 유지.

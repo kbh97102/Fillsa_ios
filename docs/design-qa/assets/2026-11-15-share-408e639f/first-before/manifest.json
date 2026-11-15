@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "F4DF19DB-34CD-4E50-A005-F5428F8B91C9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "First Kakao share sheet_0_25841AC7-62F8-4853-91A2-4D2FA3960C8E.png",
+        "timestamp" : 1794723257.268
+      }
+    ],
+    "testIdentifier" : "ShareUITests/testFirstKakaoSharePresentation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/ShareUITests/testFirstKakaoSharePresentation"
+  }
+]

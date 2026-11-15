@@ -6,8 +6,7 @@ struct ShareView: View {
     let store: StoreOf<ShareFeature>
 
     @Environment(\.colorScheme) private var colorScheme
-    @State private var shareImage: UIImage?
-    @State private var isShareSheetPresented = false
+    @State private var shareItem: ShareItem?
 
     var body: some View {
         WithViewStore(store, observe: { $0 }) { viewStore in
@@ -35,13 +34,10 @@ struct ShareView: View {
             .onAppear {
                 viewStore.send(.onAppear)
             }
-            .sheet(isPresented: $isShareSheetPresented, onDismiss: {
+            .sheet(item: $shareItem, onDismiss: {
                 viewStore.send(.shareCompleted)
-                shareImage = nil
-            }) {
-                if let shareImage {
-                    ActivityView(activityItems: [shareImage])
-                }
+            }) { item in
+                ActivityView(activityItems: [item.image])
             }
         }
     }
@@ -130,8 +126,7 @@ struct ShareView: View {
 
             shareButton(assetName: "share_kakao", iconSize: 48, text: "카카오톡") {
                 guard let image = renderCurrentCard(viewStore: viewStore) else { return }
-                shareImage = image
-                isShareSheetPresented = true
+                shareItem = ShareItem(image: image)
             }
         }
     }
@@ -214,6 +209,11 @@ struct ShareView: View {
                 .padding(.bottom, 28)
         }
     }
+}
+
+private struct ShareItem: Identifiable {
+    let id = UUID()
+    let image: UIImage
 }
 
 private struct ShareCard: View {

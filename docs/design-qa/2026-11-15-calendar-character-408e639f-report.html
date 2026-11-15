@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5번 · Calendar 미필사 캐릭터 위치 · AS-IS/TO-BE</title>
+  <style>
+    :root { color-scheme: light; --ink:#182331; --muted:#526174; --line:#dce2e9; --paper:#fff; --accent:#165b50; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#f3f5f7; font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1280px; margin:auto; padding:48px 24px 80px; }
+    header { margin-bottom:28px; }
+    h1 { margin:8px 0 16px; font-size:clamp(28px,4vw,44px); line-height:1.25; }
+    h2 { margin:0 0 16px; font-size:25px; } h3 { margin-top:28px; }
+    a { color:#165caa; overflow-wrap:anywhere; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.1em; }
+    .meta, figcaption { color:var(--muted); font-size:14px; }
+    .notice { padding:16px 20px; border-left:4px solid #a96613; background:#fff6e4; }
+    .panel, article { margin-top:24px; padding:28px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    .comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .overview section { padding:16px; border:1px solid var(--line); border-radius:10px; }
+    .overview h3 { margin:0 0 8px; font-size:17px; }
+    .overview p { margin:0; }
+    .source-body, .comments { overflow-wrap:anywhere; }
+    figure { margin:0; padding:16px; border:1px solid var(--line); border-radius:10px; }
+    figure h3 { font-size:16px; margin:0 0 12px; }
+    img { display:block; max-width:100%; height:auto; margin:0 auto 12px; }
+    .missing { border:1px dashed #bac4d0; padding:24px 12px; color:var(--muted); }
+    .table-wrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; text-align:left; }
+    th,td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; }
+    th { background:#f3f6f8; }
+    code { overflow-wrap:anywhere; } pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; background:#f3f6f8; }
+    .status { display:inline-block; border:1px solid var(--line); border-radius:6px; padding:3px 10px; font-weight:600; }
+    @media(max-width:800px) { main { padding:24px 16px 48px; } .comparison, .overview { grid-template-columns:1fr; } .panel, article { padding:20px; } }
+    @media print { body { background:white; } main { padding:0; } .panel,article { border-radius:0; } figure, tr { break-inside:avoid; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">QA / AS-IS → TO-BE</div>
+    <h1>5번 · Calendar 미필사 캐릭터 위치 · AS-IS/TO-BE</h1>
+    <p>제보 당시 카드가 캐릭터 발을 가린 문제와 11월 4일 재제보를 구분했습니다. 기존 수정은 현재 소스에서 동작하지만 테스터 빌드 동일성과 전체 Figma 화면 수용은 미확인입니다.</p>
+    <p class="meta">2026-11-15 KST · HEAD 3529baf · iPhone 17e / iOS 26.5 Simulator · Notion 최종 조회 2026-11-15 06:11:10 UTC</p>
+    <div class="notice"><strong>부분 검증 / 최종 Blocked.</strong> 현 소스의 Light/Dark 캐릭터 겹침과 카드 탭 UI 테스트 2/2 통과. 이번 v2에서 제품 코드 변경은 없습니다. 테스터가 본 빌드 식별과 Figma 360×816pt 전체 프레임 수용은 남았습니다.</div>
+  </header>
+  <section class="panel" aria-label="이슈 한눈에 보기">
+    <h2>이슈 한눈에 보기</h2>
+    <div class="overview">
+      <section><h3><a href="#notion-source">원본 이슈</a></h3><p>미필사 캐릭터가 명언 카드 앞에 보이지 않는다는 iOS 제보. 11월 4일 적용 여부 재확인 요청.</p><p class="meta"><a href="#notion-comments">페이지 댓글 2/2, 본문 블록 댓글 0건 확인</a></p></section>
+      <section><h3><a href="#issue-cause">이슈 원인</a></h3><p>제보 당시에는 SwiftUI 그리기 순서가 카드가 캐릭터 발을 덮었다. 최신 테스터 재제보의 빌드·원인은 미확정.</p></section>
+      <section><h3><a href="#issue-solution">해결방법</a></h3><p>이전 v1의 zIndex·카드 hit shape 수정이 현 빌드에 존재하는지 재검증. 현 빌드는 통과해 v2 코드 수정 없음.</p><p class="meta"><a href="#code-changes">코드 변경 상세</a></p></section>
+      <section><h3><a href="#issue-comparison">AS-IS → TO-BE</a></h3><p>이전 실제 캡처에서 발이 카드에 가려짐 → 현재 2026-11-15 Light/Dark 전체 캡처에서 카드 선 앞에 보임. v2 신규 수정 성과로 계산하지 않음.</p></section>
+    </div>
+  </section>
+  <section class="panel" aria-label="선택 이슈와 승인 범위">
+    <h2>선택 이슈와 승인 범위</h2>
+    <p>사용자 승인 발언: “둘다 수정하고 보고서에 코드레벨로 어디서부터 어디까지 왜 수정되었고 기획은 뭐고 의도는뭔지 모두 설명하는 보고서를 만들어줘”. <a href="../screens/2026-11-15-calendar-character-408e639f-plan-v2.html">계획 v2 HTML</a> · <a href="../screens/2026-11-15-calendar-character-408e639f-plan-v2.md">계획 v2 Markdown</a> · <a href="../screens/2026-11-03-calendar-character-408e639f-plan.md">기존 v1 계획</a>. 승인 범위는 재현·빌드 대조, 현 소스 결함이 확인될 때만 미필사 겹침 최소 수정, 검증·독립 보고다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>이슈</th><th>구현</th><th>기능 검증</th><th>UI 검증</th><th>최종 상태</th></tr></thead>
+      <tbody><tr><td>5번 Calendar 캐릭터</td><td>v2 코드 변경 없음; v1 수정 유지</td><td>현 소스 2/2 Pass</td><td>컴포넌트 부분 확인; 전체 Blocked</td><td>테스터 빌드 확인 대기</td></tr></tbody>
+    </table></div>
+  </section>
+  <!-- One issue per report. Copy this template for each issue and replace every token with verified content. -->
+  <article id="qa-5-calendar-character">
+    <span class="status">부분 검증 · 최종 Blocked</span>
+    <h2>Calendar 미필사 캐릭터와 명언 카드</h2>
+    <p><a href="https://app.notion.com/p/textbox-408e639fc7a4804dbcacd70a077de99f">Notion QA 원문</a></p>
+    <section id="notion-source">
+      <h3>Notion 원본 이슈</h3>
+      <p class="meta">page ID 408e639f-c7a4-804d-bcac-d70a077de99f · 생성 2026-10-29 08:52 UTC · 페이지 속성 마지막 수정 2026-11-03 13:03 UTC · 원문/댓글 재조회 2026-11-15 06:11:10 UTC</p>
+      <p>Status: In progress · Priority: 중간 · Device: iOS · Category: UI · 화면: calendar</p>
+      <div class="source-body"><p>페이지 본문 블록 없음. 제목은 “textbox 위의 캐릭터 위치 수정”이며 구체 요구와 첨부는 아래 첫 댓글에 있다.</p></div>
+      <p>제보 당시 첫 댓글 첨부: <a href="assets/2026-11-03-calendar-character-408e639f/notion-1.png">Light 원본 HEIC 보기용 PNG</a> · <a href="assets/2026-11-03-calendar-character-408e639f/notion-2.png">Dark 원본 HEIC 보기용 PNG</a>. 원본 HEIC도 같은 폴더에 보존. 현재 캡처와 구분한다.</p>
+    </section>
+    <section id="notion-comments">
+      <h3>Notion 댓글</h3>
+      <p class="meta">페이지 댓글 2건, has_more=false. 페이지 본문 블록 0개. 작성자는 Notion 사용자 정보로 확인했다. 조회 가능한 댓글 누락 없음.</p>
+      <div class="comments"><section><p class="meta">SooJi · 2026-10-29 08:56 UTC · 댓글 ID <code>408e639f-c7a4-80b5-a782-001d066280dd</code></p><blockquote>캐릭터가 필사가 있는 textbox 위로 올라와야 합니당!<br>안드로이드는 정확히 위치하고 있어서, iOS만 확인 부탁드리겠습니다</blockquote></section><section><p class="meta">SooJi · 2026-11-04 13:37 UTC · 댓글 ID <code>40ee639f-c7a4-807f-af75-001d14ebe5af</code></p><blockquote>아직 iOS 에 적용되지 않은 것으로 보여 확인 부탁드립니다!</blockquote></section></div>
+    </section>
+    <h3>문제와 재현 조건</h3>
+    <p><strong>기획·의도:</strong> Figma 미필사 Light 2985:21952 / Dark 3039:24906에서 100pt 캐릭터 발이 320×80pt 카드 상단선 앞에 놓이고 16pt 겹친다. 명언 카드 전체는 누르면 해당 날짜 Home으로 이동한다.</p><ol><li>회원 Calendar에서 미필사 날짜를 선택한다.</li><li>Light/Dark의 발·카드 경계를 확인한다.</li><li>카드 중앙과 상단 5pt를 눌러 Home 이동을 확인한다.</li></ol><p>테스터 댓글에는 앱 빌드·기기·날짜가 없으므로 동일 조건 재현 여부는 확인할 수 없다.</p>
+    <h3 id="issue-cause">이슈 원인</h3>
+    <p><strong>과거 확정 원인:</strong> <code>CalendarSelectedDaySection</code>의 <code>VStack(spacing: -16)</code>에서 카드가 안내 뒤에 선언돼 캐릭터 발 위에 그려졌다. 카드의 글자 없는 세로 패딩은 plain 버튼의 터치 영역에 포함되지 않았다. 기존 v1에서 그리기 순서와 hit shape를 각각 수정했다.</p><p><strong>이번 재제보:</strong> 현 HEAD에 두 수정이 모두 있고 표적 검사가 통과했다. 재제보가 이전 빌드, 다른 상태, 기기별 차이 중 무엇 때문인지는 증거가 없다. 현재 코드 결함이라고 추정해 다시 조정하지 않았다.</p>
+    <h3 id="issue-solution">해결방법과 실제 수정</h3>
+    <p><strong>v2 실제 조치:</strong> Notion 최신 댓글, 기존 수정 전후 증거, 현재 코드·Light/Dark 런타임을 대조했다. 현 소스에서 결함을 재현하지 못해 제품 코드 수정은 하지 않았다. 이전 v1의 목적과 코드 변경은 아래에 역사로 설명한다. 원치 않는 레이아웃 변형을 막기 위한 판단이다.</p><p>SwiftUI View는 Android Compose UI처럼 화면을 그린다. <code>zIndex</code>는 그리기 순서, <code>contentShape</code>는 버튼의 실제 터치 모양을 지정한다. TCA reducer는 Android MVI의 ViewModel 이벤트 처리에 가까우며 이번에는 그 계층을 바꾸지 않았다.</p>
+    <h3 id="code-changes">코드 수준 변경 내역</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>파일·심볼</th><th>수정 전 동작</th><th>수정 후 동작과 이유</th><th>호출자·계약·오류 처리 영향</th><th>코드·검증 증거</th></tr></thead>
+      <tbody><tr><td><a href="../../Fiilsa/Presentation/Calendar/CalendarSelectedQuoteSection.swift">CalendarSelectedQuoteSection.swift</a><br><code>CalendarSelectedDaySection</code> 27–46행<br>v1 기존 수정, v2 변경 없음</td><td>미필사 안내 뒤에 카드를 그려 발이 카드 배경·테두리 아래로 숨음.</td><td>기존 <code>.zIndex(1)</code>로 안내를 카드 앞에 그리고 <code>.allowsHitTesting(false)</code>로 카드 터치를 통과시킴. Figma 16pt 겹침과 이미지·문구·카드 크기를 유지하려는 의도.</td><td><code>CalendarView</code>가 선택 날짜 레코드를 전달. CalendarFeature state/action/effect, 월간 API, 완료 상태 조립은 변경하지 않음.</td><td>현 Light/Dark 캡처와 캐릭터 픽셀 테스트 1건 통과</td></tr><tr><td><a href="../../Fiilsa/Presentation/Calendar/CalendarSelectedQuoteSection.swift">CalendarSelectedQuoteSection.swift</a><br><code>CalendarSelectedQuoteSection.body</code> 121–128행<br>v1 후속 수정, v2 변경 없음</td><td>글자 없는 카드 상단 패딩을 눌러도 Home으로 이동하지 않음.</td><td>기존 <code>.contentShape(Rectangle())</code>가 패딩을 포함한 사각형을 터치 영역으로 지정. 카드 상단·중앙의 동일 이동을 보장.</td><td><code>CalendarView.onClick</code> → <code>CalendarFeature.bottomQuoteTapped</code> → <code>AppFeature.homeSelected</code>. 오류 처리·데이터 계약 변경 없음.</td><td>상단 5pt 탭 Light/Dark 테스트 1건 통과</td></tr></tbody>
+    </table></div>
+    <p><strong>코드 흐름과 수정 범위:</strong> 월간 응답의 선택 날짜 레코드 → <code>CalendarSelectedDayPresentation.resolve</code>의 미필사 분기 → 안내/캐릭터와 카드 조립 → 카드 탭 시 <code>bottomQuoteTapped</code> → 선택 날짜를 가진 Home. v2에서는 이 경로의 어느 파일도 수정하지 않았다. v1의 시각 계층 변경은 안내 그리기와 hit shape에만 닿았으며 domain/data와 앱 라우팅 계약에는 닿지 않는다.</p>
+    <h3 id="issue-comparison">수정 전 · 목표 기준 · 수정 후</h3>
+    <div class="comparison">
+      <figure><h3>AS-IS · 수정 전 실제 결과</h3><img src="assets/2026-11-03-calendar-character-408e639f/runtime-asis-light-full.png" alt="v1 수정 전 Calendar Light 전체 화면"><figcaption>2026-11-03 v1 수정 전 iPhone 17e / 390×844pt 전체 캡처. 발이 카드 선에 가려진 과거 AS-IS. 11월 15일 현 HEAD의 수정 전 화면으로 재구성한 것이 아님.</figcaption></figure>
+      <figure><h3>Figma · 목표 기준</h3><img src="assets/2026-11-03-calendar-character-408e639f/figma-light-2985-21952.png" alt="Figma Calendar 미필사 Light 전체 프레임"><figcaption>Figma Light 2985:21952, 360×816pt 전체 프레임. Dark 3039:24906도 별도 기준 이미지에 보존.</figcaption></figure>
+      <figure><h3>TO-BE · 수정 후 실제 결과</h3><img src="assets/2026-11-15-calendar-character-408e639f/preplan-attachments/B7D2D269-6E7B-4B29-B66F-6A4FF5AA2C2C.png" alt="2026-11-15 Calendar Light 전체 실행 화면"><figcaption>2026-11-15 현 HEAD iPhone 17e / iOS 26.5 / 390×844pt 전체 캡처. v1 코드가 유지된 현재 상태이며 v2 코드 수정 결과는 아님.</figcaption></figure>
+    </div>
+    <h3>검증 결과</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>검증 항목</th><th>실행 명령·절차·시각</th><th>실제 결과</th><th>증거</th></tr></thead>
+      <tbody><tr><td>캐릭터 발/카드 중앙</td><td>2026-11-15, CalendarUITests.testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances</td><td>Light/Dark Pass</td><td><a href="assets/2026-11-15-calendar-character-408e639f/preplan-test-summary.json">XCTest 요약</a> · <a href="assets/2026-11-15-calendar-character-408e639f/preplan-attachments/manifest.json">캡처 manifest</a></td></tr><tr><td>카드 상단 5pt</td><td>2026-11-15, CalendarUITests.testNoWritingQuoteCardTopEdgeNavigatesHomeInBothAppearances</td><td>Light/Dark Pass</td><td>동일 xcresult 요약</td></tr><tr><td>테스터 빌드 동일성</td><td>빌드·기기 식별 정보 없음</td><td>Blocked</td><td>11월 4일 댓글</td></tr><tr><td>Figma 조립 화면</td><td>360×816pt 대 390×844pt, fixture·광고 상태 상이</td><td>Blocked</td><td>전체 캡처 2종</td></tr></tbody>
+    </table></div>
+    <p><strong>컴포넌트:</strong> 100pt 캐릭터 발의 앞뒤 순서와 80pt 카드 터치는 현재 Light/Dark에서 부분 통과. <strong>조립 화면:</strong> 상태바·배경·하단 탐색을 포함한 전체 프레임은 크기·날짜/광고 상태가 달라 최종 수용 Blocked. 이번 v2에서 새 검증·수정 라운드로 통과 판정을 만들지 않았다. 기존 v1 QA의 1–3차 기록과 이번 재검증을 혼동하지 않는다.</p>
+    <h3>남은 항목과 다음 행동</h3>
+    <ul><li>테스터가 본 앱 빌드 번호, 기기, 선택 날짜, Light/Dark를 확보해 같은 상태에서 다시 확인한다.</li><li>현 빌드에서 새 결함이 재현되면 기존 v2 승인 범위의 겹침/터치 코드만 수정하고 최대 5차 Figma 대조를 기록한다.</li><li>동일 크기·상태의 전체 프레임 비교가 가능해질 때까지 최종 UI Pass와 Notion 완료 상태 변경을 하지 않는다.</li></ul>
+  </article>
+  <footer class="meta"><p><a href="../screens/2026-11-15-calendar-character-408e639f-plan-v2.html">계획 v2</a> · <a href="2026-11-15-calendar-character-408e639f-qa.md">v2 QA 기록</a> · <a href="2026-11-03-calendar-character-408e639f-qa.md">기존 v1 QA</a></p></footer>
+</main></body>
+</html>

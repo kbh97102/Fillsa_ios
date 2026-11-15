@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "9BA15756-C94B-469D-97D1-E661F75D4971.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Share full frame Dark_0_A12EDE7D-A868-462C-A9D3-7103E2BC5627.png",
+        "timestamp" : 1794718484.934
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "2002CB85-E8E4-4584-B1F9-6C0C445CBBCC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Share full frame Light_0_0CC25C04-C3BB-405D-A62E-C9D773F31A0D.png",
+        "timestamp" : 1794718476.876
+      }
+    ],
+    "testIdentifier" : "ShareUITests/testShareFullFrameLightAndDark()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/ShareUITests/testShareFullFrameLightAndDark"
+  }
+]

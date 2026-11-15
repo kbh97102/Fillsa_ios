@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "DD990AFD-15F1-4949-AC7E-FCD73B9059C1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Calendar no-writing dark full screen_0_B79E6569-F935-43DD-9B71-33E2585F8DA1.png",
+        "timestamp" : 1794718456.6
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B7D2D269-6E7B-4B29-B66F-6A4FF5AA2C2C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Calendar no-writing light full screen_0_88ACD7E7-527D-4BD4-9C17-E809B6E252ED.png",
+        "timestamp" : 1794718452.038
+      }
+    ],
+    "testIdentifier" : "CalendarUITests/testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/CalendarUITests/testNoWritingCharacterIsDrawnAboveQuoteCardInBothAppearances"
+  }
+]

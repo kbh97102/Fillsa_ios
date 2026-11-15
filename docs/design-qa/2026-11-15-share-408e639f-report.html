@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6번 · 공유하기 첫 클릭 흰 화면 · AS-IS/TO-BE</title>
+  <style>
+    :root { color-scheme: light; --ink:#182331; --muted:#526174; --line:#dce2e9; --paper:#fff; --accent:#165b50; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#f3f5f7; font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+    main { max-width:1280px; margin:auto; padding:48px 24px 80px; }
+    header { margin-bottom:28px; }
+    h1 { margin:8px 0 16px; font-size:clamp(28px,4vw,44px); line-height:1.25; }
+    h2 { margin:0 0 16px; font-size:25px; } h3 { margin-top:28px; }
+    a { color:#165caa; overflow-wrap:anywhere; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.1em; }
+    .meta, figcaption { color:var(--muted); font-size:14px; }
+    .notice { padding:16px 20px; border-left:4px solid #a96613; background:#fff6e4; }
+    .panel, article { margin-top:24px; padding:28px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    .comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .overview section { padding:16px; border:1px solid var(--line); border-radius:10px; }
+    .overview h3 { margin:0 0 8px; font-size:17px; }
+    .overview p { margin:0; }
+    .source-body, .comments { overflow-wrap:anywhere; }
+    figure { margin:0; padding:16px; border:1px solid var(--line); border-radius:10px; }
+    figure h3 { font-size:16px; margin:0 0 12px; }
+    img { display:block; max-width:100%; height:auto; margin:0 auto 12px; }
+    .missing { border:1px dashed #bac4d0; padding:24px 12px; color:var(--muted); }
+    .table-wrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; text-align:left; }
+    th,td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; }
+    th { background:#f3f6f8; }
+    code { overflow-wrap:anywhere; } pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; background:#f3f6f8; }
+    .status { display:inline-block; border:1px solid var(--line); border-radius:6px; padding:3px 10px; font-weight:600; }
+    @media(max-width:800px) { main { padding:24px 16px 48px; } .comparison, .overview { grid-template-columns:1fr; } .panel, article { padding:20px; } }
+    @media print { body { background:white; } main { padding:0; } .panel,article { border-radius:0; } figure, tr { break-inside:avoid; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">QA / AS-IS → TO-BE</div>
+    <h1>6번 · 공유하기 첫 클릭 흰 화면 · AS-IS/TO-BE</h1>
+    <p>현 iOS 빌드에서 첫 클릭 빈 흰 시트를 재현했다. 이미지와 시트 표시를 단일 presentation item으로 묶어 첫 클릭부터 이미지용 활동 목록이 열리게 했다. 기존 저장 이미지의 직사각형 모서리와 화면 디자인은 유지했다.</p>
+    <p class="meta">2026-11-15 KST · 기준 HEAD 3529baf · iPhone 17e / iOS 26.5 Simulator, 390×844pt · Notion 원문/댓글 재조회 2026-11-15 06:21 UTC</p>
+    <div class="notice"><strong>코드 수정 및 시뮬레이터 기능 검증 Pass · 최종 QA Blocked.</strong> 첫·두 번째 클릭 Light/Dark와 관련 회귀 6/6, 별도 Home 첫 진입 1/1 통과. 실제 카카오톡 앱 수신과 Figma 360×720pt 전체 화면 동일 조건 비교는 확인하지 못해 Notion은 In progress다.</div>
+  </header>
+  <section class="panel" aria-label="이슈 한눈에 보기">
+    <h2>이슈 한눈에 보기</h2>
+    <div class="overview">
+      <section><h3><a href="#notion-source">원본 이슈</a></h3><p>첫 댓글의 상단·아이콘·radius 요구 뒤, 최신 댓글에서 카카오톡 버튼 첫 클릭의 흰 화면을 제보했다.</p><p class="meta"><a href="#notion-comments">페이지 댓글 4/4, 본문 블록 0건 확인</a></p></section>
+      <section><h3><a href="#issue-cause">이슈 원인</a></h3><p>별도 @State 두 개가 시트 표시와 이미지 유효성을 따로 제어했다. 첫 시트 창은 열렸지만 UIActivityViewController 내용이 없었다.</p></section>
+      <section><h3><a href="#issue-solution">해결방법</a></h3><p>UIImage를 담은 optional ShareItem 하나로 .sheet(item:)을 열어, 이미지 없이 시트가 표시되는 경로를 없앴다.</p><p class="meta"><a href="#code-changes">코드 변경 상세</a></p></section>
+      <section><h3><a href="#issue-comparison">AS-IS → TO-BE</a></h3><p>수정 전 첫 탭: 흰 시트와 활동 목록 없음 → 수정 후 첫·두 번째 탭: 이미지용 활동 목록, Save Image, 닫기 표시.</p></section>
+    </div>
+  </section>
+  <section class="panel" aria-label="선택 이슈와 승인 범위">
+    <h2>선택 이슈와 승인 범위</h2>
+    <p>사용자 승인: “둘다 수정하고 보고서에 코드레벨로 어디서부터 어디까지 왜 수정되었고 기획은 뭐고 의도는뭔지 모두 설명하는 보고서를 만들어줘”. <a href="../screens/2026-11-15-share-408e639f-plan-v2.html">계획 v2 HTML</a> · <a href="../screens/2026-11-15-share-408e639f-plan-v2.md">계획 v2 Markdown</a>. 승인 범위는 첫 클릭 재현, 이미지/시트 표시 상태가 원인일 때의 단일 상태 수정, 관련 회귀·Figma QA와 독립 보고다. 이전 v1 상단·아이콘·radius 작업은 이번 신규 수정으로 계산하지 않는다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>이슈</th><th>구현</th><th>기능 검증</th><th>UI 검증</th><th>최종 상태</th></tr></thead>
+      <tbody><tr><td>6번 공유 첫 클릭</td><td>ShareView 단일 item 적용</td><td>Light/Dark 첫·재클릭 Pass; 회귀 6/6, Home 진입 1/1 Pass</td><td>시트 기능 Pass, 조립 화면 Blocked</td><td>실제 카카오톡 수신 확인 대기</td></tr></tbody>
+    </table></div>
+  </section>
+  <!-- One issue per report. Copy this template for each issue and replace every token with verified content. -->
+  <article id="qa-6-first-kakao-share">
+    <span class="status">시뮬레이터 기능 Pass · 최종 Blocked</span>
+    <h2>공유하기 카카오톡 버튼 첫 클릭 흰 화면</h2>
+    <p><a href="https://app.notion.com/p/408e639fc7a480d2a244f2918f3e034c">Notion QA 원문</a></p>
+    <section id="notion-source">
+      <h3>Notion 원본 이슈</h3>
+      <p class="meta">page ID 408e639f-c7a4-80d2-a244-f2918f3e034c · 생성 2026-10-29 06:46 UTC · 마지막 수정 2026-11-10 07:05 UTC · 원문/댓글 재조회 2026-11-15 06:21 UTC</p>
+      <p>제목: 공유하기 화면 · Status: In progress · Priority: 높음 · Device: iOS · Category: UI · 화면: home, calendar &gt; 공유하기</p>
+      <div class="source-body"><p>페이지 본문 블록 0개(<code>has_more=false</code>). 구체 요구는 아래 같은 discussion의 댓글 4건에 있다.</p></div>
+      <p>제보 첨부: 첫 댓글 Light/Dark/반경 참고 <a href="assets/qa-share-408e639f-20261101/notion-comment-1.png">이미지 1</a> · <a href="assets/qa-share-408e639f-20261101/notion-comment-2.png">이미지 2</a> (원본 HEIC도 같은 폴더). 최신 흰 시트 <a href="assets/2026-11-15-share-408e639f/notion-first-click-white.png">11월 10일 첨부</a>. 이 이미지는 테스터 당시 자료이며 아래 현 빌드 AS-IS와 구분한다.</p>
+    </section>
+    <section id="notion-comments">
+      <h3>Notion 댓글</h3>
+      <p class="meta">페이지 댓글 4건, next_cursor=null, has_more=false. 본문 블록 0개이므로 블록 댓글 대상 없음. 표시 이름은 Notion 응답 display_name 값. 네 댓글은 동일 discussion_id 70ae639f-c7a4-823e-acfe-0339c94e2bd0에 속한다.</p>
+      <div class="comments"><section><p class="meta">SooJi · 2026-10-29 08:51 UTC · 댓글 ID <code>408e639f-c7a4-802c-b790-001dc8521be5</code></p><blockquote>  1. iOS(다크모드) : 공유하기 &gt; 상단 안내 텍스트 미노출, 뒤로가기 버튼 미노출 → 노출되도록 수정 부탁드립니다 [첨부이미지 1 참고]<br><br><br>  2. iOS(라이트모드/다크모드) : 공유하기 &gt;  하단 아이콘 3개 🔗Figma와 같이 수정 부탁드립니다 [첨부이미지 1 참고]<br><br><br>  3. iOS(라이트/다크) : 공유하기 &gt; 이미지를 저장하면 테두리에 radius 처리가 되어 저장됩니다. radius 없이 저장 되도록 부탁드립니다! [첨부이미지 2 참고]</blockquote></section><section><p class="meta">다영 이 · 2026-11-02 07:51 UTC · 댓글 ID <code>40ce639f-c7a4-805f-bbcd-001de9fb0b92</code></p><blockquote>카카오톡 공유하기 이미지도 위와 같이 radius 적용되어 있습니다! 업참부! cc. @보훈 강 </blockquote></section><section><p class="meta">다영 이 · 2026-11-10 07:04 UTC · 댓글 ID <code>414e639f-c7a4-8023-81b9-001defe33b55</code></p><blockquote>iOS) radius 제거 확인완료!</blockquote></section><section><p class="meta">다영 이 · 2026-11-10 07:04 UTC · 댓글 ID <code>414e639f-c7a4-8074-bebc-001dba06355c</code></p><blockquote>iOS) 카카오톡 버튼 첫클릭 시, 흰화면만 나옴. 닫고 다시 클릭하면 정상적으로 나옴. cc. @보훈 강 </blockquote></section><p class="meta">첫 댓글의 “Figma” 링크: <a href="https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-10851">하단 아이콘 Dark 노드 2929:10851</a>. 첫 세 요구의 기존 조치 및 radius 확인은 <a href="2026-11-01-share-408e639f-qa.md">v1 QA</a>에 기록했다.</p></div>
+    </section>
+    <h3>문제와 재현 조건</h3>
+    <p><strong>기획·의도:</strong> Figma Share 화면의 카카오톡 버튼(하단 Light 2929:18548, Dark 2929:10851)을 누르면 현재 선택한 270×400pt 카드 이미지를 iOS 시스템 공유 시트에 전달한다. 사진 저장도 같은 렌더러를 사용하며 내보낸 이미지 네 모서리는 불투명한 직사각형이다. Figma에는 시스템 시트 내부가 없으므로 새 앱 소유 UI는 추가하지 않는다.</p><ol><li>앱을 새 프로세스로 실행해 Share 첫 가이드를 닫는다.</li><li>Light/Dark 각각 카카오톡 버튼을 첫 탭하고 시트가 채워지는지 확인한다.</li><li>시트를 닫고 같은 버튼을 두 번째 탭한다.</li></ol><p>테스터 댓글에는 앱 빌드·iPhone 기종·iOS 버전·카카오톡 설치 여부가 없다. 현 소스의 독립 재현 환경은 iPhone 17e / iOS 26.5 Simulator다.</p>
+    <h3 id="issue-cause">이슈 원인</h3>
+    <p><strong>관찰된 사실:</strong> 수정 전 첫 탭은 흰 시트 창만 열렸다. 접근성 트리에 <code>ActivityListView</code>와 <code>UIActivityContentView</code>가 없었다. 버튼은 UIImage와 Boolean을 순서대로 갱신했고 <code>.sheet(isPresented:)</code> 안에서 이미지가 있을 때만 UIKit 브리지를 만들었다.</p><p><strong>원인 판단:</strong> 표시 조건과 내용 준비 조건이 분리돼 빈 sheet content가 가능한 설계였다. 두 조건을 optional item 하나로 묶자 같은 첫 탭에서 UIKit 활동 목록이 생성됐고 재탭도 통과했다. SwiftUI 내부 상태 갱신 순서를 직접 추적한 것은 아니므로 구체적인 프레임 타이밍까지 확정하지 않는다. 진단 테스트의 의도적 <code>XCTFail(app.debugDescription)</code>은 접근성 트리 채집 방법이다.</p>
+    <h3 id="issue-solution">해결방법과 실제 수정</h3>
+    <p><strong>실제 수정:</strong> ShareView의 두 로컬 상태와 조건부 sheet content를 삭제하고, 이미지가 있는 경우에만 식별 가능한 <code>ShareItem</code>을 만들어 <code>.sheet(item:)</code>에 건넸다. <code>ActivityView</code>와 TCA <code>shareCompleted</code> action은 재사용했다. <code>ShareImageRenderer</code>, 사진 저장·복사, Home/Calendar 호출자, data/domain/API 계약은 수정하지 않았다.</p><p><strong>iOS 개념:</strong> SwiftUI View는 Android Compose UI처럼 현재 상태로 화면을 만든다. <code>@State</code>는 Compose의 <code>remember</code>에 가까운 View 로컬 상태다. <code>.sheet(item:)</code>은 데이터가 있을 때만 시트를 표시하므로 표시 여부와 payload가 일치한다. <code>UIActivityViewController</code>는 UIKit의 시스템 공유 화면을 SwiftUI에 연결한 것으로 Android의 공유 intent chooser에 가깝다. Boolean 두 개를 유지하거나 다음 run loop로 지연하는 대안은 빈 조합·기기 속도 의존을 남기므로 채택하지 않았다.</p>
+    <h3 id="code-changes">코드 수준 변경 내역</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>파일·심볼</th><th>수정 전 동작</th><th>수정 후 동작과 이유</th><th>호출자·계약·오류 처리 영향</th><th>코드·검증 증거</th></tr></thead>
+      <tbody><tr><td><a href="../../Fiilsa/Presentation/HomeSub/ShareView.swift#L9">ShareView.swift:9</a><br><code>ShareView.@State</code></td><td><code>UIImage?</code>와 <code>Bool</code>을 별도 보유. 네 조합 중 이미지 nil + 표시 true가 가능했다.</td><td><code>ShareItem?</code> 하나가 이미지와 표시를 함께 표현. nil이면 닫힘, non-nil이면 유효한 공유 payload다.</td><td>View 로컬 상태만 교체. TCA State/Action/Reducer, API와 저장 데이터 형식은 동일.</td><td>수정 전 흰 시트 캡처 → 첫·두 번째 탭 UI 테스트</td></tr>
+  <tr><td><a href="../../Fiilsa/Presentation/HomeSub/ShareView.swift#L37">ShareView.swift:37</a><br><code>body.sheet</code></td><td><code>.sheet(isPresented:)</code>가 Bool로 먼저 열리고 <code>if let shareImage</code>가 실패하면 내용 없는 View.</td><td><code>.sheet(item:)</code>가 받은 <code>item.image</code>를 조건 분기 없이 <code>ActivityView</code>에 전달. 닫힐 때 기존 <code>shareCompleted</code> 전송.</td><td>UIKit <code>UIActivityViewController(activityItems:)</code> 계약은 UIImage 1개로 동일. 별도 nil 정리 코드 제거; SwiftUI binding이 dismissal 시 nil 처리.</td><td><a href="assets/2026-11-15-share-408e639f/first-after-pass/test-summary.json">수정 후 첫 탭 요약</a></td></tr>
+  <tr><td><a href="../../Fiilsa/Presentation/HomeSub/ShareView.swift#L127">ShareView.swift:127</a><br><code>bottomSection</code> 카카오톡 액션</td><td>렌더 성공 후 이미지 할당, 이어 Boolean true. 두 갱신의 시트 생성 시점이 분리됨.</td><td>렌더 성공 시 <code>shareItem = ShareItem(image: image)</code> 한 번만 설정. 실패하면 기존처럼 화면 유지.</td><td><code>ShareImageRenderer</code> 선택 배경·크기, 저장/복사 버튼 로직, Home/Calendar 라우트 동일. 새 오류 팝업 없음.</td><td><a href="assets/2026-11-15-share-408e639f/regression-summary.json">회귀 6/6</a></td></tr>
+  <tr><td><a href="../../Fiilsa/Presentation/HomeSub/ShareView.swift#L214">ShareView.swift:214</a><br><code>ShareItem</code> 신규</td><td>시트 표시와 이미지를 함께 담는 타입 없음.</td><td><code>Identifiable</code>의 UUID와 UIImage만 보유. SwiftUI의 item sheet에 필요한 최소 payload.</td><td>외부 공개 타입·도메인 모델/API 추가 없음. 탭마다 새 ID로 재표시 가능.</td><td>Light/Dark 첫·재클릭 Pass</td></tr>
+  <tr><td><a href="../../FiilsaUITests/ShareUITests.swift#L53">ShareUITests.swift:53</a><br><code>testFirstKakaoSharePresentation</code> 신규</td><td>기존 UI 테스트는 Share 화면·저장·복사만 보고 카카오톡 첫 탭을 누르지 않음.</td><td>두 테마의 새 프로세스에서 1·2회 탭, ActivityListView·헤더 이미지·Save Image 확인 후 닫고 재진입. 각 전체 캡처 보존.</td><td>시뮬레이터의 영어 시스템 항목 텍스트를 검사하므로 OS 지역 설정이 달라지면 테스트 표기를 조정해야 함. 실제 카카오톡 앱 수신은 별도.</td><td><a href="assets/2026-11-15-share-408e639f/first-after-pass/test-summary.json">UI 테스트 1/1</a></td></tr>
+  <tr><td><a href="../../FiilsaUITests/ShareUITests.swift#L83">ShareUITests.swift:83</a><br><code>testHomeShareActionOpensFirstShareSheet</code> 신규</td><td>Home에서 실제 Share 경유 첫 탭은 검사하지 않았다. 최초 진단은 첫 진입 안내를 닫지 않아 버튼 탭이 안내에 가로채였다.</td><td><code>home.share</code>로 진입하고 안내가 있으면 닫은 뒤 카카오톡 첫 탭의 활동 목록·Save Image를 확인한다.</td><td>제품 동작 변경 없음. 첫 진입 안내의 기존 의도를 존중하며 Home 라우트와 시트 표시를 함께 검사한다.</td><td><a href="assets/2026-11-15-share-408e639f/home-entry-summary.json">Home 진입 1/1</a></td></tr></tbody>
+    </table></div>
+    <p><strong>변경 전 순서:</strong> 카카오톡 버튼 → <code>renderCurrentCard</code> → 이미지 상태 설정 → 표시 Bool 설정 → 조건부 UIKit 브리지. 빈 내용의 시트 경로가 존재했다.</p><pre>@State private var shareImage: UIImage?
+@State private var isShareSheetPresented = false
+...
+shareImage = image
+isShareSheetPresented = true
+...
+.sheet(isPresented: $isShareSheetPresented) {
+    if let shareImage { ActivityView(activityItems: [shareImage]) }
+}
+</pre><p><strong>변경 후 순서:</strong> 카카오톡 버튼 → 같은 렌더러 → 이미지가 있으면 단일 item 설정 → item을 받은 sheet가 UIKit 공유 컨트롤러를 만든다 → 닫힘 시 item nil 및 기존 TCA <code>shareCompleted</code>. 실패 시 아무 시트도 열지 않는다.</p><pre>@State private var shareItem: ShareItem?
+...
+guard let image = renderCurrentCard(viewStore: viewStore) else { return }
+shareItem = ShareItem(image: image)
+...
+.sheet(item: $shareItem, onDismiss: {
+    viewStore.send(.shareCompleted)
+}) { item in
+    ActivityView(activityItems: [item.image])
+}
+</pre><p>호출자 <code>AppView</code>와 Home/Calendar Share 진입, <code>ShareFeature</code> reducer/effect, 사진 보관함 권한 분기, 복사 문자열, 네 모서리 불투명 렌더링은 동일하다. 이 변경은 View의 표시 상태 계약만 교체한다.</p>
+    <h3 id="issue-comparison">수정 전 · 목표 기준 · 수정 후</h3>
+    <div class="comparison">
+      <figure><h3>AS-IS · 수정 전 실제 결과</h3><img src="assets/2026-11-15-share-408e639f/first-before/F4DF19DB-34CD-4E50-A005-F5428F8B91C9.png" alt="현재 소스 수정 전 첫 탭의 빈 흰 공유 시트 전체 캡처"><figcaption>2026-11-15 15:13 KST, 기준 HEAD, iPhone 17e / iOS 26.5 Simulator, 390×844pt 전체 캡처. 첫 탭 후 2초. 제보 당시 첨부와 별도로 현 빌드에서 재현.</figcaption></figure>
+      <figure><h3>Figma · 목표 기준</h3><img src="assets/qa-share-408e639f-20261101/figma-share-light.png" alt="Figma Share Light 전체 프레임"><figcaption>Figma 파일 VdFocqyqTgevMVCQxwAQ2X, Share Light 2929:18543, 360×720pt. Dark 2929:10850도 별도 기준에 보존. 시스템 공유 시트 내부는 Figma 프레임에 없다.</figcaption></figure>
+      <figure><h3>TO-BE · 수정 후 실제 결과</h3><img src="assets/2026-11-15-share-408e639f/first-after-pass/C92DA47C-953A-4D4E-A564-C88C01E43A01.png" alt="수정 후 Light 첫 탭의 이미지용 활동 목록이 있는 공유 시트 전체 캡처"><figcaption>2026-11-15 15:20 KST, 수정 후 iPhone 17e / iOS 26.5 Simulator, 390×844pt 전체 캡처. 첫 탭에 활동 목록·Save Image가 표시됨. 시스템 미리보기 상단 아이콘은 시뮬레이터 자리 표시로, 실제 카카오톡 수신 이미지 검증은 아님.</figcaption></figure>
+    </div>
+    <h3>검증 결과</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>검증 항목</th><th>실행 명령·절차·시각</th><th>실제 결과</th><th>증거</th></tr></thead>
+      <tbody><tr><td>수정 전 첫 탭 재현</td><td>2026-11-15, ShareUITests 진단, 새 프로세스에서 탭 후 2초</td><td>흰 시트; ActivityListView 없음. 진단 <code>XCTFail</code>은 트리 수집 목적</td><td><a href="assets/2026-11-15-share-408e639f/first-before/F4DF19DB-34CD-4E50-A005-F5428F8B91C9.png">AS-IS 캡처</a> · <a href="assets/2026-11-15-share-408e639f/first-before/test-summary.json">접근성 트리</a></td></tr>
+  <tr><td>Light/Dark 첫·두 번째 탭</td><td>2026-11-15, <code>ShareUITests.testFirstKakaoSharePresentation</code></td><td>1/1 Pass, 네 번 모두 활동 목록·헤더 이미지·Save Image 있음</td><td><a href="assets/2026-11-15-share-408e639f/first-after-pass/test-summary.json">XCTest 요약</a> · <a href="assets/2026-11-15-share-408e639f/first-after-pass/manifest.json">네 캡처 manifest</a></td></tr>
+  <tr><td>저장·복사·이미지·진입 회귀</td><td>2026-11-15, ShareUITests 3 + ShareImageTests 1 + CalendarUITests 1 + HomeUITests 1</td><td>6/6 Pass, 0 Fail. 저장 성공·복사 토스트·내보낸 이미지 네 모서리 불투명·Calendar Share 진입·Home 버튼 검사</td><td><a href="assets/2026-11-15-share-408e639f/regression-summary.json">회귀 요약</a></td></tr>
+  <tr><td>Home 실제 진입과 첫 공유</td><td>2026-11-15, <code>ShareUITests.testHomeShareActionOpensFirstShareSheet</code></td><td>첫 진입 안내를 닫은 뒤 1/1 Pass. 초기 진단 실패는 안내 미처리 테스트 절차 때문이며 제품 회귀 결함으로 분류하지 않음</td><td><a href="assets/2026-11-15-share-408e639f/home-entry-summary.json">별도 XCTest 요약</a></td></tr>
+  <tr><td>Share 조립 화면 Light/Dark</td><td>2026-11-15, 수정 후 전체 화면 캡처</td><td>캡처 확보. Figma 360×720pt와 기기 390×844pt/fixture 상태가 달라 최종 비교 Blocked</td><td><a href="assets/2026-11-15-share-408e639f/regression-attachments/CA01E2E7-D926-4963-B97B-5E9033ABC988.png">Light 전체</a> · <a href="assets/2026-11-15-share-408e639f/regression-attachments/C399816C-A31E-4837-A073-8518D8AC8133.png">Dark 전체</a></td></tr>
+  <tr><td>실제 카카오톡 수신</td><td>설치된 실기기 없음</td><td>Blocked; 수신 이미지와 네 모서리 직접 확인 불가</td><td>테스터 재검증 필요</td></tr></tbody>
+    </table></div>
+    <p><strong>1차 · Share 버튼 컴포넌트:</strong> Figma 하단 Light 2929:18548/Dark 2929:10851의 기존 아이콘·문구·배치는 수정하지 않았다. 기존 v1 수용과 수정 전/후 전체 캡처를 대조했다. <strong>2차 · 시스템 시트 기능:</strong> 수정 전 첫 탭 빈 흰 시트, 수정 후 두 테마 첫·두 번째 탭의 활동 목록 생성 및 닫기 통과. 시스템 시트 자체는 Figma 대상이 아니다. <strong>조립 화면 최종:</strong> Figma 360×720pt와 런타임 390×844pt, fixture 문구·인접 카드 상태가 다르므로 Blocked. 최대 5차 규칙 안에서 무리하게 Pass를 선언하지 않는다. 이전 v1 상단·아이콘·radius 검증은 이번 신규 UI 수정으로 세지 않는다.</p>
+    <h3>남은 항목과 다음 행동</h3>
+    <ul><li>카카오톡이 설치된 실제 iPhone에서 첫·두 번째 공유, 전달 이미지 내용과 네 모서리를 테스터가 확인한다.</li><li>Figma 360×720pt와 동일한 크기·상태·데이터의 Share 전체 화면을 확보해 조립 화면 수용을 판단한다.</li><li>새 확인이 끝나기 전 Notion Status는 In progress로 두며, 이번 문서로 완료를 추정하지 않는다.</li></ul>
+  </article>
+  <footer class="meta"><p><a href="../screens/2026-11-15-share-408e639f-plan-v2.html">계획 v2</a> · <a href="2026-11-15-share-408e639f-qa.md">QA 기록</a> · <a href="2026-11-01-share-408e639f-qa.md">기존 v1 QA</a> · <a href="assets/2026-11-15-share-408e639f/regression-attachments/manifest.json">수정 후 회귀 캡처 manifest</a></p></footer>
+</main></body>
+</html>

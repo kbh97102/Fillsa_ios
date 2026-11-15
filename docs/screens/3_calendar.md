@@ -1,5 +1,9 @@
 # [Calendar] `3.calendar`
 
+## 2026-11-15 · 5번 캐릭터 위치 후속 계획 v2
+
+- [계획 Markdown](2026-11-15-calendar-character-408e639f-plan-v2.md) · [계획 HTML](2026-11-15-calendar-character-408e639f-plan-v2.html) · [v2 QA](../design-qa/2026-11-15-calendar-character-408e639f-qa.md) · [코드 수준 AS-IS/TO-BE 보고서](../design-qa/2026-11-15-calendar-character-408e639f-report.html). Figma 미필사 Light `2985:21952`/Dark `3039:24906`을 기준으로 현 소스의 캐릭터 겹침·카드 탭 2/2를 재검증했다. 기존 v1 수정이 동작해 v2 제품 코드 변경은 없다. 테스터 빌드 식별과 전체 프레임 수용은 Blocked다.
+
 ## 2026-11-03 · 완료 날짜 액션 후속 QA · 9번
 
 - Figma 파일 https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X, 완료 Light 전체 `2987:22796`/Dark `3051:899` (각 360×1101 긴 프레임). 완료 카드의 42pt 액션은 Light 복사 `2987:22957`·공유 `2987:22962`·좋아요 `2987:22967`·이미지 등록 `2987:22972`, Dark `3051:1056`/`3051:1061`/`3051:1066`/`3051:1071`. [9번 계획](2026-11-03-calendar-actions-3f4e639f-plan.md)·[독립 QA](../design-qa/2026-11-03-calendar-actions-3f4e639f-qa.md).

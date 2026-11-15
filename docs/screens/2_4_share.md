@@ -1,5 +1,9 @@
 # Share · `2-4.img_share`
 
+## 2026-11-15 · 6번 첫 클릭 흰 공유 시트 후속 계획 v2
+
+- [계획 Markdown](2026-11-15-share-408e639f-plan-v2.md) · [계획 HTML](2026-11-15-share-408e639f-plan-v2.html) · [v2 QA](../design-qa/2026-11-15-share-408e639f-qa.md) · [코드 수준 AS-IS/TO-BE 보고서](../design-qa/2026-11-15-share-408e639f-report.html). 목표 Share Light `2929:18543`/Dark `2929:10850`을 기준으로 첫 탭 빈 시트를 재현해 단일 이미지 item으로 수정했다. Light/Dark 첫·재탭과 관련 회귀 6/6, Home 첫 진입 1/1이 통과했다. 실제 카카오톡 수신과 Share 조립 화면 전체 Figma 수용은 Blocked다.
+
 ## Figma UI 기준 · 2026-11-01 QA
 
 - Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X

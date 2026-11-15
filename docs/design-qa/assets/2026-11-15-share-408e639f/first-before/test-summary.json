@@ -1,0 +1,49 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "CE56066E-B7A3-4A0D-8249-0095E5227289",
+        "deviceName" : "iPhone 17e",
+        "modelName" : "iPhone 17e",
+        "osBuildNumber" : "23F77",
+        "osVersion" : "26.5",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "Fiilsa · Built with macOS 26.6.2",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1794723474.942,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "skippedTests" : 0,
+  "startTime" : 1794723435.287,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "failed - Attributes: Application, 0x105c283c0, pid: 22992, label: 'Fillsa'\nElement subtree:\n →Application, 0x105c283c0, pid: 22992, label: 'Fillsa'\n    Window (Main), 0x105c28500, {{0.0, 0.0}, {390.0, 844.0}}\n      Other, 0x105c28640, {{0.0, 0.0}, {390.0, 844.0}}\n        Other, 0x105c28780, {{0.0, 0.0}, {390.0, 844.0}}\n          Other, 0x105c288c0, {{-390.0, -844.0}, {1170.0, 2532.0}}\n          Other, 0x105c28a00, {{0.0, 0.0}, {390.0, 844.0}}\n            Other, 0x105c28b40, {{0.0, 0.0}, {390.0, 844.0}}\n              Button, 0x105c28c80, {{21.0, 62.0}, {32.0, 32.0}}, label: 'share_back'\n              StaticText, 0x105c28dc0, {{112.0, 109.0}, {166.0, 24.0}}, label: '배경을 선택해주세요.'\n              StaticText, 0x105c28f00, {{83.2, 137.0}, {223.7, 19.3}}, label: '필사한 문장이 이미지로 저장됩니다.'\n              CollectionView, 0x105c29040, {{0.0, 186.3}, {390.0, 474.7}}\n                Cell, 0x105c29180, {{0.0, 186.3}, {390.0, 474.7}}\n                  Other, 0x105c292c0, {{0.0, 186.3}, {390.0, 474.7}}\n                    Other, 0x105c29400, {{0.0, 186.3}, {390.0, 474.7}}\n                      Other, 0x105c29540, {{0.0, 186.3}, {390.0, 474.7}}\n                        Other, 0x105c29680, {{60.0, 223.7}, {270.0, 400.0}}\n                          StaticText, 0x105c297c0, {{88.0, 385.8}, {214.0, 38.3}}, label: '위대한 사랑이 있는 곳에는 언제나 기적이 있다.'\n                          StaticText, 0x105c29900, {{165.3, 442.2}, {59.3, 19.3}}, label: '윌라 캐더'\n                Other, 0x105c29a40, {{357.0, 186.3}, {30.0, 474.7}}, label: 'Vertical scroll bar, 8 pages', value: 0%\n                  Other, 0x105c29b80, {{384.0, 651.0}, {3.0, 7.0}}\n                Other, 0x105c29cc0, {{357.0, 186.3}, {30.0, 474.7}}, label: 'Vertical scroll bar, 8 pages', value: 0%\n                  Other, 0x105c29e00, {{384.0, 651.0}, {3.0, 7.0}}\n              Button, 0x105c29f40, {{72.7, 691.0}, {48.0, 69.0}}, label: '저장'\n                Image, 0x105c2a080, {{84.7, 703.0}, {24.0, 24.0}}, label: 'share_save'\n                StaticText, 0x105c2a1c0, {{84.5, 743.0}, {24.3, 17.0}}, label: '저장'\n              Button, 0x105c2a300, {{170.7, 691.0}, {48.0, 69.0}}, label: '복사'\n                Image, 0x105c2a440, {{185.0, 705.3}, {19.3, 19.3}}, label: 'share_copy'\n                StaticText, 0x105c2a580, {{182.5, 743.0}, {24.3, 17.0}}, label: '복사'\n              Button, 0x105c2a6c0, {{268.7, 691.0}, {48.7, 69.0}}, label: '카카오톡'\n                Image, 0x105c2a800, {{269.0, 691.0}, {48.0, 48.0}}, label: 'share_kakao'\n                StaticText, 0x105c2a940, {{268.7, 743.0}, {48.7, 17.0}}, label: '카카오톡'\n      Other, 0x105c2aa80, {{0.0, 0.0}, {390.0, 844.0}}\n        Other, 0x105c2abc0, {{-390.0, -844.0}, {1170.0, 2532.0}}\n        Other, 0x105c2ad00, {{0.0, 47.0}, {390.0, 797.0}}\n          Other, 0x105c2ae40, {{0.0, 47.0}, {390.0, 797.0}}\n            Other, 0x105c2af80, {{0.0, 47.0}, {390.0, 797.0}}\n              Other, 0x105c2b0c0, {{0.0, 47.0}, {390.0, 797.0}}\n                Other, 0x105c2b200, {{0.0, 47.0}, {390.0, 797.0}}\nPath to element:\n →Application, 0x105c283c0, pid: 22992, label: 'Fillsa'\nQuery chain:\n →Find: Target Application 'kbhdev.Fiilsa'\n  Output: {\n    Application, 0x105c28280, pid: 22992, label: 'Fillsa'\n  }\n",
+      "targetName" : "FiilsaUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "ShareUITests/testFirstKakaoSharePresentation()",
+      "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/ShareUITests/testFirstKakaoSharePresentation",
+      "testName" : "testFirstKakaoSharePresentation()"
+    }
+  ],
+  "title" : "Test - Fiilsa",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}

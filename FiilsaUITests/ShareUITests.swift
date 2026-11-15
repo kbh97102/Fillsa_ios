@@ -48,4 +48,51 @@ final class ShareUITests: XCTestCase {
             app.terminate()
         }
     }
+
+    @MainActor
+    func testFirstKakaoSharePresentation() throws {
+        let app = XCUIApplication()
+        for (theme, arguments) in [
+            ("Light", ["-ui-testing-share"]),
+            ("Dark", ["-ui-testing-share", "ui-testing-theme-dark"])
+        ] {
+            app.launchArguments = arguments
+            app.launch()
+            let kakao = app.buttons["카카오톡"]
+            XCTAssertTrue(kakao.waitForExistence(timeout: 3))
+
+            for attempt in 1...2 {
+                kakao.tap()
+                XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10))
+                XCTAssertTrue(app.navigationBars["UIActivityContentView"].images.firstMatch.exists)
+                XCTAssertTrue(app.staticTexts["Save Image"].exists)
+
+                let attachment = XCTAttachment(screenshot: app.screenshot())
+                attachment.name = "Kakao share sheet \(theme) attempt \(attempt)"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+
+                app.buttons["header.closeButton"].tap()
+                XCTAssertTrue(kakao.waitForExistence(timeout: 3))
+            }
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    func testHomeShareActionOpensFirstShareSheet() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-home"]
+        app.launch()
+        let share = app.buttons["home.share"]
+        XCTAssertTrue(share.waitForExistence(timeout: 3))
+        share.tap()
+        let kakao = app.buttons["카카오톡"]
+        XCTAssertTrue(kakao.waitForExistence(timeout: 3))
+        let guide = app.staticTexts["좌우로 움직여 이미지를 선택해주세요."]
+        if guide.exists { guide.tap() }
+        kakao.tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Save Image"].exists)
+    }
 }
