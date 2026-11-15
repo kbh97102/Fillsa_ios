@@ -3,6 +3,23 @@ import XCTest
 
 final class CalendarUITests: XCTestCase {
     @MainActor
+    func testMonthlyCountsDoNotOpenListInBothAppearances() throws {
+        for theme in ["light", "dark"] {
+            for xOffset in [87.0, 39.0] {
+                let app = launchCalendar(theme: theme, state: "no-writing")
+                let calendar = app.descendants(matching: .any)["calendarMonthCard"]
+                XCTAssertTrue(calendar.waitForExistence(timeout: 3))
+                let point = app.coordinate(withNormalizedOffset: .zero).withOffset(
+                    CGVector(dx: app.frame.width - xOffset, dy: app.frame.height * 0.595)
+                )
+                point.tap()
+                XCTAssertTrue(calendar.waitForExistence(timeout: 2), "Monthly count opened List in \(theme)")
+                app.terminate()
+            }
+        }
+    }
+
+    @MainActor
     func testNoWritingQuoteCardTopEdgeNavigatesHomeInBothAppearances() throws {
         for theme in ["light", "dark"] {
             let app = launchCalendar(theme: theme, state: "no-writing")

@@ -1,5 +1,9 @@
 # Development Progress
 
+## 2026-11-15 · Notion 1번 Calendar 집계 List 이동 제거
+
+- 사용자 `ㄱㄱ`로 공통 계획 v1 승인 후 `CalendarCountSection`의 하트·불꽃 단일 Button과 TCA `countTapped`/`quoteListSelected` 분기를 제거했다. iPhone 17e/iOS26.5에서 수정 전 Light/Dark 4회 탭 모두 List 이동을 재현했고 수정 후 4회 모두 Calendar 유지. 명언 카드 Home·List fixture 회귀 2/2 통과, Light 전체 PNG 전후 동일 해시. [iOS QA](design-qa/2026-11-15-calendar-list-414e639f-qa.md) · [공통 AS-IS/TO-BE 보고서](../../../AndroidStudioProjects/Fillsa/docs/design-qa/2026-11-15-calendar-list-414e639f-report.html). 전체 Figma 360pt 대 런타임 390pt 및 기존 차이로 최종 시각 검증은 Blocked. Notion 상태는 변경하지 않았다.
+
 ## 2026-11-15 · Notion QA 5·6번 후속 검증과 공유 첫 클릭 수정
 
 - [5번 계획 v2](screens/2026-11-15-calendar-character-408e639f-plan-v2.md) 승인 후 현 소스의 Calendar 미필사 캐릭터/카드 탭 Light·Dark 검사 2/2 통과를 확인했다. 기존 v1 코드가 동작해 새 제품 코드 변경 없음. [5번 독립 QA](design-qa/2026-11-15-calendar-character-408e639f-qa.md) · [코드 수준 보고서](design-qa/2026-11-15-calendar-character-408e639f-report.html). 테스터 빌드·전체 Figma 화면은 Blocked.

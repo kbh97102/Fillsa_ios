@@ -32,7 +32,6 @@ struct CalendarFeature {
         case monthChanged(Date)
         case daySelected(Date)
         case bottomQuoteTapped
-        case countTapped
         case likeTapped(Int, Bool)
         case likeUpdated(Int, Bool, Result<Int, ErrorResponse>)
         case imageTapped(Int)
@@ -55,7 +54,6 @@ struct CalendarFeature {
 
         enum Delegate: Equatable {
             case homeSelected(Date)
-            case quoteListSelected(Date)
             case memberAccessLost
         }
     }
@@ -100,9 +98,6 @@ struct CalendarFeature {
 
             case .bottomQuoteTapped:
                 return .send(.delegate(.homeSelected(state.selectedDay)))
-
-            case .countTapped:
-                return .send(.delegate(.quoteListSelected(state.selectedDay)))
 
             case let .likeTapped(dailyQuoteSeq, isLike):
                 guard let record = selectedCompletedRecord(in: state), record.dailyQuoteSeq == dailyQuoteSeq else {

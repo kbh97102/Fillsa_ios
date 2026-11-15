@@ -61,10 +61,7 @@ struct CalendarView: View {
                     )
                     CalendarCountSection(
                         likeCount: viewStore.monthlySummary.likeCount,
-                        writingCount: viewStore.monthlySummary.typingCount,
-                        countOnClick: {
-                            viewStore.send(.countTapped)
-                        }
+                        writingCount: viewStore.monthlySummary.typingCount
                     )
                     .padding(.top, 10)
 

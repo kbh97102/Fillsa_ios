@@ -1,5 +1,11 @@
 # [Calendar] `3.calendar`
 
+## 2026-11-15 · 1번 월간 집계 List 이동 제거
+
+- [Notion 원본](https://app.notion.com/p/List-414e639fc7a480dd9646ceccc8c954cb) · [iOS QA 기록](../design-qa/2026-11-15-calendar-list-414e639f-qa.md). 양 OS 공통 승인 계획 v1과 AS-IS/TO-BE HTML은 Android 저장소 `docs/screens/2026-11-15-calendar-list-414e639f-plan.md` 및 `docs/design-qa/2026-11-15-calendar-list-414e639f-report.html`에 보관했다. 사용자의 `ㄱㄱ` 승인으로 아래의 과거 월 통계→List 계약을 대체했다.
+- Figma [Calendar 파일](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13366), Light 전체 `2985:21952`/`2987:22796`와 통계 `2987:23057`/`2987:23117`, Dark 전체 `3039:24906`/`3051:899`와 통계 `3039:25035`/`3051:1040`. 360×816 또는 360×1101pt, Light/Dark, 미필사·완료 상태. 전체 기준 이미지는 아래 Figma UI 기준 및 `docs/design-qa/assets/calendar-figma/` 경로에 보관했다.
+- 대상 `CalendarCountSection`은 `CalendarView`의 월 카드 아래 하트·불꽃 수치를 표시하며 탭 액션은 없다. iPhone 17e/iOS 26.5 fixture에서 수정 전 4회 탭 실패→수정 후 4회 통과, Light 전체 화면 전후 PNG는 동일 해시였다. 390×844pt 런타임과 360×816pt Figma 크기가 달라 전체 화면 최종 시각 판정은 [QA 기록](../design-qa/2026-11-15-calendar-list-414e639f-qa.md)의 Blocked다.
+
 ## 2026-11-15 · 5번 캐릭터 위치 후속 계획 v2
 
 - [계획 Markdown](2026-11-15-calendar-character-408e639f-plan-v2.md) · [계획 HTML](2026-11-15-calendar-character-408e639f-plan-v2.html) · [v2 QA](../design-qa/2026-11-15-calendar-character-408e639f-qa.md) · [코드 수준 AS-IS/TO-BE 보고서](../design-qa/2026-11-15-calendar-character-408e639f-report.html). Figma 미필사 Light `2985:21952`/Dark `3039:24906`을 기준으로 현 소스의 캐릭터 겹침·카드 탭 2/2를 재검증했다. 기존 v1 수정이 동작해 v2 제품 코드 변경은 없다. 테스터 빌드 식별과 전체 프레임 수용은 Blocked다.
@@ -39,7 +45,7 @@
 - QA 기록: [2026-10-11 Calendar QA](../design-qa/2026-10-11-calendar-qa.md), [사전 계획](../design-qa/2026-10-09-ios-qa-preplan.html).
 - 배치 원칙: 화면 부모의 좌우 20pt 여백을 뺀 공간에 달력·상태 카드를 채운다. 일곱 날짜 열은 이용 가능한 너비를 함께 나누고, 날짜·아이콘은 셀 내부 패딩과 행 간격으로 배치한다. 월 카드 높이는 제목·요일·날짜 행과 세로 패딩의 합으로 정한다. 기존 문서 아래의 320pt 카드·36pt 열·고정 높이 지시는 이 QA 범위에서는 Figma 360pt 기준 측정값으로만 사용한다.
 - 검증 상태: 390×844pt Light/Dark 런타임과 360pt Figma 비교 부분 확인. 전체 화면 최종 결과는 [Blocked](../design-qa/2026-10-11-calendar-qa.md).
-- 표시 데이터/동작: 월 이동·날짜 선택·기록 아이콘·월 통계·완료 카드 액션·질문 답변을 유지한다. 완료 카드 가로선은 `#E7E2D8`, 미완료 안내는 Pretendard Bold 14pt, Light 미완료 명언 카드는 `#5C65FF` 테두리다. 복사·공유·이미지 등록 실패는 회원·비회원의 실제 데이터에서 재현하고 원인 확인 후 수정한다.
+- 표시 데이터/동작: 월 이동·날짜 선택·기록 아이콘·월 통계 표시(2026-11-15부터 탭 없음)·완료 카드 액션·질문 답변을 유지한다. 완료 카드 가로선은 `#E7E2D8`, 미완료 안내는 Pretendard Bold 14pt, Light 미완료 명언 카드는 `#5C65FF` 테두리다. 복사·공유·이미지 등록 실패는 회원·비회원의 실제 데이터에서 재현하고 원인 확인 후 수정한다.
 
 | 컴포넌트 | Figma 노드 | 책임·상태 | 조립 위치 | 검증 상태 |
 |---|---|---|---|---|
@@ -65,7 +71,7 @@
   - `2987:22796` — `3. calendar`, 필사를 완료한 선택 날짜, Light, 360×1101pt
   - `3051:899` — `3. calendar_리뉴얼[Dark]_답변 미작성`, 필사를 완료한 선택 날짜, 360×1101pt
 - 대상 기기/프레임 크기: iOS, Figma 360pt 폭, Light/Dark. 짧은 상태는 360×816pt 전체 프레임, 완료 상태는 360×1101pt 전체 스크롤 콘텐츠.
-- 표시 데이터/상호작용: 2025년 3월, 헤더 스트릭 100일, 날짜 선택, 이전·다음 달 이동, 월 통계 선택, 미필사 명언 카드 선택 시 Home 이동, 완료 카드 액션 및 질문 입력 UI.
+- 표시 데이터/상호작용: 2025년 3월, 헤더 스트릭 100일, 날짜 선택, 이전·다음 달 이동, 월 통계 표시(탭 없음), 미필사 명언 카드 선택 시 Home 이동, 완료 카드 액션 및 질문 입력 UI.
 - 검증 상태: 구현 전 기준 확보
 - 기준 이미지:
   - `docs/design-qa/assets/calendar-figma/2026-08-30-calendar-completed-2987-22796-reference.png`
@@ -117,10 +123,10 @@
 - Render targets: light section `2929:13366`; actual states `2985:21952` (basic, 360×816), `2985:22510` (expanded selection, 360×1101), and `2987:22796` (completed selection, 360×1101) in Figma file `VdFocqyqTgevMVCQxwAQ2X`. Sections are orientation only; implementation is based on the three actual frames.
 - Header: `HomeHeader` supplies the Figma logo at x20, the genuine `MonthlySummaryData.streakCount` surfaced as `CalendarFeature.State.displayStreakCount`, and the existing profile action only. It deliberately replaces Calendar's previous screen-specific top-bar variant.
 - Calendar shell: `CalendarMonthSection` is 320×396 at 360pt (20pt inset), radius 12, fixed seven 36pt columns with six 11pt gutters, 40pt weekday row, and six 50pt date rows. Existing reducer-backed month limits and date selection remain unchanged.
-- Component map: `CalendarDayCell` owns the 36×50/radius-10 selected day and 12pt record icons; `CalendarCountSection` keeps the genuine 16pt monthly heart/fire totals and quote-list action; `CalendarSelectedDaySection` selects incomplete/completed composition and retains the existing selected-quote → Home navigation.
+- Component map: `CalendarDayCell` owns the 36×50/radius-10 selected day and 12pt record icons; `CalendarCountSection` keeps the genuine 16pt monthly heart/fire totals with no tap action after the 2026-11-15 approval; `CalendarSelectedDaySection` selects incomplete/completed composition and retains the existing selected-quote → Home navigation.
 - Data map: `MemberQuotesData.likeYn == "Y"` renders the Figma heart. `completed || todayCompleted` renders the fire and selects completed detail; no quote-text heuristic, Calendar store, API, or persistence was added.
 - Detail states: incomplete shows the durable 100pt Figma handwriting character/message followed by the 80pt tappable quote card. Completed shows the 133pt quote/action card and then the scrollable 200-grapheme question UI. Copy/share/like/image affordances remain outside this answer task. The answer CTA uses the v2 answer API for members; nonmembers keep the answer in the current app session. The selected date's `questionKo` and `answer` come from the v2 monthly response when present.
-- The shared bottom navigation follows the Figma reference with Home/Calendar/My page only. QuoteList remains an internal route for the existing monthly-count action, and all ad UI is excluded from this release by user approval.
+- The shared bottom navigation follows the Figma reference with Home/Calendar/My page only. QuoteList remains an internal route, but the monthly-count action was removed by the 2026-11-15 approval; all ad UI is excluded from this release by user approval.
 
 ## 기본 동작
 

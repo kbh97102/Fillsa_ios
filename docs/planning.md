@@ -3,6 +3,10 @@
 필사(Fillsa) 앱의 전체 기획 문서.  
 화면별 상세 기획은 `docs/screens/` 하위 파일에서 관리한다.
 
+## 2026-11-15 · Notion Calendar 월간 집계 List 이동 QA
+
+- 1번 `414e639f…54cb`: 사용자 계획 v1 승인 후 iOS/Android의 하트·불꽃 집계를 표시 전용으로 바꿨다. [Calendar 화면 문서](screens/3_calendar.md) · [iOS QA](design-qa/2026-11-15-calendar-list-414e639f-qa.md). 기능 검증 통과, 전체 Figma 수용은 Blocked, Notion 상태는 변경하지 않았다.
+
 ---
 
 ## 주요 기능 목록

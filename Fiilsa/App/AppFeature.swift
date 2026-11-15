@@ -304,14 +304,6 @@ struct AppFeature {
                 state.home.date = date
                 return .none
 
-            case let .calendar(.delegate(.quoteListSelected(date))):
-                state.screen = .main
-                state.selectedTab = .quoteList
-                state.quoteList = QuoteListFeature.State()
-                state.quoteList.startDate = FillsaCalendarDateSupport.startOfMonth(for: date)
-                state.quoteList.endDate = min(endOfMonth(for: date), Date())
-                return .none
-
             case .calendar(.delegate(.memberAccessLost)):
                 return .send(.memberAccessLost)
 
