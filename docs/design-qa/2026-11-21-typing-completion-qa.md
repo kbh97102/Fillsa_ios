@@ -53,7 +53,8 @@
 - iPhone 17 Pro · iOS 26.5, Xcode 기본 서명: `xcodebuild test -only-testing:FiilsaTests` **164/164 통과**, 실패 0·건너뜀 0. 결과 번들 `/private/tmp/fillsa-prerelease-20261121-unit.xcresult`의 `xcresulttool get test-results summary`로 확인.
 - 로그인·홈·달력·알림·My Page·공유·필사 주요 화면 UI 테스트: **15/15 통과**, 실패 0·건너뜀 0. 이전 배포 전 표적 14건에 한글 입력 후 저장 1건을 추가했다. 결과 번들 `/private/tmp/fillsa-prerelease-20261121-ui.xcresult`로 확인.
 - `Release` 시뮬레이터 빌드 및 generic iOS 기기 빌드: 둘 다 `xcodebuild ... CODE_SIGNING_ALLOWED=NO build` 종료 코드 0. 빌드 로그는 각각 `/private/tmp/fillsa-prerelease-20261121-release-sim.log`, `/private/tmp/fillsa-prerelease-20261121-release-device.log`.
-- 기기 빌드는 서명 없이 컴파일만 확인했다. 배포 서명·Archive·TestFlight 제출과 전체 86개 UI 테스트는 이번 실행 범위에 포함되지 않았다. 전체 Figma 시각 수용 상태는 앞서 기록한 대로 Blocked다.
+- 전체 `FiilsaUITests`: **84/86 통과, 2/86 실패**. `HomeUITests.testStreakTooltipArrowIsAnchoredToStatusButton`는 실제 `97.0pt` 대 기대 `105.333pt`(허용 ±1pt), `MyPageUITests.test_themeDialogShowsSelectsAndConfirms`는 실제 높이 `238.333pt` 대 기대 `237pt`(허용 ±1pt). 두 테스트만 단독 재실행해도 **0/2 통과**, 같은 좌표 오차가 반복됐다. 전체 결과 번들 `/private/tmp/fillsa-prerelease-20261121-all-ui.xcresult`, 재실행 결과 번들 `/private/tmp/fillsa-prerelease-20261121-ui-failures-rerun.xcresult`.
+- **배포 전 테스트 최종 판정: Fail.** 필사 표적 테스트는 통과했으나 전체 UI 회귀 2건이 남아 있다. 이 두 화면은 이번 필사 변경 범위 밖이므로 제품 UI·테스트 기대값을 임의로 바꾸지 않았다. 기기 Release 빌드는 서명 없이 컴파일만 확인했으며 배포 서명·Archive·TestFlight 제출은 검증하지 않았다. 전체 Figma 시각 수용 상태도 앞서 기록한 대로 Blocked다.
 
 ## Final assembled-screen result
 

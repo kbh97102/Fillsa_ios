@@ -7,7 +7,7 @@
 </style></head><body><main>
 <header><div class="eyebrow">QA · AS-IS → TO-BE · 2026-11-21</div><h1>필사 저장 후 완료 판정: 월별 조회에서 날짜별 조회로</h1>
 <p>사용자 승인 “좋아 안드로이드 동작에 맞춰서 수정해보자”에 따라 iOS의 저장 후 API 흐름을 변경했다. 화면 디자인이나 팝업 문구는 변경하지 않았다.</p>
-<div class="notice"><strong>결과:</strong> 날짜별 조회와 저장 결과 분기 단위 테스트 164/164, Light/Dark 결과 UI 테스트 2/2 통과. 전체 Figma 시각 수용은 프레임 크기와 fixture 차이로 Blocked. 원래 제보의 당시 응답은 확보하지 못했다.</div></header>
+<div class="notice"><strong>결과:</strong> 필사 단위 테스트 164/164와 주요 화면 UI 15/15 통과. 전체 UI는 84/86으로 Home·My Page 좌표 테스트 2건이 반복 실패해 배포 전 점검 판정은 Fail. 전체 Figma 시각 수용도 프레임 크기와 fixture 차이로 Blocked. 원래 제보의 당시 응답은 확보하지 못했다.</div></header>
 
 <section class="panel"><h2>한눈에 보기</h2><div class="grid">
 <div><h3>제보</h3><p>문장을 다 입력한 것처럼 보였는데 “필사가 완료되지 않았어요.” 팝업이 표시됨. 제보 당시 문장 날짜와 입력값은 미확인.</p></div>
@@ -73,7 +73,7 @@ else { result = (try await commonClient.getMemberStreaks()).isTodayWritten
 <tr><td>iPhone 17 Pro iOS 26.5 단위 테스트</td><td>164/164 통과. 날짜별 경로와 결과 분기 포함.</td><td><a href="2026-11-21-typing-completion-qa.md">QA 기록</a></td></tr>
 <tr><td>Light/Dark 저장 결과 UI 테스트</td><td>2/2 통과. 완료·연속 완료·격려·미완료 각 2색과 버튼 동작 확인.</td><td><a href="assets/2026-11-21-typing-completion/ui-post-daily/manifest.json">캡처 목록</a></td></tr>
 <tr><td>한글 입력 → 저장 UI 테스트</td><td>1/1 통과. 문장 입력값과 저장 요청값 일치, 완료 팝업 및 확인 후 홈 복귀.</td><td><a href="assets/2026-11-21-typing-completion/videos/typing-korean-input-and-save.mov">화면 녹화</a></td></tr>
-<tr><td>2026-11-21 배포 전 재검증</td><td>단위 164/164, 주요 화면 UI 15/15 통과. Release 시뮬레이터·서명 없는 기기 빌드 성공.</td><td><a href="2026-11-21-typing-completion-qa.md">명령·범위·제한</a></td></tr>
+<tr><td>2026-11-21 배포 전 재검증</td><td>단위 164/164, 주요 화면 UI 15/15 통과. Release 시뮬레이터·서명 없는 기기 빌드 성공. 전체 UI는 Home·My Page 좌표 테스트 2건 실패(84/86)이며 단독 재실행에서도 동일하게 실패.</td><td><a href="2026-11-21-typing-completion-qa.md">명령·실패 내역</a></td></tr>
 <tr><td>전체 화면 Figma 시각 수용</td><td>Blocked. 360×720pt 기준 대 402×874pt 실행, 문장 fixture 차이.</td><td><a href="assets/2026-11-21-typing-completion/comparison.html">기존 비교</a></td></tr>
 </tbody></table></div>
 <h3>남은 범위</h3><p>원래 제보 당시 저장 요청값과 서버 응답은 확보되지 않아 운영 사례의 단일 원인을 확정할 수 없다. 이번 실서버 첫 저장·재저장 검증은 저장 플래그의 의미와 날짜별 조회의 현재 완료값을 확인한 별도 사례다. 동일 크기·동일 문장 상태의 Figma 전체 화면 검증도 남아 있다.</p>

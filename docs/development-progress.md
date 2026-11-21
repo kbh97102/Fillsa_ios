@@ -2,7 +2,7 @@
 
 ## 2026-11-21 · 필사 저장 후 날짜별 완료 조회
 
-- 사용자 “좋아 안드로이드 동작에 맞춰서 수정해보자” 승인으로 iOS 타이핑 저장 후 월간 목록 검색을 저장 문장의 날짜별 GET으로 교체했다. 날짜·문장 ID·`completed`를 검증하고 기존 4종 팝업 정책을 유지한다. 연결 iPhone 실서버에서 재저장 `completedChanged=false`와 현재 `completed=true`를 확인했다. iPhone 17 Pro iOS 26.5 단위 164/164, 결과 UI Light/Dark 2/2 통과. 전체 Figma 시각 수용과 원래 제보 당시 재현은 Blocked. [QA](design-qa/2026-11-21-typing-completion-qa.md) · [코드 수준 AS-IS/TO-BE HTML](design-qa/2026-11-21-typing-completion-asis-tobe.html).
+- 사용자 “좋아 안드로이드 동작에 맞춰서 수정해보자” 승인으로 iOS 타이핑 저장 후 월간 목록 검색을 저장 문장의 날짜별 GET으로 교체했다. 날짜·문장 ID·`completed`를 검증하고 기존 4종 팝업 정책을 유지한다. 연결 iPhone 실서버에서 재저장 `completedChanged=false`와 현재 `completed=true`를 확인했다. iPhone 17 Pro iOS 26.5 단위 164/164, 주요 화면 UI 15/15 통과. 전체 UI는 Home 툴팁·My Page 테마 대화상자 좌표 2건 실패(84/86, 단독 재실행 동일)로 배포 전 점검은 Fail. 전체 Figma 시각 수용과 원래 제보 당시 재현도 Blocked. [QA](design-qa/2026-11-21-typing-completion-qa.md) · [코드 수준 AS-IS/TO-BE HTML](design-qa/2026-11-21-typing-completion-asis-tobe.html).
 
 ## 2026-11-15 · Notion 1번 Calendar 집계 List 이동 제거
 
