@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필사 저장 완료 판정 AS-IS / TO-BE</title>
+<style>
+:root{color-scheme:light;--ink:#182331;--muted:#526174;--line:#dce2e9;--paper:#fff;--accent:#165b50}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f3f5f7;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}main{max-width:1280px;margin:auto;padding:40px 20px 70px}header,.panel,article{margin-bottom:18px;padding:26px;background:var(--paper);border:1px solid var(--line);border-radius:16px}h1{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:8px 0 15px}h2{font-size:24px;margin:0 0 15px}h3{font-size:18px;margin:24px 0 8px}p{margin:8px 0}a{color:#165caa;overflow-wrap:anywhere}.muted,figcaption{color:var(--muted);font-size:14px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em}.notice{padding:14px 18px;border-left:4px solid #ad6a13;background:#fff6e4}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid>div,figure{border:1px solid var(--line);border-radius:10px;padding:15px}.grid h3,figure h3{margin:0 0 8px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:11px;vertical-align:top;text-align:left}th{background:#f3f6f8}code{background:#f3f6f8;padding:1px 4px;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:15px;border-radius:8px}.comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}img{display:block;max-width:100%;height:auto;margin:0 auto 10px}ul,ol{padding-left:22px}li{margin:6px 0}@media(max-width:800px){main{padding:14px}.grid,.comparison{grid-template-columns:1fr}header,.panel,article{padding:18px}}
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.videos video{display:block;width:100%;max-height:600px;background:#000}@media(max-width:800px){.videos{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><div class="eyebrow">QA · AS-IS → TO-BE · 2026-11-21</div><h1>필사 저장 후 완료 판정: 월별 조회에서 날짜별 조회로</h1>
+<p>사용자 승인 “좋아 안드로이드 동작에 맞춰서 수정해보자”에 따라 iOS의 저장 후 API 흐름을 변경했다. 화면 디자인이나 팝업 문구는 변경하지 않았다.</p>
+<div class="notice"><strong>결과:</strong> 날짜별 조회와 저장 결과 분기 단위 테스트 164/164, Light/Dark 결과 UI 테스트 2/2 통과. 전체 Figma 시각 수용은 프레임 크기와 fixture 차이로 Blocked. 원래 제보의 당시 응답은 확보하지 못했다.</div></header>
+
+<section class="panel"><h2>한눈에 보기</h2><div class="grid">
+<div><h3>제보</h3><p>문장을 다 입력한 것처럼 보였는데 “필사가 완료되지 않았어요.” 팝업이 표시됨. 제보 당시 문장 날짜와 입력값은 미확인.</p></div>
+<div><h3>확인된 위험</h3><p>월별 목록에서 저장 문장을 찾는 경로는 대상 레코드 누락 시 완료 판정이 불가능하다. POST의 <code>completedChanged</code>는 현재 완료값이 아니다.</p></div>
+<div><h3>수정</h3><p>POST 성공 후 저장 대상 날짜의 일별 API를 호출한다. 응답 날짜·문장 ID를 대조한 뒤 <code>completed</code>로 팝업을 고른다.</p></div>
+<div><h3>비교 결과</h3><p>오늘 완료·과거 완료·미완료 팝업 정책은 동일하다. 바뀐 것은 완료 상태의 조회 경로다.</p></div>
+</div></section>
+
+<article><h2>원본과 승인 범위</h2>
+<p>원본 제보는 이 대화의 사용자 메시지이며 별도 Notion QA 이슈 ID는 제공되지 않았다. 기능 근거는 <a href="https://www.notion.so/293e639fc7a480089621fa884d2d00c0">연속 필사 기획</a>과 <a href="https://www.notion.so/28de639fc7a4808c894bdfbf80b77f39">위젯/팝업 백엔드 개발</a>이다. 기획의 타이핑 저장 API §6과 내부 ‘필사 데이터’ 완료 판정 기준은 <a href="2026-11-21-typing-completion-replan.html">로컬 승인 계획</a>에 원문 발췌와 출처를 표시했다.</p>
+<p>Android <a href="../../../../AndroidStudioProjects/Fillsa/presentation/src/main/java/com/arakene/presentation/viewmodel/TypingViewModel.kt">TypingViewModel.saveTyping</a>은 POST 뒤 동일 문장의 날짜별 GET으로 <code>completed</code>를 확인하고, 과거 문장 완료일 때만 <code>member-streaks.isTodayWritten</code>을 조회한다. 이는 API 동작 근거이며 UI 디자인 근거는 아니다.</p>
+
+<h3>실서버로 확인한 <code>completedChanged</code>의 의미</h3>
+<div class="wrap"><table><thead><tr><th>연결 iPhone 15 Pro · 2026-11-21</th><th>POST 응답</th><th>날짜별 GET</th></tr></thead><tbody>
+<tr><td>오늘 문장 첫 정확 저장</td><td><code>completedChanged=true</code>, <code>todayCompletedChanged=true</code></td><td><code>completed=true</code></td></tr>
+<tr><td>같은 입력 재저장</td><td><code>completedChanged=false</code>, <code>todayCompletedChanged=false</code></td><td><code>completed=true</code></td></tr>
+</tbody></table></div><p class="muted"><a href="assets/2026-11-21-typing-completion/live-api-result.json">민감 정보 제외 실기기 결과</a>. 이 실험으로 해당 계정의 오늘 기록이 완료됐다. 원래 제보 당시의 재현이라고 주장하지 않는다.</p>
+
+<h3>AS-IS / TO-BE API 흐름</h3>
+<div class="wrap"><table><thead><tr><th>단계</th><th>AS-IS · 수정 전</th><th>TO-BE · 수정 후</th></tr></thead><tbody>
+<tr><td>저장</td><td colspan="2"><code>POST /api/v2/member-quotes/{dailyQuoteSeq}/typing</code>. 입력 <code>typingKorQuote</code>·<code>typingEngQuote</code>를 저장. POST 변경 플래그는 팝업의 현재 완료 판정에 사용하지 않음.</td></tr>
+<tr><td>현재 완료 확인</td><td><code>GET /api/v2/member-quotes/monthly?yearMonth=YYYY-MM</code> 뒤 목록에서 문장 ID 검색.</td><td><code>GET /api/v2/member-quotes/daily?quoteDate=YYYY-MM-DD</code>. 저장 당시 문장 날짜를 그대로 사용.</td></tr>
+<tr><td>응답 검증</td><td>월별 목록에 대상 ID가 없으면 공통 오류.</td><td><code>date == 저장 날짜</code>, <code>dailyQuoteSeq == 저장 ID</code>, <code>completed != nil</code>이 모두 필요. 불일치·누락·조회 실패는 공통 오류.</td></tr>
+<tr><td>팝업</td><td colspan="2"><code>completed=false</code> → 미완료. 완료이고 오늘 문장 → 연속 완료. 완료이고 과거 문장 → <code>GET /api/v1/member-streaks</code>의 <code>isTodayWritten</code>으로 일반 완료/오늘 필사 유도 선택.</td></tr>
+<tr><td>뒤로가기 저장</td><td colspan="2"><code>saveAndBack</code>은 POST 뒤 복귀하며 결과 조회·팝업을 수행하지 않음.</td></tr>
+</tbody></table></div>
+
+<h3>코드 수준 변경 내역</h3>
+<div class="wrap"><table><thead><tr><th>파일·심볼</th><th>AS-IS</th><th>TO-BE와 이유</th><th>호출·실패·검증 영향</th></tr></thead><tbody>
+<tr><td><a href="../../Fiilsa/Domain/Repositories/TypingRepository.swift"><code>TypingRepository</code></a></td><td>타이핑 GET/POST만 정의.</td><td><code>getMemberQuoteDay(quoteDate:)</code>를 추가해 저장 결과의 현재 완료 조회 계약을 도메인 경계에 명시.</td><td>Home의 <code>DailyQuote</code> 모델은 변경하지 않음.</td></tr>
+<tr><td><a href="../../Fiilsa/Data/Repositories/DefaultTypingRepository.swift"><code>DefaultTypingRepository.getMemberQuoteDay</code></a></td><td>타이핑 저장 후 월별 조회는 Calendar 경로에 의존.</td><td>기존 <code>APIEndpoint.dailyQuote</code>에 <code>quoteDate</code> 쿼리를 붙여 GET, <code>MemberQuoteDay</code>로 디코딩. <code>completed</code>를 보존.</td><td>인증 APIClient와 기존 네트워크 오류 전달을 사용. 실제 경로·쿼리·디코딩을 URLProtocol 테스트로 검증.</td></tr>
+<tr><td><a href="../../Fiilsa/Core/Dependencies/TypingClient.swift"><code>TypingClient</code></a></td><td>저장 효과에서 Calendar 의존성으로 월간 조회.</td><td>TCA 의존성에 날짜별 GET을 노출하고 live repository에 연결.</td><td>테스트와 UI fixture에서 날짜별 응답을 주입할 수 있음. Android의 UseCase 주입과 역할이 비슷함.</td></tr>
+<tr><td><a href="../../Fiilsa/Presentation/HomeSub/TypingFeature.swift"><code>saveTapped</code> 효과</a></td><td>POST → 월간 GET → ID 검색 → 결과 분기.</td><td>POST → 날짜별 GET → 날짜/ID/<code>completed</code> 검증 → 동일 결과 분기. <code>calendarUseCases</code> 의존성을 제거.</td><td>조회 실패나 불일치는 성공·미완료 팝업을 추측하지 않고 <code>typingSaved(.failure)</code>. 입력은 유지. 취소·중복 탭·뒤로가기 정책 유지.</td></tr>
+<tr><td><a href="../../Fiilsa/FiilsaApp.swift"><code>-ui-testing-typing-result</code> fixture</a></td><td>월간 목록 fixture를 제공.</td><td>같은 팝업 4종에 <code>MemberQuoteDay</code> fixture를 제공.</td><td>UI 테스트가 새 데이터 경로로 팝업·버튼을 실행함.</td></tr>
+<tr><td><a href="../../FiilsaTests/TypingFeatureTests.swift"><code>TypingFeatureTests</code></a></td><td>월간 목록 기반 모의 응답.</td><td>날짜별 응답 기반으로 오늘/과거·완료/미완료·재저장, ID/날짜 불일치·<code>completed=nil</code>·조회 실패, 실제 경로·쿼리를 검증.</td><td>변경 전 새 테스트는 <code>getMemberQuoteDay</code> 의존성 부재로 실패, 구현 후 통과.</td></tr>
+</tbody></table></div>
+<pre><code>// 저장 버튼의 핵심 흐름
+try await typingClient.postTyping(savedID, request)
+let day = try await typingClient.getMemberQuoteDay(savedDate)
+guard day.date == savedDate,
+      day.dailyQuoteSeq == savedID,
+      let completed = day.completed else { throw ErrorResponse.defaultError }
+if !completed { result = .incomplete }
+else if savedDate == today { result = .streak }
+else { result = (try await commonClient.getMemberStreaks()).isTodayWritten
+                ? .completed : .encouragement }</code></pre>
+<p>이번 승인 범위에서 기존 <a href="../../Fiilsa/Presentation/HomeSub/TypingQuoteBodySection.swift">한글 조합 입력 동기화</a>는 수정하지 않았다. 앞선 조사에서 이미 반영된 별개 변경이며, 원래 제보 원인으로 확정되지 않았다.</p>
+
+<h3>AS-IS 화면 · Figma 기준 · TO-BE 화면</h3><div class="comparison">
+<figure><h3>AS-IS · 기존 입력 화면</h3><img src="assets/2026-11-21-typing-completion/runtime-light-full.png" alt="수정 전 입력 화면 전체"><figcaption>앞선 조사에서 확보한 iPhone 17 Pro Light 입력 화면. 원래 제보의 미완료 팝업 캡처는 확보되지 않았다.</figcaption></figure>
+<figure><h3>Figma · 미완료 팝업 기준</h3><img src="assets/ios-qa-2026-10-25/figma-2988-24015.png" alt="Figma 미완료 결과 전체 프레임"><figcaption>Figma Light 전체 360×720pt, 노드 2988:24015. UI 판단의 기준.</figcaption></figure>
+<figure><h3>TO-BE · 날짜별 fixture 결과</h3><img src="assets/2026-11-21-typing-completion/ui-post-daily/F6E42593-B693-4095-8C2F-F502B28194D5.png" alt="날짜별 조회 수정 후 미완료 결과 전체 화면"><figcaption>iPhone 17 Pro iOS 26.5 Light 전체 402×874pt. 날짜별 조회 fixture에서 <code>completed=false</code>인 결과. <a href="assets/2026-11-21-typing-completion/ui-post-daily/manifest.json">팝업 8장 목록</a>.</figcaption></figure>
+</div><p class="muted">시각 요소는 이번 수정 대상이 아니다. Figma와 실행 화면의 크기·문장 fixture가 달라 픽셀 단위 전체 수용은 Blocked다.</p>
+
+<h3>테스트 결과 영상</h3><p>iPhone 17 Pro · iOS 26.5 시뮬레이터에서 UI 테스트 중 화면을 녹화했다. 첫 영상은 한글 문장을 실제로 입력한 뒤 저장 버튼을 누르는 과정이다. 저장 요청에 입력한 문장이 그대로 전달되어야 테스트 응답이 성공하며, 완료 팝업까지 확인했다. 서버 대신 UI 테스트 fixture를 사용했다.</p><div class="videos">
+<figure><h3>한글 입력 → 저장 · 17초</h3><video controls preload="metadata" src="assets/2026-11-21-typing-completion/videos/typing-korean-input-and-save.mov"></video><figcaption><a href="assets/2026-11-21-typing-completion/videos/typing-korean-input-and-save.mov">입력·저장 영상 파일 열기</a></figcaption></figure>
+<figure><h3>Light · 40초</h3><video controls preload="metadata" src="assets/2026-11-21-typing-completion/videos/typing-results-light-demo.mov"></video><figcaption><a href="assets/2026-11-21-typing-completion/videos/typing-results-light-demo.mov">영상 파일 열기</a></figcaption></figure>
+<figure><h3>Dark · 40초</h3><video controls preload="metadata" src="assets/2026-11-21-typing-completion/videos/typing-results-dark-demo.mov"></video><figcaption><a href="assets/2026-11-21-typing-completion/videos/typing-results-dark-demo.mov">영상 파일 열기</a></figcaption></figure>
+</div>
+
+<h3>검증</h3><div class="wrap"><table><thead><tr><th>검증</th><th>실제 결과</th><th>증거</th></tr></thead><tbody>
+<tr><td>연결 iPhone 실서버 첫 저장·재저장</td><td>둘 다 POST 200 및 날짜별 <code>completed=true</code>. 재저장의 <code>completedChanged=false</code> 확인.</td><td><a href="assets/2026-11-21-typing-completion/live-api-result.json">실서버 결과</a></td></tr>
+<tr><td>iPhone 17 Pro iOS 26.5 단위 테스트</td><td>164/164 통과. 날짜별 경로와 결과 분기 포함.</td><td><a href="2026-11-21-typing-completion-qa.md">QA 기록</a></td></tr>
+<tr><td>Light/Dark 저장 결과 UI 테스트</td><td>2/2 통과. 완료·연속 완료·격려·미완료 각 2색과 버튼 동작 확인.</td><td><a href="assets/2026-11-21-typing-completion/ui-post-daily/manifest.json">캡처 목록</a></td></tr>
+<tr><td>한글 입력 → 저장 UI 테스트</td><td>1/1 통과. 문장 입력값과 저장 요청값 일치, 완료 팝업 및 확인 후 홈 복귀.</td><td><a href="assets/2026-11-21-typing-completion/videos/typing-korean-input-and-save.mov">화면 녹화</a></td></tr>
+<tr><td>2026-11-21 배포 전 재검증</td><td>단위 164/164, 주요 화면 UI 15/15 통과. Release 시뮬레이터·서명 없는 기기 빌드 성공.</td><td><a href="2026-11-21-typing-completion-qa.md">명령·범위·제한</a></td></tr>
+<tr><td>전체 화면 Figma 시각 수용</td><td>Blocked. 360×720pt 기준 대 402×874pt 실행, 문장 fixture 차이.</td><td><a href="assets/2026-11-21-typing-completion/comparison.html">기존 비교</a></td></tr>
+</tbody></table></div>
+<h3>남은 범위</h3><p>원래 제보 당시 저장 요청값과 서버 응답은 확보되지 않아 운영 사례의 단일 원인을 확정할 수 없다. 이번 실서버 첫 저장·재저장 검증은 저장 플래그의 의미와 날짜별 조회의 현재 완료값을 확인한 별도 사례다. 동일 크기·동일 문장 상태의 Figma 전체 화면 검증도 남아 있다.</p>
+</article><p class="muted">관련 문서: <a href="2026-11-21-typing-completion-replan.html">승인 계획</a> · <a href="2026-11-21-typing-completion-qa.md">QA 기록</a> · <a href="../screens/2_home.md">화면 계획</a>. 로컬 정적 보고서.</p>
+</main></body></html>

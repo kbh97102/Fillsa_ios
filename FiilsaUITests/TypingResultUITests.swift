@@ -2,6 +2,31 @@ import XCTest
 
 final class TypingResultUITests: XCTestCase {
     @MainActor
+    func testKoreanTypingThenSave() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-home", "-ui-testing-typing-result=completed", "-ui-testing-typing-input-save", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        app.launch()
+        let card = app.buttons["home.quoteCard"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        card.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
+
+        let quote = "사랑이라는 선물은 억지로 줄 수 없고 받아들여지기를 기다릴 뿐이다."
+        for part in ["사랑이라는 ", "선물은 ", "억지로 ", "줄 수 없고 ", "받아들여지기를 ", "기다릴 뿐이다."] {
+            app.typeText(part)
+            Thread.sleep(forTimeInterval: 0.8)
+        }
+        XCTAssertEqual(app.textViews.firstMatch.value as? String, quote)
+        Thread.sleep(forTimeInterval: 1.5)
+        let save = app.buttons["저장하기"]
+        XCTAssertTrue(save.isHittable)
+        save.tap()
+        XCTAssertTrue(app.staticTexts["필사 완료!"].waitForExistence(timeout: 3))
+        app.buttons["확인"].tap()
+        XCTAssertTrue(card.waitForExistence(timeout: 3))
+    }
+
+    @MainActor
     func testLightResultsAndConfirmation() throws {
         try verifyResults(dark: false)
     }

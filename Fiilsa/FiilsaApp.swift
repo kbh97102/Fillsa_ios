@@ -369,15 +369,21 @@ struct FiilsaApp: App {
                 if let resultArgument = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("-ui-testing-typing-result=") }) {
                     let result = String(resultArgument.split(separator: "=").last ?? "incomplete")
                     let quoteDate = FillsaCalendarDateSupport.quoteDateString(for: Self.homeUITestDate)
+                    let verifiesTypedQuote = ProcessInfo.processInfo.arguments.contains("-ui-testing-typing-input-save")
                     $0.date.now = result == "streak" ? Self.homeUITestDate : Self.homeUITestDate.addingTimeInterval(86400)
-                    $0.typingClient.postTyping = { _, _ in
-                        TypingSaveResponse(memberQuoteSeq: 1, completedChanged: false, todayCompletedChanged: false)
+                    $0.typingClient.postTyping = { _, request in
+                        if verifiesTypedQuote && request.typingKorQuote != "사랑이라는 선물은 억지로 줄 수 없고 받아들여지기를 기다릴 뿐이다." {
+                            throw ErrorResponse.defaultError
+                        }
+                        return TypingSaveResponse(memberQuoteSeq: 1, completedChanged: false, todayCompletedChanged: false)
                     }
-                    $0.calendarUseCases.loadMonth = { _ in
-                        MemberMonthlyQuoteResponse(memberQuotes: [MemberQuotesData(
-                            dailyQuoteSeq: 1, quoteDate: quoteDate, quote: "필사", author: "작가",
-                            completed: result != "incomplete", likeYn: "N", todayCompleted: result == "streak"
-                        )], monthlySummary: MonthlySummaryData(typingCount: 0, likeCount: 0, streakCount: 0))
+                    $0.typingClient.getMemberQuoteDay = { _ in
+                        MemberQuoteDay(
+                            date: quoteDate, dayOfWeek: "", state: "done", dailyQuoteSeq: 1,
+                            korQuote: "필사", engQuote: nil, korAuthor: "작가", engAuthor: nil,
+                            authorUrl: nil, questionKo: nil, questionEn: nil, answer: nil,
+                            answeredAt: nil, likeYn: "N", imagePath: nil, completed: result != "incomplete"
+                        )
                     }
                     $0.commonClient.getMemberStreaks = {
                         MemberStreakResponse(currentStreak: 1, isTodayWritten: result == "streak" || result == "completed")

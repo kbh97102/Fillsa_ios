@@ -218,6 +218,22 @@
 
 ## 타이핑 화면 `2-3.write`
 
+### 2026-11-21 한글 조합 중 저장 판정 조사
+
+- Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X
+- 대상 프레임/노드: 입력 Light `2929:17920`, Dark `3087:28815`; 결과 미완료 Light `2988:24015`, Dark `2929:9884`. 입력 Light 전체 프레임은 360×720pt, 키보드 표시 상태다.
+- 기준 이미지: `docs/design-qa/assets/qa-selected-2026-10-28/figma-2929-17920.png`, `figma-3087-28815.png`. 2026-11-21 Figma MCP에서 Light 전체 프레임을 다시 확인했다.
+- 대상 상태: 한글 마지막 글자 조합 중 저장, 조합 완료 후 저장, Light/Dark. 화면에 표시한 입력과 서버에 전송하는 입력이 같은지 확인한다.
+- 서버 판정 상태: 대상 문장 저장 후 월간 조회에서 대상 `dailyQuoteSeq`가 있는 `completed=false`와 대상 기록 자체가 없는 경우를 구분한다. 기록 누락은 미완료로 단정하지 않는다. 제보 문장의 날짜는 확인되지 않았다.
+- 구성: `TypingQuoteBodySection`의 글자 표시와 `TypingQuoteInputView`의 `UITextView` 입력, `TypingQuoteView`의 저장 버튼, `TypingFeature`의 저장 효과와 기존 결과 팝업. Figma에 없는 표시 상태나 문구는 추가하지 않는다.
+- QA 기록: [2026-11-21 필사 완료 판정 QA](../design-qa/2026-11-21-typing-completion-qa.md).
+
+| 컴포넌트 | Figma 범위 | 책임 | 조립 위치 | 검증 상태 |
+|---|---|---|---|---|
+| 입력 본문 | `2929:17920` / `3087:28815`의 문장·키보드 | 조합 중 화면 표시와 저장 입력 일치 | `TypingQuoteBodySection` | 조합 입력 회귀 테스트 통과, 전체 시각 수용 Blocked |
+| 저장 액션 | 같은 입력 프레임의 저장 버튼 | 현재 입력으로 서버 저장 | `TypingQuoteView` / `TypingFeature` | 단위 테스트 통과, 실서버 미검증 |
+| 결과 팝업 | `2988:24015` / `2929:9884` | 실제 `completed=false`만 미완료 표시 | `TypingQuoteView` | 누락 레코드 오판 수정, 사용자 사례 미재현 |
+
 - Light target: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X/%E2%9C%92%EF%B8%8F%ED%95%84%EC%82%AC?node-id=2929-17920 (`2929:17920`)
 - Dark target: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X/%E2%9C%92%EF%B8%8F%ED%95%84%EC%82%AC?node-id=3087-28815 (`3087:28815`)
 - QA 기록: `docs/design-qa/2026-08-29-home-figma-ui-qa.md`, `docs/design-qa/2026-09-07-ios-home-dark-root-qa.md`
@@ -375,6 +391,14 @@ GET /api/v1/member-quotes/{dailyQuoteSeq}/typing
 **Response: `MemberTypingQuoteResponse`**
 
 ## 2026-10-25 iOS QA 수정 기준
+
+### 2026-11-21 타이핑 저장 결과 날짜별 조회 승인
+
+- 승인: 사용자 “좋아 안드로이드 동작에 맞춰서 수정해보자”. [상세 HTML 계획](../design-qa/2026-11-21-typing-completion-replan.html) 범위의 저장 후 월별 조회를 날짜별 조회로 교체한다. Android는 API 동작 비교에만 사용한다.
+- Figma UI 기준: [파일](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X), 필사 입력 Light `2929:17920` / Dark `3087:28815`, 결과 전체 프레임 Light 일반 완료 `3566:2674`·연속 완료 `2988:23962`·미완료 `2988:24015`, Dark 연속 완료 `2929:9844`·미완료 `2929:9884`. 기존 기준 이미지와 전체 화면 검증 제한은 [QA 기록](../design-qa/2026-11-21-typing-completion-qa.md)에 따른다.
+- 컴포넌트와 상태: `TypingQuoteView`의 입력/저장 버튼 → `TypingFeature`의 저장 효과와 결과 상태 → `TypingResultPopup`의 기존 완료·미완료·격려·일반 완료 상태. 문구·자산·배치·버튼 동작은 기존 Figma 승인 상태를 유지한다.
+- 표시 데이터와 상호작용: 저장 대상 `dailyQuoteSeq`와 `quoteDate`로 날짜별 완료 상태를 확인한다. 오늘 완료는 연속 완료, 과거 완료는 `isTodayWritten`에 따라 일반 완료/격려, 미완료는 미완료 팝업. 조회 실패·ID/날짜 불일치는 오류 경로. 재저장에도 현재 완료 상태를 사용한다.
+- 시각 경계: Light/Dark와 360×720 기준 프레임, 키보드 표시/숨김, 팝업 오버레이와 홈 복귀. 이번 변경은 데이터 조회 경로와 결과 분기만 다룬다.
 
 - Figma URL: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X
 - Home 복사 `2929:19645`/`2929:19773`, 이미지 `3223:4647`, 연도 메뉴 `3139:1501`, 타이핑 `2929:17920`/`3087:28815`. 컴포넌트: 액션 행의 이미지 상태, 복사 토스트, 연도 메뉴, 타이핑 안내와 저장 결과. 대상: Light/Dark, 등록/삭제, 날짜 변경, 키보드, 저장 성공/실패.

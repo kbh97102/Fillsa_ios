@@ -1,0 +1,24 @@
+{
+  "testedAt": "2026-11-21 10:21 KST",
+  "device": "connected iPhone 15 Pro (iOS 26.7.1)",
+  "quoteDate": "2026-11-21",
+  "dailyQuoteSeq": 30530,
+  "before": { "dailyStatus": 200, "completed": false },
+  "firstSave": {
+    "postStatus": 200,
+    "memberQuoteSeq": 8970633,
+    "completedChanged": true,
+    "todayCompletedChanged": true,
+    "dailyStatus": 200,
+    "completed": true
+  },
+  "sameTextResave": {
+    "postStatus": 200,
+    "memberQuoteSeq": 8970633,
+    "completedChanged": false,
+    "todayCompletedChanged": false,
+    "dailyStatus": 200,
+    "completed": true
+  },
+  "note": "The test saved today's exact Korean quote twice on the connected account. It changed that account's today typing record. Tokens and quote text are omitted."
+}

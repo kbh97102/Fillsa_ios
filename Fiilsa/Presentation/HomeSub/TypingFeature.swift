@@ -41,7 +41,6 @@ struct TypingFeature {
 
     @Dependency(\.typingClient) private var typingClient
     @Dependency(\.homeUseCases) private var homeUseCases
-    @Dependency(\.calendarUseCases) private var calendarUseCases
     @Dependency(\.commonClient) private var commonClient
     @Dependency(\.date.now) private var now
 
@@ -150,9 +149,12 @@ struct TypingFeature {
                         }
                         // Change flags cannot distinguish an incomplete quote from a completed re-save.
                         guard quoteDate.count == 10 else { throw ErrorResponse.defaultError }
-                        let records = try await calendarUseCases.loadMonth(String(quoteDate.prefix(7)))
-                        guard records.isLoggedIn else { throw ErrorResponse.defaultError }
-                        let completed = records.memberQuotes.first { $0.dailyQuoteSeq == dailyQuoteSeq }?.completed == true
+                        let day = try await typingClient.getMemberQuoteDay(quoteDate)
+                        guard day.date == quoteDate,
+                              day.dailyQuoteSeq == dailyQuoteSeq,
+                              let completed = day.completed else {
+                            throw ErrorResponse.defaultError
+                        }
                         let today = await FillsaCalendarDateSupport.quoteDateString(for: now)
                         let result: TypingSaveResult
                         if !completed {

@@ -1,3 +1,5 @@
+import Foundation
+
 struct DefaultTypingRepository: TypingRepository {
     private let apiClient: APIClientProtocol
 
@@ -11,6 +13,15 @@ struct DefaultTypingRepository: TypingRepository {
             path: APIEndpoint.typing(dailyQuoteSeq: dailyQuoteSeq)
         )
         return try await apiClient.send(request, responseType: MemberTypingQuoteResponse.self)
+    }
+
+    func getMemberQuoteDay(quoteDate: String) async throws -> MemberQuoteDay {
+        let request = APIRequest<EmptyRequestBody>(
+            method: .get,
+            path: APIEndpoint.dailyQuote,
+            queryItems: [.init(name: "quoteDate", value: quoteDate)]
+        )
+        return try await apiClient.send(request, responseType: MemberQuoteDay.self)
     }
 
     func postTyping(dailyQuoteSeq: Int, request requestBody: TypingQuoteRequest) async throws -> TypingSaveResponse {

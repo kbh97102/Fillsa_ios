@@ -1,5 +1,9 @@
 # Development Progress
 
+## 2026-11-21 · 필사 저장 후 날짜별 완료 조회
+
+- 사용자 “좋아 안드로이드 동작에 맞춰서 수정해보자” 승인으로 iOS 타이핑 저장 후 월간 목록 검색을 저장 문장의 날짜별 GET으로 교체했다. 날짜·문장 ID·`completed`를 검증하고 기존 4종 팝업 정책을 유지한다. 연결 iPhone 실서버에서 재저장 `completedChanged=false`와 현재 `completed=true`를 확인했다. iPhone 17 Pro iOS 26.5 단위 164/164, 결과 UI Light/Dark 2/2 통과. 전체 Figma 시각 수용과 원래 제보 당시 재현은 Blocked. [QA](design-qa/2026-11-21-typing-completion-qa.md) · [코드 수준 AS-IS/TO-BE HTML](design-qa/2026-11-21-typing-completion-asis-tobe.html).
+
 ## 2026-11-15 · Notion 1번 Calendar 집계 List 이동 제거
 
 - 사용자 `ㄱㄱ`로 공통 계획 v1 승인 후 `CalendarCountSection`의 하트·불꽃 단일 Button과 TCA `countTapped`/`quoteListSelected` 분기를 제거했다. iPhone 17e/iOS26.5에서 수정 전 Light/Dark 4회 탭 모두 List 이동을 재현했고 수정 후 4회 모두 Calendar 유지. 명언 카드 Home·List fixture 회귀 2/2 통과, Light 전체 PNG 전후 동일 해시. [iOS QA](design-qa/2026-11-15-calendar-list-414e639f-qa.md) · [공통 AS-IS/TO-BE 보고서](../../../AndroidStudioProjects/Fillsa/docs/design-qa/2026-11-15-calendar-list-414e639f-report.html). 전체 Figma 360pt 대 런타임 390pt 및 기존 차이로 최종 시각 검증은 Blocked. Notion 상태는 변경하지 않았다.

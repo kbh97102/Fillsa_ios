@@ -1,11 +1,21 @@
 import ComposableArchitecture
 import Foundation
 import Testing
+import Alamofire
 @testable import Fiilsa
 
 @Suite("Typing save result")
 struct TypingFeatureTests {
     private static let today = Date(timeIntervalSince1970: 1_792_886_400) // 2026-10-25 UTC
+
+    private static func day(date: String, seq: Int = 7, completed: Bool?) -> MemberQuoteDay {
+        MemberQuoteDay(
+            date: date, dayOfWeek: "", state: "done", dailyQuoteSeq: seq,
+            korQuote: "원문", engQuote: nil, korAuthor: "작가", engAuthor: nil,
+            authorUrl: nil, questionKo: nil, questionEn: nil, answer: nil,
+            answeredAt: nil, likeYn: "N", imagePath: nil, completed: completed
+        )
+    }
 
     @Test @MainActor
     func saveUsesCurrentCompletionEvenWhenV2FlagsAreFalse() async {
@@ -25,11 +35,9 @@ struct TypingFeatureTests {
                 $0.typingClient.postTyping = { _, _ in
                     TypingSaveResponse(memberQuoteSeq: 1, completedChanged: false, todayCompletedChanged: false)
                 }
-                $0.calendarUseCases.loadMonth = { _ in
-                    MemberMonthlyQuoteResponse(memberQuotes: [MemberQuotesData(
-                        dailyQuoteSeq: 7, quoteDate: quoteDate, quote: "원문", author: "작가",
-                        completed: completed, likeYn: "N", todayCompleted: completed && quoteDate == today
-                    )], monthlySummary: MonthlySummaryData(typingCount: 0, likeCount: 0, streakCount: 0))
+                $0.typingClient.getMemberQuoteDay = { requestedDate in
+                    #expect(requestedDate == quoteDate)
+                    return Self.day(date: quoteDate, completed: completed)
                 }
                 $0.commonClient.getMemberStreaks = {
                     MemberStreakResponse(currentStreak: writtenToday ? 1 : 0, isTodayWritten: writtenToday)
@@ -53,8 +61,8 @@ struct TypingFeatureTests {
             $0.typingClient.postTyping = { _, _ in
                 TypingSaveResponse(memberQuoteSeq: 1, completedChanged: false, todayCompletedChanged: false)
             }
-            $0.calendarUseCases.loadMonth = { _ in
-                MemberMonthlyQuoteResponse(memberQuotes: [], monthlySummary: MonthlySummaryData(typingCount: 0, likeCount: 0, streakCount: 0))
+            $0.typingClient.getMemberQuoteDay = { _ in
+                Self.day(date: "2026-10-25", completed: false)
             }
             $0.commonClient.getMemberStreaks = { MemberStreakResponse(currentStreak: 0, isTodayWritten: false) }
         }
@@ -66,6 +74,45 @@ struct TypingFeatureTests {
             $0.saveResult = .incomplete
         }
         await store.send(.resultConfirmed) { $0.saveResult = nil }
+    }
+
+    @Test @MainActor
+    func mismatchedDailyRecordDoesNotClaimIncomplete() async {
+        for day in [
+            Self.day(date: "2026-10-24", seq: 8, completed: true),
+            Self.day(date: "2026-10-23", completed: true),
+            Self.day(date: "2026-10-24", completed: nil)
+        ] {
+            let store = TestStore(initialState: TypingFeature.State(
+                dailyQuoteSeq: 7, korTyping: "과거 문장", quoteDate: "2026-10-24"
+            )) { TypingFeature() } withDependencies: {
+                $0.typingClient.postTyping = { _, _ in
+                    TypingSaveResponse(memberQuoteSeq: 1, completedChanged: true, todayCompletedChanged: false)
+                }
+                $0.typingClient.getMemberQuoteDay = { _ in day }
+            }
+            await store.send(.saveTapped) { $0.isSaving = true }
+            await store.receive(.typingSaved(.failure(.defaultError))) { $0.isSaving = false }
+            #expect(store.state.saveResult == nil)
+        }
+    }
+
+    @Test
+    func typingRepositoryReadsCompletionForSavedDate() async throws {
+        TypingDailyURLProtocol.requests = AsyncStream<URLComponents>.makeStream()
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [TypingDailyURLProtocol.self]
+        let repository = DefaultTypingRepository(apiClient: APIClient(session: Session(configuration: configuration)))
+
+        let day = try await repository.getMemberQuoteDay(quoteDate: "2026-10-24")
+
+        var requests = TypingDailyURLProtocol.requests.stream.makeAsyncIterator()
+        let request = try #require(await requests.next())
+        #expect(request.path == "/api/v2/member-quotes/daily")
+        #expect(request.query == "quoteDate=2026-10-24")
+        #expect(day.date == "2026-10-24")
+        #expect(day.dailyQuoteSeq == 7)
+        #expect(day.completed == true)
     }
 
     @Test @MainActor
@@ -85,7 +132,7 @@ struct TypingFeatureTests {
             $0.typingClient.postTyping = { _, _ in
                 TypingSaveResponse(memberQuoteSeq: 1, completedChanged: true, todayCompletedChanged: true)
             }
-            $0.calendarUseCases.loadMonth = { _ in throw ErrorResponse.defaultError }
+            $0.typingClient.getMemberQuoteDay = { _ in throw ErrorResponse.defaultError }
             $0.commonClient.getMemberStreaks = { MemberStreakResponse(currentStreak: 1, isTodayWritten: true) }
         }
         await store.send(.saveTapped) { $0.isSaving = true }
@@ -100,7 +147,7 @@ struct TypingFeatureTests {
             $0.typingClient.postTyping = { _, _ in
                 TypingSaveResponse(memberQuoteSeq: 1, completedChanged: false, todayCompletedChanged: false)
             }
-            $0.calendarUseCases.loadMonth = { _ in
+            $0.typingClient.getMemberQuoteDay = { _ in
                 Issue.record("Back does not need result status")
                 throw ErrorResponse.defaultError
             }
@@ -140,4 +187,21 @@ struct TypingFeatureTests {
         await store.send(.saveAndBack)
         await store.finish()
     }
+}
+
+private final class TypingDailyURLProtocol: URLProtocol {
+    static var requests = AsyncStream<URLComponents>.makeStream()
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    override func startLoading() {
+        Self.requests.continuation.yield(URLComponents(url: request.url!, resolvingAgainstBaseURL: false)!)
+        let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(#"{"date":"2026-10-24","dayOfWeek":"SATURDAY","state":"done","dailyQuoteSeq":7,"completed":true}"#.utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    override func stopLoading() {}
 }

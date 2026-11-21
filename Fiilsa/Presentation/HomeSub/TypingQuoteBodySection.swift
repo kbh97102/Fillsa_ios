@@ -179,6 +179,7 @@ private struct TypingQuoteInputView: UIViewRepresentable {
         func textViewDidChange(_ textView: UITextView) {
             if textView.markedTextRange != nil {
                 parent.composingWrite = textView.text
+                parent.write = textView.text
                 return
             }
 

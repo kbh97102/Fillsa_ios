@@ -1,0 +1,86 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "89410CC6-A661-4252-B810-0E54DE5FB620",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "6A308714-C182-4BC8-B2C5-D8EECA9770A7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-incomplete-dark-full-frame_0_0D632133-CF39-4808-9C01-09E7F6459C57.png",
+        "timestamp" : 1795225170.663
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "89410CC6-A661-4252-B810-0E54DE5FB620",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "D7ECB605-C12D-4843-958B-6020220EA53F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-encouragement-dark-full-frame_0_F3222EFC-52F6-4EC7-9A13-41DCAC522097.png",
+        "timestamp" : 1795225161.219
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "89410CC6-A661-4252-B810-0E54DE5FB620",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "39F5BD0F-0ABD-441C-81B3-AC949C4CC226.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-streak-dark-full-frame_0_F2AEEC71-E132-4FCE-B94E-CD415DE29191.png",
+        "timestamp" : 1795225151.814
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "89410CC6-A661-4252-B810-0E54DE5FB620",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "35D75889-68ED-4541-A27F-66D3B0E5CB04.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-completed-dark-full-frame_0_82A540E1-2623-4E41-AB11-B6A0DAE7A2B4.png",
+        "timestamp" : 1795225140.155
+      }
+    ],
+    "testIdentifier" : "TypingResultUITests/testDarkResultsAndConfirmation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingResultUITests/testDarkResultsAndConfirmation"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "89410CC6-A661-4252-B810-0E54DE5FB620",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "F6E42593-B693-4095-8C2F-F502B28194D5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-incomplete-light-full-frame_0_9A180DCD-ED29-4E02-96EC-12ECB1DE3B5E.png",
+        "timestamp" : 1795225211.534
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "89410CC6-A661-4252-B810-0E54DE5FB620",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "220F33EF-854D-4FFF-B6BD-852F41907F6D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-encouragement-light-full-frame_0_5E8A020F-AA70-491C-A7BE-5A1FABCE127E.png",
+        "timestamp" : 1795225202.409
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "89410CC6-A661-4252-B810-0E54DE5FB620",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "0431D918-25D1-4E6B-A718-617A3E3E3C3D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-streak-light-full-frame_0_143FBCA4-A4ED-4905-B2FB-DB45EC3258D6.png",
+        "timestamp" : 1795225193.027
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "89410CC6-A661-4252-B810-0E54DE5FB620",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "1C386B0F-6E24-4701-BD1E-ABEC27B5AD30.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typing-completed-light-full-frame_0_8B6069EA-B676-44F2-9E29-6C9339375824.png",
+        "timestamp" : 1795225183.661
+      }
+    ],
+    "testIdentifier" : "TypingResultUITests/testLightResultsAndConfirmation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Fiilsa/FiilsaUITests/TypingResultUITests/testLightResultsAndConfirmation"
+  }
+]
