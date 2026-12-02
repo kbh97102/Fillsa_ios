@@ -48,7 +48,7 @@ struct CalendarSelectedDaySection: View {
             if presentation == .completed {
                 CalendarQuestionAnswerSection(
                     answer: $answer,
-                    question: selectedDayRecord?.questionKo ?? "누군가의 호의를 한참 뒤에야 받아들인 적 있나요?",
+                    question: selectedDayRecord?.questionKo ?? "",
                     recordedAnswer: recordedAnswer,
                     isEditing: isEditingAnswer,
                     recordAnswer: recordAnswer,

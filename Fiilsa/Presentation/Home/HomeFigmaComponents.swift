@@ -444,7 +444,7 @@ struct HomeQuestionAnswerCard: View {
 
     init(
         answer: Binding<String>,
-        question: String = "누군가의 호의를 한참 뒤에야 받아들인 적 있나요?",
+        question: String,
         recordedAnswer: String? = nil,
         isEditing: Bool = true,
         recordAnswer: @escaping () -> Void,
