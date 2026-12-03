@@ -11,6 +11,7 @@ struct HomeFeature {
         var isLoggedIn = false
         var hasLoaded = false
         var isLoading = false
+        var quoteLoadFailed = false
         var isImageDialogPresented = false
         var isDeleteImageConfirmationPresented = false
         var toastID = 0
@@ -150,6 +151,7 @@ struct HomeFeature {
                 return .none
 
             case .dailyQuoteLoaded(.failure):
+                state.quoteLoadFailed = true
                 state.hasLoaded = true
                 state.isLoading = false
                 return .none
@@ -161,6 +163,7 @@ struct HomeFeature {
 
             case let .datedDailyQuoteLoaded(quoteDate, .failure):
                 guard quoteDate == FillsaCalendarDateSupport.quoteDateString(for: state.date) else { return .none }
+                state.quoteLoadFailed = true
                 state.hasLoaded = true
                 state.isLoading = false
                 return .none
@@ -192,6 +195,7 @@ struct HomeFeature {
             case let .feedLoaded(requestID, .failure):
                 guard state.feedRequestID == requestID else { return .none }
                 state.feedRequestID = nil
+                state.quoteLoadFailed = true
                 state.hasLoaded = true
                 state.isLoading = false
                 return .none
@@ -548,6 +552,7 @@ struct HomeFeature {
     }
 
     private func applyDailyResult(_ result: HomeDailyQuoteResult, state: inout State) {
+        state.quoteLoadFailed = false
         state.quote = result.quote
         state.isLoggedIn = result.isLoggedIn
         if result.isLoggedIn {

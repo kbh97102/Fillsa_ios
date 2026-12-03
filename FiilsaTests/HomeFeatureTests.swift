@@ -386,6 +386,7 @@ struct HomeFeatureTests {
         var started = streakStarted.stream.makeAsyncIterator()
         _ = await started.next()
         await store.receive(.feedLoaded(requestID, .failure(.defaultError))) {
+            $0.quoteLoadFailed = true
             $0.feedRequestID = nil
             $0.hasLoaded = true
             $0.isLoading = false

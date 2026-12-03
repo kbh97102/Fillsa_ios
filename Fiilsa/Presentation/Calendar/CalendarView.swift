@@ -71,6 +71,7 @@ struct CalendarView: View {
                     )
                     CalendarSelectedDaySection(
                         selectedDayRecord: selectedRecord,
+                        isQuestionPending: viewStore.isLoading || viewStore.quoteLoadFailed,
                         selectedDay: viewStore.selectedDay,
                         answer: Binding(
                             get: { viewStore.answerDraft },

@@ -8,6 +8,7 @@ import SwiftUI
 /// Figma selected and expanded calendar states (2985:22510, 2987:22796).
 struct CalendarSelectedDaySection: View {
     let selectedDayRecord: MemberQuotesData?
+    let isQuestionPending: Bool
     let selectedDay: Date
     @Binding var answer: String
     let recordedAnswer: String?
@@ -24,7 +25,17 @@ struct CalendarSelectedDaySection: View {
         CalendarSelectedDayPresentation.resolve(for: selectedDayRecord)
     }
 
+    @ViewBuilder
     var body: some View {
+        if selectedDayRecord == nil && isQuestionPending {
+            Text("로딩중...")
+                .font(FillsaTypography.body3)
+        } else {
+            selectedDayContent
+        }
+    }
+
+    private var selectedDayContent: some View {
         VStack(spacing: presentation == .incomplete ? -16 : 10) {
             if presentation == .incomplete {
                 CalendarNoWritingMessage()
@@ -48,7 +59,7 @@ struct CalendarSelectedDaySection: View {
             if presentation == .completed {
                 CalendarQuestionAnswerSection(
                     answer: $answer,
-                    question: selectedDayRecord?.questionKo ?? "",
+                    question: isQuestionPending ? "로딩중..." : (selectedDayRecord?.questionKo ?? ""),
                     recordedAnswer: recordedAnswer,
                     isEditing: isEditingAnswer,
                     recordAnswer: recordAnswer,
@@ -289,6 +300,7 @@ private struct CalendarQuestionAnswerSection: View {
 #Preview {
     CalendarSelectedDaySection(
         selectedDayRecord: nil,
+        isQuestionPending: false,
         selectedDay: Date(),
         answer: .constant(""),
         recordedAnswer: nil,

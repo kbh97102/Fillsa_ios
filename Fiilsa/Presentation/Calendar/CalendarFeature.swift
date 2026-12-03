@@ -12,6 +12,7 @@ struct CalendarFeature {
         var selectedDay = Date()
         var hasLoaded = false
         var isLoading = false
+        var quoteLoadFailed = false
         var isLoggedIn = false
         var answerDraft = ""
         var recordedAnswer: String?
@@ -244,6 +245,7 @@ struct CalendarFeature {
                 return load(state: &state)
 
             case let .monthlyQuotesLoaded(.success(response)):
+                state.quoteLoadFailed = false
                 state.memberQuotes = response.memberQuotes
                 state.monthlySummary = response.monthlySummary
                 state.displayStreakCount = response.monthlySummary.streakCount
@@ -254,6 +256,7 @@ struct CalendarFeature {
                 return .none
 
             case .monthlyQuotesLoaded(.failure):
+                state.quoteLoadFailed = true
                 if state.hasLoaded {
                     state.isLoading = false
                     return .none
