@@ -12,6 +12,11 @@ struct HomeFeature {
         var hasLoaded = false
         var isLoading = false
         var quoteLoadFailed = false
+        var questionPresentation: DailyQuestionPresentation {
+            if isLoading { return .loading }
+            if quoteLoadFailed { return .failed }
+            return .loaded(quote.questionKo)
+        }
         var isImageDialogPresented = false
         var isDeleteImageConfirmationPresented = false
         var toastID = 0

@@ -200,7 +200,7 @@ struct CalendarFeatureTests {
         )
         let savedQuote = MemberQuotesData(
             dailyQuoteSeq: 21, quoteDate: "2025-03-21", quote: "명언", author: "작가",
-            completed: true, likeYn: "N", todayCompleted: true
+            completed: true, likeYn: "N", todayCompleted: true, questionKo: "질문"
         )
         let response = MemberMonthlyQuoteResponse(
             memberQuotes: [savedQuote],
@@ -419,6 +419,29 @@ struct CalendarFeatureTests {
         )
     }
 
+    @Test(arguments: [DailyQuestionPresentation.loaded("일별 질문"), .loaded(nil), .failed])
+    func missingMonthlyQuestionUsesDailyResponse(_ expected: DailyQuestionPresentation) async {
+        let day = fixtureDate(year: 2025, month: 3, day: 21)
+        var state = CalendarFeature.State()
+        state.selectedDay = day
+        var record = fixtureQuote(day: 21, liked: false)
+        record.questionKo = "  "
+        state.memberQuotes = [record]
+        let store = TestStore(initialState: state) { CalendarFeature() } withDependencies: {
+            $0.homeUseCases.loadDailyQuote = { date in
+                #expect(date == "2025-03-21")
+                guard case let .loaded(text) = expected else { throw ErrorResponse.defaultError }
+                return HomeDailyQuoteResult(quote: DailyQuote(dailyQuoteSeq: 21, quoteDate: date, questionKo: text), isLoggedIn: true)
+            }
+        }
+        await store.send(.daySelected(day)) { $0.dailyQuestion = .loading }
+        await store.receive(.dailyQuestionLoaded("2025-03-21", 21, expected)) { $0.dailyQuestion = expected }
+        #expect(store.state.questionPresentation(for: record) == expected)
+        #expect(DailyQuestionPresentation.loaded("  ").text == "등록된 질문이 없어요.")
+        #expect(DailyQuestionPresentation.loading.text == "로딩중...")
+        #expect(DailyQuestionPresentation.failed.text == "질문을 불러오지 못했어요.")
+    }
+
     private func fixtureQuote(day: Int, liked: Bool) -> MemberQuotesData {
         MemberQuotesData(
             dailyQuoteSeq: day,
@@ -427,7 +450,7 @@ struct CalendarFeatureTests {
             author: "author \(day)",
             completed: true,
             likeYn: liked ? "Y" : "N",
-            todayCompleted: true
+            todayCompleted: true, questionKo: "질문"
         )
     }
 

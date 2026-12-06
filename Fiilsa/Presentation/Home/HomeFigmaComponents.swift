@@ -430,6 +430,26 @@ enum HomeAnswerInput {
 }
 
 /// Figma `2929:13630`. The daily prompt comes from the selected quote when available.
+enum DailyQuestionPresentation: Equatable {
+    case loading
+    case failed
+    case loaded(String?)
+
+    static func hasQuestion(_ text: String?) -> Bool {
+        text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+    }
+
+    var text: String {
+        switch self {
+        case .loading: return "로딩중..."
+        case .failed: return "질문을 불러오지 못했어요."
+        case let .loaded(question):
+            if let question, Self.hasQuestion(question) { return question }
+            return "등록된 질문이 없어요."
+        }
+    }
+}
+
 struct HomeQuestionAnswerCard: View {
     @Binding var answer: String
     let question: String

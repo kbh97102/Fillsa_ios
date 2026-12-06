@@ -101,6 +101,7 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["calendarMonthCard"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.staticTexts["영광은 먼지와 땀과 피로 얼굴이 얼룩진 채 경기장에 서 있는 사람의 것이다."].exists)
         XCTAssertTrue(app.staticTexts["오늘의 질문"].exists)
+        XCTAssertTrue(app.staticTexts["등록된 질문이 없어요."].exists)
         XCTAssertFalse(app.staticTexts["누군가의 호의를 한참 뒤에야 받아들인 적 있나요?"].exists)
         XCTAssertTrue(app.buttons["내 답변 기록하기"].exists)
     }

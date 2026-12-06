@@ -13,6 +13,12 @@ struct CalendarFeature {
         var hasLoaded = false
         var isLoading = false
         var quoteLoadFailed = false
+        var dailyQuestion: DailyQuestionPresentation?
+        func questionPresentation(for record: MemberQuotesData?) -> DailyQuestionPresentation {
+            if isLoading { return .loading }
+            if quoteLoadFailed { return .failed }
+            return dailyQuestion ?? .loaded(record?.questionKo)
+        }
         var isLoggedIn = false
         var answerDraft = ""
         var recordedAnswer: String?
@@ -45,6 +51,7 @@ struct CalendarFeature {
         case imagePicked(URL)
         case imagePreparationFailed
         case imageUploaded(Int, Result<MemberQuoteImageResponse, ErrorResponse>)
+        case dailyQuestionLoaded(String, Int, DailyQuestionPresentation)
         case refresh
         case monthlyQuotesLoaded(Result<MemberMonthlyQuoteResponse, ErrorResponse>)
         case answerDraftChanged(String)
@@ -58,6 +65,8 @@ struct CalendarFeature {
             case memberAccessLost
         }
     }
+
+    private nonisolated enum CancelID: Hashable, Sendable { case dailyQuestion, month }
 
     @Dependency(\.calendarUseCases) private var calendarUseCases
     @Dependency(\.homeUseCases) private var homeUseCases
@@ -95,6 +104,12 @@ struct CalendarFeature {
             case let .daySelected(day):
                 state.selectedDay = day
                 restoreAnswer(state: &state)
+                return loadSelectedQuestion(state: &state)
+
+            case let .dailyQuestionLoaded(date, seq, result):
+                guard let record = selectedRecord(in: state), record.quoteDate == date,
+                      record.dailyQuoteSeq == seq, state.dailyQuestion == .loading else { return .none }
+                state.dailyQuestion = result
                 return .none
 
             case .bottomQuoteTapped:
@@ -253,7 +268,7 @@ struct CalendarFeature {
                 state.hasLoaded = true
                 state.isLoading = false
                 restoreAnswer(state: &state)
-                return .none
+                return loadSelectedQuestion(state: &state)
 
             case .monthlyQuotesLoaded(.failure):
                 state.quoteLoadFailed = true
@@ -332,7 +347,31 @@ struct CalendarFeature {
         state.isEditingAnswer = answer == nil
     }
 
+    private func loadSelectedQuestion(state: inout State) -> Effect<Action> {
+        state.dailyQuestion = nil
+        guard !state.isLoading, !state.quoteLoadFailed, let record = selectedCompletedRecord(in: state),
+              !DailyQuestionPresentation.hasQuestion(record.questionKo) else {
+            return .cancel(id: CancelID.dailyQuestion)
+        }
+        state.dailyQuestion = .loading
+        let date = record.quoteDate
+        let seq = record.dailyQuoteSeq
+        return .run { send in
+            let result: DailyQuestionPresentation
+            do {
+                let daily = try await homeUseCases.loadDailyQuote(date).quote
+                result = daily.dailyQuoteSeq == seq ? .loaded(daily.questionKo) : .loaded(nil)
+            } catch {
+                result = .failed
+            }
+            guard !Task.isCancelled else { return }
+            await send(.dailyQuestionLoaded(date, seq, result))
+        }
+        .cancellable(id: CancelID.dailyQuestion, cancelInFlight: true)
+    }
+
     private func load(state: inout State) -> Effect<Action> {
+        state.dailyQuestion = nil
         state.isLoading = true
         let yearMonth = yearMonthString(for: state.currentMonth)
 
@@ -351,6 +390,7 @@ struct CalendarFeature {
                 await send(.monthlyQuotesLoaded(.failure(.defaultError)))
             }
         }
+        .cancellable(id: CancelID.month, cancelInFlight: true)
     }
 
     private func yearMonthString(for date: Date) -> String {

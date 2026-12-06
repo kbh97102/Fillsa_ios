@@ -153,7 +153,7 @@ struct HomeView: View {
                     get: { viewStore.answerDraft },
                     set: { viewStore.send(.answerDraftChanged($0)) }
                 ),
-                question: (viewStore.isLoading || viewStore.quoteLoadFailed) ? "로딩중..." : (viewStore.quote.questionKo ?? ""),
+                question: viewStore.questionPresentation.text,
                 recordedAnswer: viewStore.recordedAnswer,
                 isEditing: viewStore.isEditingAnswer,
                 recordAnswer: { viewStore.send(.answerRecordTapped) },

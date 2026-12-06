@@ -375,6 +375,7 @@ final class HomeUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["home.quoteCard"].waitForExistence(timeout: 2))
         XCTAssertTrue(app.staticTexts["오늘의 질문"].exists)
+        XCTAssertTrue(app.staticTexts["등록된 질문이 없어요."].exists)
         XCTAssertFalse(app.staticTexts["누군가의 호의를 한참 뒤에야 받아들인 적 있나요?"].exists)
         XCTAssertTrue(app.textViews["home.answer"].exists)
         XCTAssertTrue(app.buttons["home.answerRecord"].exists)
