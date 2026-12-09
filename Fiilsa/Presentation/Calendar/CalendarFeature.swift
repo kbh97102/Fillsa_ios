@@ -359,8 +359,11 @@ struct CalendarFeature {
         return .run { send in
             let result: DailyQuestionPresentation
             do {
-                let daily = try await homeUseCases.loadDailyQuote(date).quote
-                result = daily.dailyQuoteSeq == seq ? .loaded(daily.questionKo) : .loaded(nil)
+                let feed = try await homeUseCases.loadFeed(date)
+                switch feed {
+                case let .member(week):
+                    result = .loaded(week.day(date)?.questionKo)
+                }
             } catch {
                 result = .failed
             }

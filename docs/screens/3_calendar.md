@@ -1,5 +1,9 @@
 # [Calendar] `3.calendar`
 
+## 2026-12-09 · 선택 날짜의 질문 조회
+
+필사 완료 날짜의 월간 기록에 질문이 없으면 `GET /api/v2/member-quotes/weekly?endDate=선택일`을 조회한다. 응답의 `days`에서 `date`가 선택일과 같은 항목의 `questionKo`를 표시한다. 다른 날짜를 선택한 뒤 이전 요청이 끝나도 현재 질문을 덮어쓰지 않는다. [실기기 검증 리포트](../design-qa/2026-12-09-calendar-weekly-questions.html)
+
 ## 2026-11-15 · 1번 월간 집계 List 이동 제거
 
 - [Notion 원본](https://app.notion.com/p/List-414e639fc7a480dd9646ceccc8c954cb) · [iOS QA 기록](../design-qa/2026-11-15-calendar-list-414e639f-qa.md). 양 OS 공통 승인 계획 v1과 AS-IS/TO-BE HTML은 Android 저장소 `docs/screens/2026-11-15-calendar-list-414e639f-plan.md` 및 `docs/design-qa/2026-11-15-calendar-list-414e639f-report.html`에 보관했다. 사용자의 `ㄱㄱ` 승인으로 아래의 과거 월 통계→List 계약을 대체했다.

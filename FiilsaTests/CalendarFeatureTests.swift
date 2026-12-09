@@ -419,8 +419,8 @@ struct CalendarFeatureTests {
         )
     }
 
-    @Test(arguments: [DailyQuestionPresentation.loaded("일별 질문"), .loaded(nil), .failed])
-    func missingMonthlyQuestionUsesDailyResponse(_ expected: DailyQuestionPresentation) async {
+    @Test(arguments: [DailyQuestionPresentation.loaded("주간 질문"), .loaded(nil), .failed])
+    func missingMonthlyQuestionUsesSelectedDateFromWeeklyResponse(_ expected: DailyQuestionPresentation) async {
         let day = fixtureDate(year: 2025, month: 3, day: 21)
         var state = CalendarFeature.State()
         state.selectedDay = day
@@ -428,10 +428,21 @@ struct CalendarFeatureTests {
         record.questionKo = "  "
         state.memberQuotes = [record]
         let store = TestStore(initialState: state) { CalendarFeature() } withDependencies: {
-            $0.homeUseCases.loadDailyQuote = { date in
-                #expect(date == "2025-03-21")
+            $0.homeUseCases.loadFeed = { endDate in
+                #expect(endDate == "2025-03-21")
                 guard case let .loaded(text) = expected else { throw ErrorResponse.defaultError }
-                return HomeDailyQuoteResult(quote: DailyQuote(dailyQuoteSeq: 21, quoteDate: date, questionKo: text), isLoggedIn: true)
+                func day(_ date: String, seq: Int, question: String?) -> MemberQuoteDay {
+                    MemberQuoteDay(
+                        date: date, dayOfWeek: "", state: "done", dailyQuoteSeq: seq,
+                        korQuote: nil, engQuote: nil, korAuthor: nil, engAuthor: nil,
+                        authorUrl: nil, questionKo: question, questionEn: nil, completed: true
+                    )
+                }
+                let days = [
+                    day("2025-03-20", seq: 21, question: "다른 날 질문"),
+                    day("2025-03-21", seq: 99, question: text)
+                ]
+                return .member(MemberWeeklyQuoteResponse(startDate: "2025-03-15", endDate: "2025-03-21", days: days))
             }
         }
         await store.send(.daySelected(day)) { $0.dailyQuestion = .loading }
@@ -440,6 +451,18 @@ struct CalendarFeatureTests {
         #expect(DailyQuestionPresentation.loaded("  ").text == "등록된 질문이 없어요.")
         #expect(DailyQuestionPresentation.loading.text == "로딩중...")
         #expect(DailyQuestionPresentation.failed.text == "질문을 불러오지 못했어요.")
+    }
+
+    @Test
+    func previousDatesQuestionCannotReplaceTheSelectedDatesQuestion() async {
+        var state = CalendarFeature.State()
+        state.selectedDay = fixtureDate(year: 2025, month: 3, day: 21)
+        state.memberQuotes = [fixtureQuote(day: 21, liked: false)]
+        state.dailyQuestion = .loading
+        let store = TestStore(initialState: state) { CalendarFeature() }
+
+        await store.send(.dailyQuestionLoaded("2025-03-20", 21, .loaded("이전 날짜 질문")))
+        #expect(store.state.dailyQuestion == .loading)
     }
 
     private func fixtureQuote(day: Int, liked: Bool) -> MemberQuotesData {
