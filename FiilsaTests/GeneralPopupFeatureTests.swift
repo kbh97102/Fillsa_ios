@@ -94,6 +94,31 @@ struct GeneralPopupFeatureTests {
         }
     }
 
+    @Test func versionCannotBeHiddenForToday() async {
+        let version = popup(type: "VERSION_UPDATE")
+        let store = TestStore(initialState: GeneralPopupFeature.State(currentPopup: version)) {
+            GeneralPopupFeature()
+        } withDependencies: {
+            $0.hiddenPopupClient.add = { _ in Issue.record("버전 팝업은 숨김 저장 대상이 아님") }
+        }
+        await store.send(.dismissToday)
+        await store.finish()
+    }
+
+    @Test func hideImageNoticeSavesOnlyItsSequence() async {
+        let saved = LockIsolated<[Int]>([])
+        let notice = popup(30004, type: "NOTICE", link: "NONE", url: nil)
+        let store = TestStore(initialState: GeneralPopupFeature.State(currentPopup: notice)) {
+            GeneralPopupFeature()
+        } withDependencies: {
+            $0.hiddenPopupClient.add = { seq in saved.withValue { $0.append(seq) } }
+        }
+        await store.send(.dismissToday)
+        await store.receive(.hideFinished(seq: 30004))
+        await store.receive(.nextPopup) { $0.currentPopup = nil }
+        #expect(saved.value == [30004])
+    }
+
     @Test func lateCompletionDoesNotUnlockNextPopup() async {
         let state = GeneralPopupFeature.State(currentPopup: popup(2), openingPopupSeq: 2)
         let store = TestStore(initialState: state) { GeneralPopupFeature() }

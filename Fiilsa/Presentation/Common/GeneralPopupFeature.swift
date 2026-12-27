@@ -12,7 +12,7 @@ struct GeneralPopupFeature {
         var openingPopupSeq: Int?
 
         var eventDestination: URL? {
-            guard let popup = currentPopup, popup.isImageEvent else { return nil }
+            guard let popup = currentPopup, popup.popupType == "EVENT", popup.hasImage else { return nil }
             return popup.externalImageURL
         }
     }
@@ -129,7 +129,7 @@ struct GeneralPopupFeature {
                 return .send(.nextPopup)
 
             case .dismissToday:
-                guard let popup = state.currentPopup else { return .send(.nextPopup) }
+                guard let popup = state.currentPopup, popup.canHideToday else { return .none }
                 return .run { send in
                     try? await hiddenPopupClient.add(popup.popupSeq)
                     await send(.hideFinished(seq: popup.popupSeq))
@@ -145,8 +145,12 @@ struct GeneralPopupFeature {
 }
 
 extension PopupResponse {
-    var isImageEvent: Bool {
-        popupType == "EVENT" && !(imageUrl ?? "").isEmpty
+    var canHideToday: Bool {
+        popupType == "NOTICE" || popupType == "EVENT"
+    }
+
+    var hasImage: Bool {
+        !(imageUrl ?? "").isEmpty
     }
 }
 

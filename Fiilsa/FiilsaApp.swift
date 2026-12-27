@@ -141,6 +141,10 @@ struct FiilsaApp: App {
                 state.home.isStreakTooltipPresented = true
             }
             #if DEBUG
+            if arguments.contains("-ui-testing-popup-startup") {
+                state.screen = .splash
+                state.memberAccess = .unknown
+            }
             if arguments.contains("-ui-testing-event-popup") {
                 state.generalPopup.hasLoaded = true
                 state.generalPopup.currentPopup = PopupResponse(
@@ -360,6 +364,26 @@ struct FiilsaApp: App {
                 AppFeature()
             } withDependencies: {
                 #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-ui-testing-popup-startup") {
+                    let image = self.launchState.home.quote.imagePath
+                    $0.settingsClient.isAlarmPermissionRequestedBefore = { true }
+                    $0.settingsClient.getAlarm = { false }
+                    $0.pushRegistrationClient.synchronize = { _ in }
+                    $0.sessionClient.isFirstOpen = { false }
+                    $0.sessionClient.isOnboardingCompleted = { true }
+                    $0.sessionClient.isLoggedIn = { true }
+                    $0.hiddenPopupClient.clearAllIfNeeded = {}
+                    $0.hiddenPopupClient.isHidden = { _ in false }
+                    $0.hiddenPopupClient.add = { _ in }
+                    $0.commonClient.getPopupGeneral = {
+                        PopupResponse(popupSeq: 1, popupType: "NOTICE", title: "필사 리뉴얼", content: "",
+                                      imageUrl: image, linkType: "NONE", linkUrl: nil)
+                    }
+                    $0.commonClient.getPopupVersionUpdate = { _ in
+                        PopupResponse(popupSeq: 2, popupType: "VERSION_UPDATE", title: nil, content: nil,
+                                      imageUrl: image, linkType: "NONE", linkUrl: nil)
+                    }
+                }
                 if ProcessInfo.processInfo.arguments.contains("-ui-testing-event-popup") {
                     $0.openURL = .init { _ in true }
                     $0.hiddenPopupClient.add = { _ in }

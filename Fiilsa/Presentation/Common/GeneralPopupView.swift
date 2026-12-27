@@ -8,7 +8,7 @@ struct GeneralPopupView: View {
         WithViewStore(store, observe: { $0 }) { viewStore in
             if let popup = viewStore.currentPopup {
                 ZStack {
-                    (popup.isImageEvent ? FillsaColor.backgroundDim : Color.black.opacity(0.32))
+                    (popup.canHideToday ? FillsaColor.backgroundDim : Color.black.opacity(0.32))
                         .ignoresSafeArea()
                         .onTapGesture {
                             viewStore.send(.dismissCurrent)
@@ -17,7 +17,7 @@ struct GeneralPopupView: View {
                     popupContent(popup, viewStore: viewStore)
                         .padding(.horizontal, 20)
                 }
-                .ignoresSafeArea(.container, edges: popup.isImageEvent ? .all : [])
+                .ignoresSafeArea(.container, edges: popup.canHideToday ? .all : [])
                 .transition(.opacity)
                 .zIndex(100)
             }
@@ -29,16 +29,16 @@ struct GeneralPopupView: View {
         _ popup: PopupResponse,
         viewStore: ViewStore<GeneralPopupFeature.State, GeneralPopupFeature.Action>
     ) -> some View {
-        if popup.isImageEvent {
-            eventDialog(popup, viewStore: viewStore)
-        } else if shouldShowImageOnly(popup) {
+        if popup.canHideToday && popup.hasImage {
+            generalImageDialog(popup, viewStore: viewStore)
+        } else if popup.popupType == "VERSION_UPDATE" || popup.hasImage {
             imageOnlyDialog(popup, viewStore: viewStore)
         } else {
             noticeDialog(popup, viewStore: viewStore)
         }
     }
 
-    private func eventDialog(
+    private func generalImageDialog(
         _ popup: PopupResponse,
         viewStore: ViewStore<GeneralPopupFeature.State, GeneralPopupFeature.Action>
     ) -> some View {
@@ -69,18 +69,7 @@ struct GeneralPopupView: View {
                     .id(popup.popupSeq)
                 }
 
-            HStack(spacing: 0) {
-                Button("오늘 그만 보기") { viewStore.send(.dismissToday) }
-                Spacer()
-                Button("닫기") { viewStore.send(.dismissCurrent) }
-            }
-            .font(FillsaTypography.subtitle2)
-            .foregroundStyle(FillsaColor.gray700)
-            .padding(.horizontal, 20)
-            .frame(height: 40)
-            .overlay(alignment: .top) {
-                FillsaColor.outlineVariant.frame(height: 1)
-            }
+            generalFooter(viewStore: viewStore)
         }
         .frame(maxWidth: 320)
         .background(FillsaColor.white)
@@ -147,30 +136,30 @@ struct GeneralPopupView: View {
             .frame(maxWidth: .infinity)
             .background(FillsaColor.primary)
 
-            Divider()
-                .background(FillsaColor.outlineVariant)
-
-            HStack {
-                Button("오늘 보지 않기") {
-                    viewStore.send(.dismissToday)
-                }
-                .font(FillsaTypography.subtitle2)
-                .foregroundStyle(FillsaColor.gray700)
-                .padding(.vertical, 10)
-
-                Spacer()
-
-                Button("닫기") {
-                    viewStore.send(.dismissCurrent)
-                }
-                .font(FillsaTypography.subtitle2)
-                .foregroundStyle(FillsaColor.gray700)
-                .padding(.vertical, 10)
-            }
-            .padding(.horizontal, 20)
-            .background(FillsaColor.white)
+            generalFooter(viewStore: viewStore)
         }
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .frame(maxWidth: 320)
+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .circular))
+    }
+
+    private func generalFooter(
+        viewStore: ViewStore<GeneralPopupFeature.State, GeneralPopupFeature.Action>
+    ) -> some View {
+        HStack(spacing: 0) {
+            if viewStore.currentPopup?.canHideToday == true {
+                Button("오늘 그만 보기") { viewStore.send(.dismissToday) }
+            }
+            Spacer()
+            Button("닫기") { viewStore.send(.dismissCurrent) }
+        }
+        .font(FillsaTypography.subtitle2)
+        .foregroundStyle(FillsaColor.gray700)
+        .padding(.horizontal, 20)
+        .frame(height: 40)
+        .overlay(alignment: .top) {
+            FillsaColor.outlineVariant.frame(height: 1)
+        }
+        .background(FillsaColor.white)
     }
 
     @ViewBuilder
@@ -195,9 +184,6 @@ struct GeneralPopupView: View {
         }
     }
 
-    private func shouldShowImageOnly(_ popup: PopupResponse) -> Bool {
-        popup.popupType == "VERSION_UPDATE" || !(popup.imageUrl ?? "").isEmpty
-    }
 }
 
 #Preview {

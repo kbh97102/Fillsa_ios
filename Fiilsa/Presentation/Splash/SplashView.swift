@@ -31,7 +31,9 @@ struct SplashView: View {
         }
         .task {
             try? await Task.sleep(for: .seconds(2))
-            await store.send(.animationCompleted).finish()
+            guard !Task.isCancelled else { return }
+            // Home owns the follow-up effects after Splash leaves the view hierarchy.
+            store.send(.animationCompleted)
         }
     }
 
