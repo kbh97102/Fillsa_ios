@@ -9,17 +9,27 @@ struct GeneralPopupFeature {
         var isLoading = false
         var queue: [PopupResponse] = []
         var currentPopup: PopupResponse?
+        var openingPopupSeq: Int?
+
+        var eventDestination: URL? {
+            guard let popup = currentPopup, popup.isImageEvent else { return nil }
+            return popup.externalImageURL
+        }
     }
 
     enum Action: Equatable {
         case loadIfNeeded
         case loaded([PopupResponse])
         case loadCancelled
+        case imageTapped(seq: Int)
+        case openFinished(seq: Int)
+        case hideFinished(seq: Int)
         case dismissCurrent
         case dismissToday
         case nextPopup
     }
 
+    @Dependency(\.openURL) private var openURL
     @Dependency(\.commonClient) private var commonClient
     @Dependency(\.hiddenPopupClient) private var hiddenPopupClient
     @Dependency(\.loadingClient) private var loadingClient
@@ -87,12 +97,33 @@ struct GeneralPopupFeature {
                 state.hasLoaded = true
                 state.isLoading = false
                 state.queue = popups
+                state.openingPopupSeq = nil
                 state.currentPopup = state.queue.isEmpty ? nil : state.queue.removeFirst()
                 return .none
 
             case .loadCancelled:
                 state.isLoading = false
                 return .none
+
+            case let .imageTapped(seq):
+                guard state.currentPopup?.popupSeq == seq,
+                      state.openingPopupSeq == nil,
+                      let url = state.eventDestination
+                else { return .none }
+                state.openingPopupSeq = seq
+                return .run { [openURL] send in
+                    await openURL(url)
+                    await send(.openFinished(seq: seq))
+                }
+
+            case let .openFinished(seq):
+                guard state.openingPopupSeq == seq else { return .none }
+                state.openingPopupSeq = nil
+                return .none
+
+            case let .hideFinished(seq):
+                guard state.currentPopup?.popupSeq == seq else { return .none }
+                return .send(.nextPopup)
 
             case .dismissCurrent:
                 return .send(.nextPopup)
@@ -101,14 +132,21 @@ struct GeneralPopupFeature {
                 guard let popup = state.currentPopup else { return .send(.nextPopup) }
                 return .run { send in
                     try? await hiddenPopupClient.add(popup.popupSeq)
-                    await send(.nextPopup)
+                    await send(.hideFinished(seq: popup.popupSeq))
                 }
 
             case .nextPopup:
+                state.openingPopupSeq = nil
                 state.currentPopup = state.queue.isEmpty ? nil : state.queue.removeFirst()
                 return .none
             }
         }
+    }
+}
+
+extension PopupResponse {
+    var isImageEvent: Bool {
+        popupType == "EVENT" && !(imageUrl ?? "").isEmpty
     }
 }
 

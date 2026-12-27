@@ -1,3 +1,5 @@
+import Foundation
+
 struct NoticeResponse: Codable, Equatable, Identifiable {
     var id: Int { noticeSeq }
 
@@ -20,6 +22,19 @@ struct PopupResponse: Codable, Equatable {
     let title: String?
     let content: String?
     let imageUrl: String?
+    let linkType: String?
+    let linkUrl: String?
+
+    var externalImageURL: URL? {
+        guard linkType == "EXTERNAL",
+              let linkUrl,
+              let url = URL(string: linkUrl, encodingInvalidCharacters: false),
+              url.scheme?.lowercased() == "https",
+              let host = url.host, !host.isEmpty,
+              url.user == nil, url.password == nil
+        else { return nil }
+        return url
+    }
 }
 
 struct MemberStreakResponse: Codable, Equatable {

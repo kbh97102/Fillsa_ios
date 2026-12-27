@@ -140,6 +140,15 @@ struct FiilsaApp: App {
                 state.home.isStreakStateLoaded = true
                 state.home.isStreakTooltipPresented = true
             }
+            #if DEBUG
+            if arguments.contains("-ui-testing-event-popup") {
+                state.generalPopup.hasLoaded = true
+                state.generalPopup.currentPopup = PopupResponse(
+                    popupSeq: -1, popupType: "EVENT", title: "이벤트", content: "",
+                    imageUrl: imagePath, linkType: "EXTERNAL", linkUrl: "https://example.com/form"
+                )
+            }
+            #endif
             if arguments.contains("-ui-testing-home-image-modal") {
                 state.home.isImageDialogPresented = true
             }
@@ -350,6 +359,12 @@ struct FiilsaApp: App {
             Store(initialState: launchState) {
                 AppFeature()
             } withDependencies: {
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-ui-testing-event-popup") {
+                    $0.openURL = .init { _ in true }
+                    $0.hiddenPopupClient.add = { _ in }
+                }
+                #endif
                 $0.homeUseCases.saveAnswer = { answer, dailyQuoteSeq in
                     AnswerResponse(
                         memberQuoteSeq: dailyQuoteSeq,

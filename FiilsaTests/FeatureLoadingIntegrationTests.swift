@@ -340,6 +340,35 @@ struct FeatureLoadingIntegrationTests {
     }
 
     @Test @MainActor
+    func emptyVersionResponsePreservesEvent() async {
+        let registry = LoadingRegistry()
+        let event = PopupResponse(
+            popupSeq: 3, popupType: "EVENT", title: "이벤트", content: "",
+            imageUrl: "https://example.com/event.png", linkType: "EXTERNAL",
+            linkUrl: "https://example.com/form"
+        )
+        let store = TestStore(initialState: GeneralPopupFeature.State()) {
+            GeneralPopupFeature()
+        } withDependencies: {
+            $0.loadingClient = loadingTestClient(registry)
+            $0.hiddenPopupClient.clearAllIfNeeded = {}
+            $0.hiddenPopupClient.isHidden = { _ in false }
+            $0.commonClient.getPopupGeneral = { event }
+            $0.commonClient.getPopupVersionUpdate = { _ in
+                try JSONDecoder().decode(PopupResponse.self, from: Data())
+            }
+        }
+        let task = await store.send(.loadIfNeeded) { $0.isLoading = true }
+        await store.receive(.loaded([event])) {
+            $0.hasLoaded = true
+            $0.isLoading = false
+            $0.currentPopup = event
+        }
+        await task.finish()
+        #expect(await loadingCount(registry) == 0)
+    }
+
+    @Test @MainActor
     func generalPopupFailureStillWaitsForVersionLookup() async {
         let registry = LoadingRegistry()
         let versionGate = AsyncStream<Void>.makeStream()
