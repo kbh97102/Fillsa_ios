@@ -5,6 +5,11 @@ import UIKit
 import UserNotifications
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
+    static func cancelLegacyDailyQuote(in center: UNUserNotificationCenter) {
+        // 이전 버전의 오전 9시 반복 알림이 서버 푸시와 중복되지 않도록 제거한다.
+        center.removePendingNotificationRequests(withIdentifiers: ["daily_quote_notification"])
+    }
+
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
@@ -15,7 +20,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
             KakaoSDK.initSDK(appKey: kakaoNativeAppKey)
         }
 
-        UNUserNotificationCenter.current().delegate = self
+        let center = UNUserNotificationCenter.current()
+        center.delegate = self
+        Self.cancelLegacyDailyQuote(in: center)
         Messaging.messaging().delegate = self
         application.registerForRemoteNotifications()
 

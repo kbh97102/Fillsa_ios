@@ -96,6 +96,28 @@ struct FeatureLoadingIntegrationTests {
     }
 
     @Test @MainActor
+    func splashRevokedPermissionDisablesAlarmBeforePushSync() async {
+        let events = LockIsolated<[String]>([])
+        let store = TestStore(initialState: SplashFeature.State()) {
+            SplashFeature()
+        } withDependencies: {
+            $0.settingsClient.isAlarmPermissionRequestedBefore = { true }
+            $0.settingsClient.getAlarm = { true }
+            $0.notificationPermissionClient.authorizationStatus = { .denied }
+            $0.settingsClient.setAlarm = { enabled in
+                events.withValue { $0.append(enabled ? "on" : "off") }
+            }
+            $0.pushRegistrationClient.synchronize = { _ in
+                events.withValue { $0.append("sync") }
+            }
+        }
+        let task = await store.send(.onAppear)
+        await store.receive(.permissionChecked) { $0.hasCheckedPermission = true }
+        await task.finish()
+        #expect(events.value == ["off", "sync"])
+    }
+
+    @Test @MainActor
     func alertPermissionWaitIsUnscopedButServerSyncIsScoped() async {
         let registry = LoadingRegistry()
         let permissionGate = AsyncStream<Void>.makeStream()
@@ -112,9 +134,7 @@ struct FeatureLoadingIntegrationTests {
                     for await _ in permissionGate.stream {}
                     return .authorized
                 },
-                requestAuthorization: { true },
-                scheduleDailyQuoteNotification: {},
-                cancelDailyQuoteNotification: {}
+                requestAuthorization: { true }
             )
             $0.settingsClient.setAlarm = { _ in }
             $0.pushRegistrationClient.synchronize = { _ in

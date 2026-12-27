@@ -38,18 +38,9 @@ struct SplashFeature {
                         let allowed = await notificationPermissionClient.requestAuthorization()
                         try? await settingsClient.setAlarmPermissionRequestedBefore(true)
                         try? await settingsClient.setAlarm(allowed)
-                        if allowed {
-                            try? await notificationPermissionClient.scheduleDailyQuoteNotification()
-                        } else {
-                            await notificationPermissionClient.cancelDailyQuoteNotification()
-                        }
                     } else if ((try? await settingsClient.getAlarm()) ?? false) {
                         let status = await notificationPermissionClient.authorizationStatus()
-                        switch status {
-                        case .authorized, .provisional, .ephemeral:
-                            try? await notificationPermissionClient.scheduleDailyQuoteNotification()
-                        default:
-                            await notificationPermissionClient.cancelDailyQuoteNotification()
+                        if !status.isPushPermissionGranted {
                             try? await settingsClient.setAlarm(false)
                         }
                     }

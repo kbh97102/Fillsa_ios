@@ -72,7 +72,6 @@ struct AlertFeature {
                             }
 
                             guard allowed else {
-                                await notificationPermissionClient.cancelDailyQuoteNotification()
                                 try await settingsClient.setAlarm(false)
                                 await send(.alarmUpdateCompleted(.failure(.denied)))
                                 await loadingClient.withLoading {
@@ -81,14 +80,12 @@ struct AlertFeature {
                                 return
                             }
 
-                            try await notificationPermissionClient.scheduleDailyQuoteNotification()
                             try await settingsClient.setAlarm(true)
                             await send(.alarmUpdateCompleted(.success(true)))
                             await loadingClient.withLoading {
                                 await pushRegistrationClient.synchronize(nil)
                             }
                         } catch {
-                            await notificationPermissionClient.cancelDailyQuoteNotification()
                             try? await settingsClient.setAlarm(false)
                             await send(.alarmUpdateCompleted(.failure(.failed)))
                             await loadingClient.withLoading {
@@ -99,7 +96,6 @@ struct AlertFeature {
                 }
 
                 return .run { send in
-                    await notificationPermissionClient.cancelDailyQuoteNotification()
                     do {
                         try await settingsClient.setAlarm(false)
                         await send(.alarmUpdateCompleted(.success(false)))
