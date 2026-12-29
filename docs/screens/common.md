@@ -1,5 +1,7 @@
 # [공통] 공통 UI 요소
 
+- [iOS 강제 업데이트 계획과 Figma](2026-12-29-required-update.md)
+
 - [이미지형 이벤트 팝업 작업 계획](2026-12-27-event-popup-plan.md)
 
 ## 전역 로딩 API 작업 묶음 및 스피너

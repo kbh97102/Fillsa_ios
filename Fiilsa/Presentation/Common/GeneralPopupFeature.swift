@@ -5,6 +5,11 @@ import Foundation
 struct GeneralPopupFeature {
     @ObservableState
     struct State: Equatable {
+        enum VersionLookup: Equatable {
+            case pending
+            case checked(PopupResponse?)
+        }
+        var versionLookup: VersionLookup = .pending
         var hasLoaded = false
         var isLoading = false
         var queue: [PopupResponse] = []
@@ -40,6 +45,7 @@ struct GeneralPopupFeature {
             case .loadIfNeeded:
                 guard !state.hasLoaded, !state.isLoading else { return .none }
                 state.isLoading = true
+                let versionLookup = state.versionLookup
 
                 return .run { send in
                     guard !Task.isCancelled else { return }
@@ -75,8 +81,14 @@ struct GeneralPopupFeature {
 
                         if !wasCancelled, !Task.isCancelled {
                             do {
-                                let versionPopup = try await commonClient.getPopupVersionUpdate(appVersion())
-                                popups.append(versionPopup)
+                                switch versionLookup {
+                                case .pending:
+                                    if let popup = try await commonClient.getPopupVersionUpdate(APIAppVersion.current) {
+                                        popups.append(popup)
+                                    }
+                                case let .checked(popup):
+                                    if let popup { popups.append(popup) }
+                                }
                             } catch is CancellationError {
                                 wasCancelled = true
                             } catch {}
@@ -152,10 +164,6 @@ extension PopupResponse {
     var hasImage: Bool {
         !(imageUrl ?? "").isEmpty
     }
-}
-
-private func appVersion() -> String {
-    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.0.0"
 }
 
 private extension Array where Element == PopupResponse {

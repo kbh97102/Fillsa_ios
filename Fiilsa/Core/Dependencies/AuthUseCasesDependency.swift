@@ -50,7 +50,7 @@ struct LoginUseCase {
                 deviceData: DeviceData(
                     deviceId: DeviceIDProvider.current(),
                     osType: "IOS",
-                    appVersion: APIAppVersionProvider.current(),
+                    appVersion: APIAppVersion.current,
                     osVersion: UIDevice.current.systemVersion,
                     deviceModel: UIDevice.current.model,
                     pushToken: pushToken,
@@ -73,15 +73,5 @@ struct LoginUseCase {
         try await localRepository.setImageURI(response.profileImageUrl)
         try await localRepository.setLogoutRequested(false)
         return response
-    }
-}
-
-private enum APIAppVersionProvider {
-    static func current() -> String {
-        let bundleVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-        if let bundleVersion, !bundleVersion.isEmpty, bundleVersion != "1.0" {
-            return bundleVersion
-        }
-        return "1.0.26"
     }
 }

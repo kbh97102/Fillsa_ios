@@ -141,6 +141,9 @@ struct FiilsaApp: App {
                 state.home.isStreakTooltipPresented = true
             }
             #if DEBUG
+            if arguments.contains("-ui-testing-required-update") {
+                state.requiredUpdate.isBlocked = true
+            }
             if arguments.contains("-ui-testing-popup-startup") {
                 state.screen = .splash
                 state.memberAccess = .unknown
@@ -365,6 +368,7 @@ struct FiilsaApp: App {
             } withDependencies: {
                 #if DEBUG
                 if ProcessInfo.processInfo.arguments.contains("-ui-testing-popup-startup") {
+                    $0.updatePolicy = .testValue
                     let image = self.launchState.home.quote.imagePath
                     $0.settingsClient.isAlarmPermissionRequestedBefore = { true }
                     $0.settingsClient.getAlarm = { false }
@@ -380,7 +384,10 @@ struct FiilsaApp: App {
                                       imageUrl: image, linkType: "NONE", linkUrl: nil)
                     }
                     $0.commonClient.getPopupVersionUpdate = { _ in
-                        PopupResponse(popupSeq: 2, popupType: "VERSION_UPDATE", title: nil, content: nil,
+                        if ProcessInfo.processInfo.arguments.contains("-ui-testing-unsupported-version") {
+                            throw ErrorResponse(timestamp: "", httpStatus: 500, errorCode: 1007, message: "")
+                        }
+                        return PopupResponse(popupSeq: 2, popupType: "VERSION_UPDATE", title: nil, content: nil,
                                       imageUrl: image, linkType: "NONE", linkUrl: nil)
                     }
                 }

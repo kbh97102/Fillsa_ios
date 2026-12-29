@@ -76,6 +76,36 @@ struct FiilsaTests {
         _ = try await client.send(request, responseType: EmptyResponse.self)
     }
 
+    @Test @MainActor func ordinaryRequestEmitsRequiredUpdateFor1007() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [UnsupportedVersionURLProtocol.self]
+        let client = APIClient(session: Session(configuration: configuration))
+        let events = AsyncStream<Void>.makeStream()
+        let token = NotificationCenter.default.addObserver(
+            forName: .fillsaUpdateRequired, object: nil, queue: nil
+        ) { _ in events.continuation.yield(()) }
+        defer { NotificationCenter.default.removeObserver(token) }
+        do {
+            _ = try await DefaultCommonRepository(apiClient: client).getPopupGeneral()
+            Issue.record("Expected unsupported version error")
+        } catch let error as ErrorResponse {
+            #expect(error.errorCode == 1007)
+        }
+        events.continuation.finish()
+        var iterator = events.stream.makeAsyncIterator()
+        let event = await iterator.next()
+        #expect(event != nil)
+    }
+
+    @Test func emptyVersionResponseMeansSupported() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [EmptySuccessURLProtocol.self]
+        let client = APIClient(session: Session(configuration: configuration))
+        let repository = DefaultCommonRepository(apiClient: client)
+        let result = try await repository.getPopupVersionUpdate(currentVersion: APIAppVersion.current)
+        #expect(result == nil)
+    }
+
     @Test func apiClientEmitsOneTimingWithoutQueryOrBody() async throws {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [EmptySuccessURLProtocol.self]
@@ -150,6 +180,20 @@ private final class EmptySuccessURLProtocol: URLProtocol {
             headerFields: ["Content-Length": "0"]
         )!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    override func stopLoading() {}
+}
+
+private final class UnsupportedVersionURLProtocol: URLProtocol {
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        let response = HTTPURLResponse(url: request.url!, statusCode: 500, httpVersion: nil, headerFields: nil)!
+        let payload = #"{"timestamp":"","httpStatus":500,"errorCode":1007,"message":"Unsupported app version."}"#
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(payload.utf8))
         client?.urlProtocolDidFinishLoading(self)
     }
 

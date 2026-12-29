@@ -4,7 +4,7 @@ struct CommonClient {
     var getNotice: @Sendable (_ page: Int, _ size: Int) async throws -> PageResponseNoticeResponse
     var getMemberStreaks: @Sendable () async throws -> MemberStreakResponse
     var getPopupGeneral: @Sendable () async throws -> PopupResponse
-    var getPopupVersionUpdate: @Sendable (_ currentVersion: String) async throws -> PopupResponse
+    var getPopupVersionUpdate: @Sendable (_ currentVersion: String) async throws -> PopupResponse?
     var deleteResign: @Sendable () async throws -> Void
 }
 

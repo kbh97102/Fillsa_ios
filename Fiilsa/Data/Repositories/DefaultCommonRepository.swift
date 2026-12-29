@@ -37,14 +37,14 @@ struct DefaultCommonRepository: CommonRepository {
         return try await apiClient.send(request, responseType: PopupResponse.self)
     }
 
-    func getPopupVersionUpdate(currentVersion: String) async throws -> PopupResponse {
+    func getPopupVersionUpdate(currentVersion: String) async throws -> PopupResponse? {
         let request = APIRequest<EmptyRequestBody>(
             method: .get,
             path: APIEndpoint.versionUpdate,
             queryItems: [.init(name: "currentVersion", value: currentVersion)],
             requiresAuthorization: false
         )
-        return try await apiClient.send(request, responseType: PopupResponse.self)
+        return try await apiClient.send(request, responseType: PopupResponse?.self)
     }
 
     func deleteResign() async throws {

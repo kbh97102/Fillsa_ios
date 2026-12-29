@@ -63,7 +63,9 @@ struct APIClient: APIClientProtocol {
                 onTiming(timing(for: request, started: started, responseReceived: responseReceived, outcome: .success))
                 return EmptyResponse() as! Response
             }
-            let decoded = try decode(data, responseType: Response.self)
+            // The version endpoint returns an empty 200 when no advisory is scheduled.
+            let emptyVersion = request.path == APIEndpoint.versionUpdate && data.isEmpty
+            let decoded = try decode(emptyVersion ? Data("null".utf8) : data, responseType: Response.self)
             onTiming(timing(for: request, started: started, responseReceived: responseReceived, outcome: .success))
             return decoded
         } catch {
@@ -178,6 +180,7 @@ struct APIClient: APIClientProtocol {
         }
 
         var urlRequest = URLRequest(url: url)
+        if request.path == APIEndpoint.versionUpdate { urlRequest.timeoutInterval = 3 }
         urlRequest.method = request.method.alamofireMethod
         urlRequest.headers = headers(for: request)
 
@@ -202,6 +205,9 @@ struct APIClient: APIClientProtocol {
 
     private func apiError(from response: AFDataResponse<Data>, fallback: AFError) -> Error {
         if let data = response.data, let error = try? decoder.decode(ErrorResponse.self, from: data) {
+            if error.errorCode == 1007 {
+                NotificationCenter.default.post(name: .fillsaUpdateRequired, object: nil)
+            }
             if response.response?.statusCode == 404,
                error.httpStatus == 404,
                error.errorCode == 1002,
@@ -234,14 +240,8 @@ struct APIClient: APIClientProtocol {
 
 struct EmptyResponse: Decodable, Equatable {}
 
-private enum APIAppVersion {
-    static var current: String {
-        let bundleVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-        if let bundleVersion, bundleVersion != "1.0" {
-            return bundleVersion
-        }
-        return "1.0.26"
-    }
+extension Notification.Name {
+    static let fillsaUpdateRequired = Notification.Name("fillsaUpdateRequired")
 }
 
 private enum HTTPLogger {

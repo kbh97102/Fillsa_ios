@@ -96,6 +96,8 @@ final class FillsaRequestInterceptor: RequestInterceptor {
                     refreshToken: tokenInfo.refreshToken
                 )
                 completion(.retry)
+            } catch let serverError as ErrorResponse where serverError.errorCode == 1007 {
+                completion(.doNotRetryWithError(serverError))
             } catch {
                 sessionExpiredHandler(
                     SessionExpirationEvent(statusCode: statusCode, reason: .refreshFailed,

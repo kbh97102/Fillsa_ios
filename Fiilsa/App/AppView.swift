@@ -1,3 +1,4 @@
+import Combine
 import ComposableArchitecture
 import Foundation
 import SwiftUI
@@ -5,6 +6,8 @@ import UIKit
 
 struct AppView: View {
     let store: StoreOf<AppFeature>
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var wasInBackground = false
     @State private var isKeyboardPresented = false
 
     var body: some View {
@@ -13,10 +16,12 @@ struct AppView: View {
                 content(for: viewStore.screen, viewStore: viewStore)
                     .allowsHitTesting(!viewStore.isGlobalLoading)
 
-                GeneralPopupView(
-                    store: store.scope(state: \.generalPopup, action: \.generalPopup)
-                )
-                .allowsHitTesting(!viewStore.isGlobalLoading)
+                if !viewStore.requiredUpdate.isBlocked {
+                    GeneralPopupView(
+                        store: store.scope(state: \.generalPopup, action: \.generalPopup)
+                    )
+                    .allowsHitTesting(!viewStore.isGlobalLoading)
+                }
 
                 if viewStore.screen == .main,
                    viewStore.selectedTab == .myPage,
@@ -40,11 +45,33 @@ struct AppView: View {
                     )
                 }
 
-                if viewStore.isGlobalLoading {
+                if viewStore.isGlobalLoading && !viewStore.requiredUpdate.isBlocked {
                     GlobalLoadingOverlay()
                 }
             }
+            .background {
+                RequiredUpdateWindow(isBlocked: viewStore.requiredUpdate.isBlocked) {
+                    viewStore.send(.requiredUpdate(.updateTapped))
+                }
+            }
             .preferredColorScheme(viewStore.selectedTheme.colorScheme)
+            .onReceive(NotificationCenter.default.publisher(for: .fillsaUpdateRequired).receive(on: DispatchQueue.main)) { _ in
+                viewStore.send(.requiredUpdate(.unsupportedVersion))
+            }
+            .onAppear {
+                if viewStore.screen == .splash && !viewStore.requiredUpdate.didStart {
+                    viewStore.send(.requiredUpdate(.check))
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .background { wasInBackground = true }
+                if phase == .active && wasInBackground {
+                    wasInBackground = false
+                    if viewStore.requiredUpdate.didStart {
+                        viewStore.send(.requiredUpdate(.check))
+                    }
+                }
+            }
             .task {
                 if ProcessInfo.processInfo.arguments.contains("-ui-testing-home-image-size-upload") {
                     do {

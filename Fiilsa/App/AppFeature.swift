@@ -21,6 +21,7 @@ struct AppFeature {
         var memoInsert = MemoInsertFeature.State()
         var typing = TypingFeature.State()
         var share = ShareFeature.State()
+        var requiredUpdate = RequiredUpdateFeature.State()
         var generalPopup = GeneralPopupFeature.State()
         var selectedTab: AppTab = .home
         var selectedTheme: DarkModeType = .system
@@ -42,13 +43,15 @@ struct AppFeature {
             memoInsert = MemoInsertFeature.State()
             typing = TypingFeature.State()
             share = ShareFeature.State()
-            generalPopup = GeneralPopupFeature.State()
+            let lookup = generalPopup.hasLoaded ? .checked(nil) : generalPopup.versionLookup
+            generalPopup = GeneralPopupFeature.State(versionLookup: lookup)
             selectedTab = .home
         }
     }
 
     enum Action: Equatable {
         case task
+        case requiredUpdate(RequiredUpdateFeature.Action)
         case loadingCountChanged(Int)
         case themeLoaded(DarkModeType)
         case splash(SplashFeature.Action)
@@ -143,6 +146,10 @@ struct AppFeature {
             ShareFeature()
         }
 
+        Scope(state: \.requiredUpdate, action: \.requiredUpdate) {
+            RequiredUpdateFeature()
+        }
+
         Scope(state: \.generalPopup, action: \.generalPopup) {
             GeneralPopupFeature()
         }
@@ -161,6 +168,14 @@ struct AppFeature {
                 }
             }
             switch action {
+            case let .requiredUpdate(.allowLaunch(advisory)):
+                state.generalPopup.versionLookup = .checked(advisory)
+                guard state.screen == .splash else { return .none }
+                return .send(.splash(.onAppear))
+
+            case .requiredUpdate:
+                return .none
+
             case .task:
                 let loadingSubscription: Effect<Action> = .run { send in
                     for await count in await loadingClient.counts() {

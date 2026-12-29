@@ -26,9 +26,6 @@ struct SplashView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background((isDarkMode ? FillsaColor.gray700 : FillsaColor.white).ignoresSafeArea())
-        .onAppear {
-            store.send(.onAppear)
-        }
         .task {
             try? await Task.sleep(for: .seconds(2))
             guard !Task.isCancelled else { return }
