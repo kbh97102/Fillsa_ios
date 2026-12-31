@@ -5,6 +5,7 @@ import Foundation
 struct HomeFeature {
     @ObservableState
     struct State: Equatable {
+        var activeBanner: ActiveBanner?
         var quote = DailyQuote()
         var date = Date()
         var visibleWeekEndDate: Date?
@@ -41,6 +42,8 @@ struct HomeFeature {
     }
 
     enum Action: Equatable {
+        case loadBanner
+        case bannerLoaded(ActiveBanner?)
         case onAppear
         case beforeTapped
         case nextTapped
@@ -76,6 +79,7 @@ struct HomeFeature {
         case answerEditTapped
     }
 
+    @Dependency(\.commonClient) private var commonClient
     @Dependency(\.homeUseCases) private var homeUseCases
     @Dependency(\.calendarUseCases) private var calendarUseCases
     @Dependency(\.streakClient) private var streakClient
@@ -84,6 +88,17 @@ struct HomeFeature {
     var body: some Reducer<State, Action> {
         Reduce { state, action in
             switch action {
+            case .loadBanner:
+                return .run { send in
+                    let banner = try? await commonClient.getActiveBanner()
+                    guard !Task.isCancelled else { return }
+                    await send(.bannerLoaded(banner))
+                }
+
+            case let .bannerLoaded(banner):
+                state.activeBanner = banner
+                return .none
+
             case .onAppear:
                 guard !state.hasLoaded, !state.isLoading else { return .none }
                 state.isLoading = true

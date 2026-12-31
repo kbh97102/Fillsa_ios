@@ -3,6 +3,7 @@ import ComposableArchitecture
 struct CommonClient {
     var getNotice: @Sendable (_ page: Int, _ size: Int) async throws -> PageResponseNoticeResponse
     var getMemberStreaks: @Sendable () async throws -> MemberStreakResponse
+    var getActiveBanner: @Sendable () async throws -> ActiveBanner? = { nil }
     var getPopupGeneral: @Sendable () async throws -> PopupResponse
     var getPopupVersionUpdate: @Sendable (_ currentVersion: String) async throws -> PopupResponse?
     var deleteResign: @Sendable () async throws -> Void
@@ -19,6 +20,7 @@ extension CommonClient: DependencyKey {
             getMemberStreaks: {
                 try await repository.getMemberStreaks()
             },
+            getActiveBanner: { try await repository.getActiveBanner() },
             getPopupGeneral: {
                 try await repository.getPopupGeneral()
             },

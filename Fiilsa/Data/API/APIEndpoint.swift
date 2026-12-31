@@ -8,6 +8,7 @@ enum APIEndpoint {
     static let resign = "/api/v1/auth/withdraw"
     static let refreshToken = "/api/v1/auth/refresh"
     static let memberStreaks = "/api/v1/member-streaks"
+    static let activeBanner = "/api/v1/banners/active"
     static let popupGeneral = "/api/v1/popups/general"
     static let versionUpdate = "/api/v1/popups/version-update"
     static let pushDevice = "/api/v1/member-devices/push"

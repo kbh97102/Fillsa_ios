@@ -367,6 +367,15 @@ struct FiilsaApp: App {
                 AppFeature()
             } withDependencies: {
                 #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-ui-testing-invalid-banner-image") {
+                    let imageURL = Bundle.main.bundleURL.appendingPathComponent("Info.plist")
+                    $0.commonClient.getActiveBanner = {
+                        ActiveBanner(bannerSeq: 1, title: "이벤트", imageUrl: imageURL.absoluteString,
+                                     linkType: "NONE", linkUrl: nil)
+                    }
+                } else if !ProcessInfo.processInfo.arguments.contains("-ui-testing-live-banner") {
+                    $0.commonClient.getActiveBanner = { nil }
+                }
                 if ProcessInfo.processInfo.arguments.contains("-ui-testing-popup-startup") {
                     $0.updatePolicy = .testValue
                     let image = self.launchState.home.quote.imagePath

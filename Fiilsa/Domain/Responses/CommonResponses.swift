@@ -16,6 +16,26 @@ struct PageResponseNoticeResponse: Codable, Equatable {
     let currentPage: Int
 }
 
+struct ActiveBanner: Decodable, Equatable {
+    let bannerSeq: Int
+    let title: String
+    let imageUrl: String
+    let linkType: String?
+    let linkUrl: String?
+
+    var externalURL: URL? {
+        guard linkType == "EXTERNAL" else { return nil }
+        return validatedHTTPSURL(linkUrl)
+    }
+}
+
+private func validatedHTTPSURL(_ value: String?) -> URL? {
+    guard let value, let url = URL(string: value, encodingInvalidCharacters: false),
+          url.scheme?.lowercased() == "https", let host = url.host, !host.isEmpty,
+          url.user == nil, url.password == nil else { return nil }
+    return url
+}
+
 struct PopupResponse: Codable, Equatable {
     let popupSeq: Int
     let popupType: String
@@ -26,14 +46,8 @@ struct PopupResponse: Codable, Equatable {
     let linkUrl: String?
 
     var externalImageURL: URL? {
-        guard linkType == "EXTERNAL",
-              let linkUrl,
-              let url = URL(string: linkUrl, encodingInvalidCharacters: false),
-              url.scheme?.lowercased() == "https",
-              let host = url.host, !host.isEmpty,
-              url.user == nil, url.password == nil
-        else { return nil }
-        return url
+        guard linkType == "EXTERNAL" else { return nil }
+        return validatedHTTPSURL(linkUrl)
     }
 }
 

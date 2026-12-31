@@ -28,6 +28,13 @@ struct DefaultCommonRepository: CommonRepository {
         return try await apiClient.send(request, responseType: MemberStreakResponse.self)
     }
 
+    func getActiveBanner() async throws -> ActiveBanner? {
+        let request = APIRequest<EmptyRequestBody>(
+            method: .get, path: APIEndpoint.activeBanner, requiresAuthorization: false
+        )
+        return try await apiClient.send(request, responseType: ActiveBanner?.self)
+    }
+
     func getPopupGeneral() async throws -> PopupResponse {
         let request = APIRequest<EmptyRequestBody>(
             method: .get,

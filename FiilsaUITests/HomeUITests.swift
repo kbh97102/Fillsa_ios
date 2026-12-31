@@ -2,6 +2,25 @@ import XCTest
 
 final class HomeUITests: XCTestCase {
     @MainActor
+    func testInvalidBannerImageKeepsCalendarAtNoBannerPosition() {
+        let app = XCUIApplication()
+        var calendarY: CGFloat?
+        for extraArguments in [[], ["-ui-testing-invalid-banner-image"]] {
+            app.launchArguments = ["-ui-testing-home"] + extraArguments
+            app.launch()
+            let calendar = app.buttons["home.calendarTrigger"]
+            XCTAssertTrue(calendar.waitForExistence(timeout: 5))
+            XCTAssertFalse(app.descendants(matching: .any)["home.activeBanner"].exists)
+            if let calendarY {
+                XCTAssertEqual(calendar.frame.minY, calendarY, accuracy: 1)
+            } else {
+                calendarY = calendar.frame.minY
+            }
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testSelectedDayShowsFlameOnlyWhenTodayCompleted() throws {
         for isCompleted in [false, true] {
             for isDark in [false, true] {

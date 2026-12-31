@@ -1,5 +1,9 @@
 # [Home] `2.home`
 
+## 2026-12-31 · 홈 상단 배너
+
+[디자인 파일](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X)의 ‘상단배너제안’ 레이어에 대해 사용자가 제공한 [밝은·어두운 전체 화면](../design-qa/assets/2026-12-31-home-banner/reference.png)을 노드 대신 기준으로 승인했다. 배너는 헤더 아래, 주간 달력 위에 들어간다. 가로 여백은 홈 콘텐츠에 맞추고, 서버가 제공한 완성 이미지의 비율을 유지한다. 활성 배너가 없거나 조회·이미지 로딩에 실패하면 그 자리를 접는다. 유효한 EXTERNAL HTTPS 링크만 시스템에 전달한다. [QA 기록](../design-qa/2026-12-31-home-banner-qa.md)
+
 ## 2026-11-07 · 4번 연속필사 데이터·Dark 선택 원 보정
 
 - Figma 파일: https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X. Light 전체 [`2929:13556`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=2929-13556), Dark 전체 [`3039:26518`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3039-26518), 각각 360×821. 날짜 컴포넌트 [`3204:2435`](https://www.figma.com/design/VdFocqyqTgevMVCQxwAQ2X?node-id=3204-2435). [Light 기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-home-light.png) · [Dark 기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-home-dark.png) · [날짜 기준](../design-qa/assets/2026-11-06-home-streak-40de639f/figma-week-strip.png).

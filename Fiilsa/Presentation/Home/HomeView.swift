@@ -20,6 +20,7 @@ struct HomeView: View {
     let openShare: (String, String) -> Void
     let openMyPage: () -> Void
     let openCalendar: () -> Void
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var colorScheme
 
@@ -86,6 +87,10 @@ struct HomeView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(palette.rootBackground.color.ignoresSafeArea())
             .onAppear { viewStore.send(.onAppear) }
+            .task(id: scenePhase) {
+                guard scenePhase == .active else { return }
+                await viewStore.send(.loadBanner).finish()
+            }
             .overlayPreferenceValue(HomeOverlayAnchorPreferenceKey.self) { anchors in
                 GeometryReader { proxy in
                     overlayContent(viewStore: viewStore, anchors: anchors, proxy: proxy)
@@ -95,6 +100,30 @@ struct HomeView: View {
 
     private func scrollContent(viewStore: ViewStore<HomeFeature.State, HomeFeature.Action>) -> some View {
         VStack(spacing: 0) {
+            if let banner = viewStore.activeBanner, let url = URL(string: banner.imageUrl) {
+                AsyncImage(url: url) { phase in
+                    if let image = phase.image {
+                        let artwork = Color.clear
+                            .aspectRatio(320.0 / 65.0, contentMode: .fit)
+                            .overlay { image.resizable().scaledToFit().accessibilityHidden(true) }
+                            .contentShape(Rectangle())
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        Group {
+                            if let destination = banner.externalURL {
+                                Button { openURL(destination) } label: { artwork }
+                                    .buttonStyle(.plain)
+                            } else {
+                                artwork.accessibilityElement().accessibilityAddTraits(.isImage)
+                            }
+                        }
+                        .accessibilityLabel(Text(banner.title))
+                        .accessibilityIdentifier("home.activeBanner")
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, 12)
+                    }
+                }
+                .id(url)
+            }
             HomeDateControls(
                 date: viewStore.date,
                 visibleWeekEndDate: viewStore.visibleWeekEndDate,

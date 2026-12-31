@@ -106,6 +106,15 @@ struct FiilsaTests {
         #expect(result == nil)
     }
 
+    @Test func emptyActiveBannerResponseMeansNoBanner() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [EmptySuccessURLProtocol.self]
+        let client = APIClient(session: Session(configuration: configuration))
+        let repository = DefaultCommonRepository(apiClient: client)
+        let result = try await repository.getActiveBanner()
+        #expect(result == nil)
+    }
+
     @Test func apiClientEmitsOneTimingWithoutQueryOrBody() async throws {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [EmptySuccessURLProtocol.self]

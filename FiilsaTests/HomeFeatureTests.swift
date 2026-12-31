@@ -8,6 +8,34 @@ import Alamofire
 
 @Suite("HomeFeature", .serialized)
 struct HomeFeatureTests {
+    @Test @MainActor
+    func bannerLoadsIndependentlyAndClearsAfterFailure() async {
+        let banner = ActiveBanner(bannerSeq: 1, title: "이벤트", imageUrl: "https://example.org/event.jpg",
+                                  linkType: "EXTERNAL", linkUrl: "https://docs.google.com/forms/example")
+        let store = TestStore(initialState: HomeFeature.State()) { HomeFeature() } withDependencies: {
+            $0.commonClient.getActiveBanner = { banner }
+        }
+        await store.send(.loadBanner)
+        await store.receive(.bannerLoaded(banner)) { $0.activeBanner = banner }
+        store.dependencies.commonClient.getActiveBanner = { throw ErrorResponse.networkError }
+        await store.send(.loadBanner)
+        await store.receive(.bannerLoaded(nil)) { $0.activeBanner = nil }
+    }
+
+    @Test
+    func bannerOnlyOpensExternalHTTPSLinks() {
+        func destination(_ kind: String?, _ url: String?) -> URL? {
+            ActiveBanner(bannerSeq: 1, title: "이벤트", imageUrl: "", linkType: kind, linkUrl: url).externalURL
+        }
+        let form = "https://docs.google.com/forms/example"
+        #expect(destination("EXTERNAL", form)?.absoluteString == form)
+        #expect(destination("NONE", form) == nil)
+        #expect(destination("FUTURE", form) == nil)
+        #expect(destination("EXTERNAL", "http://example.org") == nil)
+        #expect(destination("EXTERNAL", "https://") == nil)
+        #expect(destination("EXTERNAL", nil) == nil)
+    }
+
     @Test
     func weeklyDateWindowUsesServerAnchorAcrossMonthBoundary() {
         #expect(QuoteDateWindow.endDate(containing: "2026-08-31", anchor: "2026-09-03") == "2026-09-03")

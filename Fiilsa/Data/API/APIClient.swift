@@ -63,9 +63,9 @@ struct APIClient: APIClientProtocol {
                 onTiming(timing(for: request, started: started, responseReceived: responseReceived, outcome: .success))
                 return EmptyResponse() as! Response
             }
-            // The version endpoint returns an empty 200 when no advisory is scheduled.
-            let emptyVersion = request.path == APIEndpoint.versionUpdate && data.isEmpty
-            let decoded = try decode(emptyVersion ? Data("null".utf8) : data, responseType: Response.self)
+            // These endpoints use an empty 200 when nothing is active.
+            let emptyOptional = data.isEmpty && [APIEndpoint.versionUpdate, APIEndpoint.activeBanner].contains(request.path)
+            let decoded = try decode(emptyOptional ? Data("null".utf8) : data, responseType: Response.self)
             onTiming(timing(for: request, started: started, responseReceived: responseReceived, outcome: .success))
             return decoded
         } catch {
